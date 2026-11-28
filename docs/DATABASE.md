@@ -2,20 +2,50 @@
 
 ## 1. Document Status
 
-Date: 28 November 2026
+Last updated: 28 November 2026
 
-This document records the inspected database baseline,
-existing relationships, identified limitations and
+This document records the original database baseline,
+existing relationships, verified schema synchronization,
+database testing results, identified limitations and
 proposed database improvements.
 
-Proposed improvements have not yet been implemented.
+The baseline migration has been successfully applied,
+rolled back and reapplied on an isolated test database.
+
+The original database remains unchanged.
+
+Further functional schema improvements and academic
+data seeding have not yet been implemented.
 
 ## 2. Database Environment
 
 Database Engine: Microsoft SQL Server
-Database Name: BIITDigitalLibraryDB
-Database Access: Entity Framework Core 8
+
+Original Database: BIITDigitalLibraryDB
+
+Test Database: BIITDigitalLibraryDB_Test
+
+Database Access: Entity Framework Core 8.0.34
+
 Backend Framework: ASP.NET Core Web API (.NET 8)
+
+Both databases are hosted on the same local SQL Server
+instance and use separate physical database files.
+
+The test database was restored from a verified backup
+of the original database.
+
+All baseline migration operations and functional
+database tests were performed on the test database.
+
+The test database must be explicitly verified before
+executing migration or database modification commands.
+
+A session-specific environment variable is used to
+override the default connection string during testing.
+
+Database update commands must explicitly specify
+the intended test database connection.
 
 All frontend applications must communicate with
 SQL Server through the common backend API.
@@ -301,7 +331,9 @@ with other application tables.
 This is a simplified conceptual representation.
 ArticleCitation contains two foreign keys to Article.
 
-## 7. Existing Database Constraints
+## 7. Database Constraints
+
+### 7.1 Original Database Baseline
 
 Verified structural audit:
 
@@ -313,7 +345,7 @@ Verified structural audit:
 - Foreign keys are enabled and trusted.
 - Existing foreign keys use NO_ACTION behavior.
 
-Existing unique constraints:
+Original unique constraints:
 
 - UQ_Users_Email
 - UQ_ArticlePageRange_arid
@@ -321,30 +353,92 @@ Existing unique constraints:
 - UQ_ArticleReference_Author_Article
 - UQ_ArticleCitation_Pair
 
-These constraints must be preserved or deliberately
-updated through an approved schema change.
+### 7.2 Test Database After Baseline Synchronization
 
-## 8. Existing Database Indexes
+The approved baseline migration converted the five
+original unique constraints into equivalent unique
+indexes with the same names and indexed columns.
 
-Additional non-unique indexes:
+| Unique Index | Indexed Columns |
+|---|---|
+| UQ_Users_Email | Email |
+| UQ_ArticlePageRange_arid | arid |
+| UQ_AuthorArticle_Author_Article | aid, arid |
+| UQ_ArticleReference_Author_Article | aid, arid |
+| UQ_ArticleCitation_Pair | CitingArticleID, CitedArticleID |
+
+This change aligns the existing database uniqueness
+mechanism with Entity Framework Core model mappings.
+
+Uniqueness enforcement was verified through five
+duplicate insertion tests.
+
+All five tests passed with SQL Server error 2601.
+
+The original nine application primary keys and nine
+foreign keys remain unchanged.
+
+All foreign keys remain enabled and trusted.
+
+The original database retains its five unique
+constraints because the baseline migration has
+not been applied to it.
+
+## 8. Database Indexes
+
+### 8.1 Original Non-Unique Indexes
 
 - IX_Article_mid
 - IX_ArticleReference_arid
 - IX_Author_NormalizedName
 - IX_MissedReferences_NormalizedAuthorName
 
-Future indexes must be introduced according to
-actual query requirements and performance testing.
+### 8.2 Additional Test Database Indexes
 
-Potential candidates include:
+The baseline synchronization migration introduced:
 
-- Incoming article citation lookup.
-- Article authorship lookup.
-- Publication search and filtering.
-- Citation-based ranking.
+| Index | Table | Column |
+|---|---|---|
+| IX_ArticleCitation_CitedArticleID | ArticleCitation | CitedArticleID |
+| IX_AuthorArticle_arid | AuthorArticle | arid |
+| IX_MissedReferences_arid | MissedReferences | arid |
+
+These indexes align the database with the foreign key
+index conventions represented in the EF Core model.
+
+They also support incoming citation lookups, article
+authorship lookups and missed reference retrieval.
+
+### 8.3 Verified Index Counts
+
+| Index Category | Original Database | Test Database |
+|---|---:|---:|
+| Application clustered primary key indexes | 9 | 9 |
+| Unique constraint indexes | 5 | 0 |
+| Standalone unique indexes | 0 | 5 |
+| Non-unique nonclustered indexes | 4 | 7 |
+| Total application indexes | 18 | 21 |
+| Migration history primary key index | 1 | 1 |
+| Total indexes | 19 | 22 |
+
+All inspected application indexes are enabled.
+
+The baseline migration was successfully rolled back
+and reapplied, restoring the expected index structures
+at each stage.
+
+Future indexes must be introduced according to actual
+query requirements and performance testing.
+
+Potential future candidates include publication
+search, academic classification filtering and
+citation-based ranking.
 
 Avoid unnecessary indexing before query patterns
 and performance requirements are established.
+
+No performance benchmark has yet been conducted
+on populated academic datasets.
 
 ## 9. Existing Database Triggers
 
@@ -460,55 +554,167 @@ before use in the final reference matching workflow.
 
 ## 11. Current Database Record Status
 
-Verified on 28 November 2026:
+Verified on 28 November 2026 after baseline migration
+reapplication and functional database testing:
 
-| Table | Records |
-|---|---|
-| Users | 0 |
-| Magazine | 0 |
-| Article | 0 |
-| ArticlePageRange | 0 |
-| Author | 0 |
-| AuthorArticle | 0 |
-| ArticleReference | 0 |
-| ArticleCitation | 0 |
-| MissedReferences | 0 |
-| __EFMigrationsHistory | 1 |
+| Table | Original Database | Test Database |
+|---|---:|---:|
+| Users | 0 | 0 |
+| Magazine | 0 | 0 |
+| Article | 0 | 0 |
+| ArticlePageRange | 0 | 0 |
+| Author | 0 | 0 |
+| AuthorArticle | 0 | 0 |
+| ArticleReference | 0 | 0 |
+| ArticleCitation | 0 | 0 |
+| MissedReferences | 0 | 0 |
+| __EFMigrationsHistory | 1 | 2 |
 
-The existing database schema is available,
-but academic and user records have not been seeded.
+Both databases contain the existing nine application
+tables and the Entity Framework migration history table.
+
+Synthetic records were temporarily inserted into the
+test database during functional testing.
+
+All temporary application records were removed through
+transaction rollback.
+
+No verified academic or user records have been seeded.
+
+SQL Server identity counters may advance even when
+inserted records are rolled back. Identity counters
+were not reset after testing.
+
+Migration data preservation has not yet been verified
+against populated academic datasets.
 
 ## 12. Entity Framework Migration Status
 
-Existing migration:
+Entity Framework Core version: 8.0.34
+
+### 12.1 Original Migration
+
+Migration ID:
 
 20261122010117_InitialCreate
 
-Entity Framework version:
-
-8.0.34
-
-Identified issues:
+Original limitations:
 
 - Initial migration Up method is empty.
 - Initial migration Down method is empty.
-- Migration designer contains no application entities.
-- Model snapshot contains no application entities.
-- Existing SQL Server schema contains nine
-  application tables.
+- Original migration designer contains no application entities.
+- Original model snapshot contained no application entities.
+- SQL Server already contained nine application tables.
 
-The migration history record exists in SQL Server.
+This created an inconsistency between the existing
+database schema and the Entity Framework migration model.
 
-The current migration snapshot is inconsistent
-with the existing application database schema.
+The original migration files and migration history
+have been preserved.
 
-Generating and applying migrations without
-reconciliation may attempt to recreate tables
-that already exist.
+### 12.2 Baseline Synchronization Migration
 
-Do not execute Update-Database or apply new
-migrations until a safe migration strategy
-has been approved.
+Migration ID:
+
+20261128062520_SynchronizeExistingSchema
+
+Development branch:
+
+feature/database-improvements
+
+The approved migration reconciles the existing database
+schema with the current nine-entity EF Core model.
+
+The generated migration initially attempted to create
+existing application tables because the previous model
+snapshot was empty.
+
+The generated Up and Down methods were deliberately
+replaced with controlled reconciliation operations.
+
+The final migration Up method performs:
+
+- Five DropUniqueConstraint operations.
+- Five unique CreateIndex operations.
+- Three additional non-unique CreateIndex operations.
+
+The final migration Down method performs:
+
+- Three DropIndex operations for additional indexes.
+- Five DropIndex operations for standalone unique indexes.
+- Five AddUniqueConstraint operations to restore the
+  original unique constraints.
+
+Neither method creates or drops application tables,
+removes application columns or explicitly deletes
+application records.
+
+Existing Article and Author CitationCount defaults
+were mapped in ApplicationDbContext using
+HasDefaultValue(0).
+
+The corresponding default constraints already existed
+in SQL Server, so no database column modification
+was required.
+
+### 12.3 Migration Verification
+
+The baseline migration was:
+
+1. Generated without applying it to the database.
+2. Reviewed against the existing SQL Server schema.
+3. Modified to preserve existing application tables.
+4. Reviewed through generated forward and rollback SQL.
+5. Applied to the isolated test database.
+6. Verified through structural and functional tests.
+7. Rolled back to the original migration.
+8. Verified against the original database structure.
+9. Reapplied to the test database.
+10. Verified through final integrity checks.
+
+### 12.4 Current Migration History
+
+| Migration | Original Database | Test Database |
+|---|---|---|
+| 20261122010117_InitialCreate | Applied | Applied |
+| 20261128062520_SynchronizeExistingSchema | Not applied | Applied |
+
+### 12.5 Final Entity Framework Verification
+
+- DbContext: ApplicationDbContext.
+- Provider: Microsoft.EntityFrameworkCore.SqlServer.
+- Verified target: BIITDigitalLibraryDB_Test.
+- Applied test database migrations: 2.
+- Pending test database migrations: 0.
+- Pending model changes: None.
+- Final backend build: Successful.
+- Final build duration: 4.1 seconds.
+
+The current model and migration snapshot are synchronized.
+
+The test database structure was separately verified
+through SQL Server catalog inspection and functional
+testing.
+
+### 12.6 Fresh Database Initialization Limitation
+
+The original InitialCreate migration is empty.
+
+The synchronization migration assumes that the original
+application tables and constraints already exist.
+
+Consequently, the current migration chain cannot
+independently initialize a completely empty database.
+
+A reproducible original schema initialization script,
+including required triggers and stored procedures,
+must be prepared and practically verified.
+
+Original database migration requires separate approval.
+
+Future migrations must first be reviewed and tested
+against an isolated database before being applied
+to the original database.
 
 ## 13. Proposed Database Improvements
 
@@ -677,36 +883,91 @@ years, DOI values or citation counts.
 
 These are target security requirements.
 
-## 16. Database Backup Status
+## 16. Database Backup and Recovery Status
 
-Original database backup created on:
+### 16.1 Original Database Backup
 
-28 November 2026
+Backup date: 28 November 2026
 
-Backup type:
-
-Full, copy-only backup.
+Backup type: Full, copy-only backup with checksum.
 
 Backup filename:
 
 BIITDigitalLibraryDB_Original_2026-11-28.bak
 
-Verification:
+Backup size: 4,968,448 bytes.
 
+Local backup location:
+
+G:\FYP_Backups\Database\BIITDigitalLibraryDB_Original_2026-11-28.bak
+
+Verification command:
+
+```sql
 RESTORE VERIFYONLY
 FROM DISK = N'G:\FYP_Backups\Database\BIITDigitalLibraryDB_Original_2026-11-28.bak'
 WITH CHECKSUM;
+```
 
 Verified result:
 
 The backup set on file 1 is valid.
 
-The backup file is stored locally outside
-the GitHub repository.
+### 16.2 Practical Database Restoration
 
-Actual database restoration has not yet been tested.
+The original backup was successfully restored into:
 
-An independent external backup is recommended.
+BIITDigitalLibraryDB_Test
+
+Restoration date: 28 November 2026.
+
+The restoration used separate physical data and log
+files through the SQL Server MOVE option.
+
+The original database was not overwritten.
+
+Both databases were verified as ONLINE.
+
+Restored database verification included:
+
+- Application tables and column definitions.
+- Primary keys and foreign keys.
+- Unique constraints and indexes.
+- Identity column configuration.
+- Migration history.
+- Trigger and stored procedure definitions.
+- Application record counts.
+- SQL Server DBCC CHECKDB.
+
+The restored database successfully passed the
+structural and integrity verification.
+
+Actual backup recovery has therefore been demonstrated.
+
+### 16.3 Migration Safety Backups
+
+Pre-synchronization migration files and the original
+ApplicationDbContext were backed up locally.
+
+Forward and rollback SQL scripts were generated
+and reviewed before migration application.
+
+These files are stored in:
+
+G:\FYP_Backups\Migration_Baseline_2026-11-28
+
+### 16.4 Backup Limitations
+
+Database backups are stored locally outside GitHub.
+
+An independent external or approved private cloud
+backup is still recommended.
+
+The current local backup does not provide complete
+protection against physical disk failure.
+
+Database backups and original academic PDFs must
+not be committed to GitHub.
 
 ## 17. Safe Database Modification Workflow
 
@@ -714,46 +975,139 @@ Before every significant schema modification:
 
 1. Understand the approved requirement.
 2. Inspect affected tables and relationships.
-3. Review constraints, triggers and procedures.
-4. Verify that a current backup exists.
-5. Prepare the proposed schema changes.
-6. Obtain explicit approval.
-7. Apply changes using a controlled strategy.
-8. Synchronize Entity Framework models.
-9. Verify database integrity.
-10. Perform relevant functional testing.
-11. Update database and API documentation.
-12. Commit approved source and SQL script changes.
+3. Review constraints, indexes, triggers and procedures.
+4. Verify that a current recoverable backup exists.
+5. Verify the active Git development branch.
+6. Prepare the proposed schema and model changes.
+7. Generate and inspect the migration.
+8. Review forward and rollback SQL operations.
+9. Obtain explicit approval.
+10. Verify the isolated test database connection.
+11. Apply the approved migration to the test database.
+12. Verify schema and EF Core model consistency.
+13. Perform structural and functional testing.
+14. Test rollback and reapplication where appropriate.
+15. Verify database integrity and temporary data cleanup.
+16. Update relevant technical documentation.
+17. Review and commit approved source changes.
+18. Obtain separate approval before applying changes
+    to the original database.
 
-Database backups and original academic PDFs
-must not be committed to GitHub.
+Never assume that a successful application build
+proves database schema correctness.
+
+Never assume that an empty database migration test
+proves populated data preservation.
+
+A session-specific connection string override is
+a targeting safeguard, not a permission-level
+security boundary.
+
+Always verify the actual database name before
+executing database modification commands.
+
+Database backups and original academic PDFs must
+not be committed to GitHub.
 
 ## 18. Current Database Development Status
 
-Completed:
+Last updated: 28 November 2026
+
+### 18.1 Completed
 
 - Database connectivity verification.
-- Existing table inspection.
-- Column and data type inspection.
+- Existing table and column inspection.
 - Primary and foreign key inspection.
-- Unique constraint inspection.
-- Index inspection.
+- Unique constraint and index inspection.
 - Identity column inspection.
-- Trigger inspection.
-- Stored procedure inspection.
-- Migration history inspection.
-- Database backup and backup verification.
+- Trigger and stored procedure inspection.
+- Original migration history inspection.
+- Original database backup and checksum verification.
+- Successful restoration into an isolated test database.
+- Restored database structural verification.
+- Dedicated database improvement Git branch.
+- Safe test database connection configuration.
+- EF Core model snapshot synchronization.
+- Existing citation count default mappings.
+- Five unique constraint conversions on the test database.
+- Three additional foreign key indexes on the test database.
+- Forward and rollback migration SQL review.
+- Baseline migration application.
+- Functional database testing.
+- Migration rollback and structural verification.
+- Baseline migration reapplication.
+- Final SQL Server integrity verification.
+- Final EF Core migration and model verification.
+- Successful final backend build.
 
-Pending:
+### 18.2 Verified Testing Results
 
-- Safe migration synchronization.
-- Approved schema improvements.
+| Testing Category | Result |
+|---|---|
+| Unique index enforcement | 5/5 passed |
+| Article citation trigger | 7/7 passed |
+| Author citation trigger | 7/7 passed |
+| Missed reference reconciliation procedure | 9/9 passed |
+| Total functional tests | 28/28 passed |
+| Rollback structural checks | 11/11 passed |
+| Final structural checks | 13/13 passed |
+| SQL Server DBCC CHECKDB | Successful |
+| Pending EF Core model changes | None |
+| Temporary application records remaining | 0 |
+
+The baseline migration preserves the existing nine
+application tables, 43 application columns, nine
+primary keys, nine foreign keys, two citation count
+default constraints, two triggers and one stored procedure.
+
+The original database remains at its original migration.
+
+### 18.3 Current Technical Limitations
+
+- Baseline migration is verified only on the test database.
+- Populated academic data migration testing is pending.
+- Fresh database initialization is not yet supported
+  by the current migration chain alone.
+- Existing citation triggers handle INSERT and DELETE
+  but not UPDATE operations.
+- Concurrent database operations require further testing.
+- Existing author reconciliation is name-based.
+- Verified publication-level reference matching is
+  not yet implemented.
+- Index performance on populated academic datasets
+  has not yet been measured.
+
+### 18.4 Pending Development
+
+- Final documentation review and Git commit.
+- Feature branch synchronization with GitHub.
+- Independent external backup.
+- Reproducible original database initialization script.
+- Fresh database initialization testing.
+- Original database migration after separate approval.
+- Populated data preservation testing.
+- Author sequence implementation.
+- Printed and physical page number separation.
+- Department and area classification.
+- Complete bibliographic reference storage.
+- Reference review and confirmation workflow.
+- Citation integrity improvements.
+- Authentication data operations and security constraints.
 - Verified academic data seeding.
-- Authentication data operations.
-- Reference matching implementation.
-- Citation integrity testing.
-- Database integration testing.
-- Database restoration testing.
+- Database and API integration testing.
 
-No schema modification has been performed
-during the baseline inspection phase.
+### 18.5 Completion Assessment
+
+The baseline database synchronization and associated
+practical testing have been successfully completed
+on the isolated test database.
+
+This establishes a verified foundation for subsequent
+database schema improvements.
+
+It does not represent completion of the full database
+module or the overall FYP implementation.
+
+All subsequent functionality must be implemented,
+tested, documented and reviewed before being marked
+as completed.

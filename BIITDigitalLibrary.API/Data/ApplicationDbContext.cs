@@ -49,6 +49,7 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Mid).HasColumnName("mid");
             entity.Property(e => e.Title).HasMaxLength(500);
             entity.Property(e => e.Topic).HasMaxLength(150);
+            entity.Property(e => e.CitationCount).HasDefaultValue(0);
 
             entity.HasOne(d => d.MidNavigation).WithMany(p => p.Articles)
                 .HasForeignKey(d => d.Mid)
@@ -130,6 +131,7 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Aid).HasColumnName("aid");
             entity.Property(e => e.Name).HasMaxLength(150);
             entity.Property(e => e.NormalizedName).HasMaxLength(150);
+            entity.Property(e => e.CitationCount).HasDefaultValue(0);
         });
 
         modelBuilder.Entity<AuthorArticle>(entity =>

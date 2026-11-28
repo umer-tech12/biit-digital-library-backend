@@ -5,10 +5,73 @@ will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Dedicated test database: BIITDigitalLibraryDB_Test.
+- Database migration synchronization using
+  20261128062520_SynchronizeExistingSchema.
+- Three additional foreign key indexes:
+  - IX_ArticleCitation_CitedArticleID
+  - IX_AuthorArticle_arid
+  - IX_MissedReferences_arid
+- Dedicated feature/database-improvements Git branch.
+
+### Changed
+
+- Synchronized the Entity Framework Core model snapshot
+  with the existing nine-entity database model.
+- Converted five existing unique constraints into
+  equivalent unique indexes while preserving uniqueness.
+- Configured existing Article and Author CitationCount
+  default values in ApplicationDbContext.
+- Preserved existing application tables, columns,
+  primary keys, foreign keys, triggers and stored procedure.
+
+### Verified
+
+- Original database backup successfully restored into
+  an isolated test database.
+- Restored database structure and SQL module definitions
+  compared against the original database.
+- Baseline migration successfully applied, rolled back
+  and reapplied on the test database.
+- Unique index enforcement: 5/5 tests passed.
+- Article citation trigger: 7/7 tests passed.
+- Author citation trigger: 7/7 tests passed.
+- Missed reference reconciliation procedure: 9/9 tests passed.
+- Combined functional testing: 28/28 tests passed.
+- Migration rollback structural verification:
+  11/11 checks passed.
+- Final structural verification: 13/13 checks passed.
+- SQL Server DBCC CHECKDB completed successfully.
+- All temporary application test records removed.
+- Original database migration history remained unchanged.
+- Entity Framework reported no pending model changes.
+- Final .NET 8 backend build completed successfully.
+
+### Current Limitations
+
+- Baseline migration has only been applied to the
+  isolated test database.
+- Original database migration requires separate approval.
+- Fresh database initialization requires a reproducible
+  original schema creation script and practical testing.
+- Migration data preservation has not been tested
+  against populated academic datasets.
+- Existing citation triggers handle INSERT and DELETE
+  operations but not UPDATE operations.
+- Concurrent citation and reconciliation operations
+  require further testing.
+- Existing author reconciliation is name-based and
+  does not establish verified publication-level matching.
+- Identity counters may advance during rolled-back tests.
+
 ### Planned
 
 - Database schema improvements
-- Entity Framework migration synchronization
+- Original database baseline migration after approval
+- Fresh database initialization and verification
+- Populated academic data migration testing
 - Verified academic data seeding
 - Authentication and role-based authorization
 - Publication discovery and search APIs
@@ -70,6 +133,7 @@ will be documented in this file.
 - Demonstration and pitching strategy documented in DEMO_GUIDE.md.
 - Clickable documentation links added to README.md.
 - Verified functionality distinguished from planned implementation.
+
 ### Known Limitations
 
 - Machine-specific configuration and parser paths.
