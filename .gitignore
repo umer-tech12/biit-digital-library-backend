@@ -1,0 +1,49 @@
+# Visual Studio generated files
+.vs/
+*.user
+*.suo
+
+# ASP.NET Core build files
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Python parser generated output
+parsed_output.json
+parsed_output_backup.json
+
+# Local configuration and secrets
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.p12
+
+# Database backup and data files
+*.bak
+*.mdf
+*.ldf
+*.bacpac
+
+# Original academic PDF files
+*.pdf
+
+# Temporary files and logs
+*.tmp
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

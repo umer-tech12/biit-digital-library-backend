@@ -1,0 +1,6 @@
+@BIITDigitalLibrary.API_HostAddress = http://localhost:5139
+
+GET {{BIITDigitalLibrary.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
