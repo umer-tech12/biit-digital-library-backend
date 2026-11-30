@@ -63,6 +63,10 @@ namespace BIITDigitalLibrary.API.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(0);
 
+                    b.Property<string>("DOI")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<int>("Mid")
                         .HasColumnType("int")
                         .HasColumnName("mid");
@@ -79,6 +83,8 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.HasKey("Arid");
 
                     b.HasIndex(new[] { "AreaId" }, "IX_Article_AreaId");
+
+                    b.HasIndex(new[] { "DOI" }, "IX_Article_DOI");
 
                     b.HasIndex(new[] { "Mid" }, "IX_Article_mid");
 
@@ -300,6 +306,9 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Property<int>("SourceArticleId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SourcePdfPage")
+                        .HasColumnType("int");
+
                     b.Property<string>("Title")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -328,6 +337,8 @@ namespace BIITDigitalLibrary.API.Migrations
                             t.HasCheckConstraint("CK_BibliographicReference_Number", "[ReferenceNumber] IS NULL OR [ReferenceNumber] > 0");
 
                             t.HasCheckConstraint("CK_BibliographicReference_ReviewStatus", "[ReviewStatus] IN ('Pending', 'Confirmed', 'Unmatched', 'Rejected')");
+
+                            t.HasCheckConstraint("CK_BibliographicReference_SourcePdfPage", "[SourcePdfPage] IS NULL OR [SourcePdfPage] > 0");
 
                             t.HasCheckConstraint("CK_BibliographicReference_Year", "[Year] IS NULL OR [Year] BETWEEN 1000 AND 9999");
                         });

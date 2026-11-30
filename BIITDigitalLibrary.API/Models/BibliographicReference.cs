@@ -8,6 +8,9 @@ public partial class BibliographicReference
 
     public int? ReferenceNumber { get; set; }
 
+    // Physical page position within the source PDF (1-based).
+    public int? SourcePdfPage { get; set; }
+
     public string? RawReference { get; set; }
 
     public string? Title { get; set; }

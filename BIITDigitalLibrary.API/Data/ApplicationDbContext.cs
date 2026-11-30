@@ -61,10 +61,13 @@ public partial class ApplicationDbContext : DbContext
 
             entity.HasIndex(e => e.Mid, "IX_Article_mid");
 
+            entity.HasIndex(e => e.DOI, "IX_Article_DOI");
+
             entity.Property(e => e.Arid).HasColumnName("arid");
             entity.Property(e => e.Mid).HasColumnName("mid");
             entity.Property(e => e.Title).HasMaxLength(500);
             entity.Property(e => e.Topic).HasMaxLength(150);
+            entity.Property(e => e.DOI).HasMaxLength(500);
             entity.Property(e => e.CitationCount).HasDefaultValue(0);
 
             entity.HasOne(d => d.MidNavigation).WithMany(p => p.Articles)
@@ -316,6 +319,10 @@ public partial class ApplicationDbContext : DbContext
             tb.HasCheckConstraint(
                 "CK_BibliographicReference_Number",
                 "[ReferenceNumber] IS NULL OR [ReferenceNumber] > 0");
+
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_SourcePdfPage",
+                "[SourcePdfPage] IS NULL OR [SourcePdfPage] > 0");
 
             tb.HasCheckConstraint(
                 "CK_BibliographicReference_Year",

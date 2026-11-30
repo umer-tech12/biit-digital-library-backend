@@ -1382,3 +1382,41 @@ without recreating or removing it during migration operations.
 
 Database integrity does not replace application-level
 authentication and authorization.
+
+
+## Publication Metadata Completion
+
+Migration: `20261130202855_CompletePublicationMetadata`
+
+Added the following metadata fields:
+
+- Article.DOI: nullable NVARCHAR(500).
+- BibliographicReference.SourcePdfPage: nullable INT.
+
+Added database objects:
+
+- IX_Article_DOI: non-unique DOI lookup index.
+- CK_BibliographicReference_SourcePdfPage:
+  permits NULL or positive physical PDF page numbers.
+
+SourcePdfPage represents a 1-based physical page position
+within the original PDF, not a printed academic page number.
+
+### Verification
+
+- Forward and rollback SQL scripts reviewed.
+- Migration applied successfully to the test database.
+- All 14 functional tests passed.
+- Both new columns and database objects verified.
+- Synthetic records removed through transaction rollback.
+- Migration rollback and reapplication succeeded.
+- No pending EF Core model changes remain.
+
+### Application-Level Responsibilities
+
+- DOI normalization and duplicate detection.
+- DOI-based reference matching.
+- Source PDF page validation against actual PDF boundaries.
+- Preservation of unavailable metadata as NULL.
+
+Rollback removes both new columns and their stored metadata.

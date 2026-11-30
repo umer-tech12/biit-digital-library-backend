@@ -163,6 +163,7 @@ implementation and relevant testing have been performed.
 ## Core Database Metadata Improvements — 2026-11-30
 
 ### Added
+
 - AuthorOrder for original publication author sequence.
 - Separate physical PDF page positions.
 - Author sequence and page range validation constraints.
@@ -170,17 +171,20 @@ implementation and relevant testing have been performed.
 - Database initialization documentation.
 
 ### Changed
+
 - Printed academic page numbers are now nullable.
 - Author sequence uniqueness enforced per article.
 - Existing page range constraint updated.
 
 ### Verified
+
 - Backend build successful.
 - All 13 functional database tests passed.
 - Migration rollback and reapplication successful.
 - No pending EF Core model changes.
 
 ### Pending
+
 - Final DBCC integrity confirmation.
 - Latest migration verification on InitTest.
 - Populated database metadata backfill strategy.
@@ -188,12 +192,14 @@ implementation and relevant testing have been performed.
 ## Academic Classification — 2026-11-30
 
 ### Added
+
 - Department and Area database entities.
 - Optional article classification.
 - Classification uniqueness and foreign key constraints.
 - Area-based article filtering index.
 
 ### Verified
+
 - Backend build successful.
 - Structural verification passed.
 - All 12 functional tests passed.
@@ -251,12 +257,21 @@ implementation and relevant testing have been performed.
 - Concurrent transaction testing.
 - Historical count repair.
 
-
 ### Database - User Integrity (2026-12-01)
 
 - Added non-empty FullName, Email, and PasswordHash constraints.
 - Preserved the existing Student/Librarian role constraint.
 - Verified case-insensitive email uniqueness.
 - Passed all 17 user integrity tests.
+- Verified migration rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+### Database - Publication Metadata (2026-12-01)
+
+- Added nullable DOI metadata to Article.
+- Added reference source PDF page tracking.
+- Added a non-unique DOI lookup index.
+- Added positive source PDF page validation.
+- Passed all 14 publication metadata tests.
 - Verified migration rollback and reapplication.
 - Confirmed EF Core model synchronization.

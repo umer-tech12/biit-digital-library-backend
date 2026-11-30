@@ -13,6 +13,8 @@ public partial class Article
 
     public string? Topic { get; set; }
 
+    public string? DOI { get; set; }
+
     public int? AreaId { get; set; }
 
     public int CitationCount { get; set; }
