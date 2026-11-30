@@ -1281,3 +1281,25 @@ Core author sequence and page metadata implementation is
 complete on the isolated development database.
 
 Final verification and Git synchronization remain pending.
+
+## 19. Academic Classification — 30 November 2026
+
+- Department and Area models implemented.
+- Article classification relationship implemented.
+- EF Core migration generated, reviewed and applied.
+- Structural verification passed.
+- All 12 functional tests passed.
+- Temporary test records rolled back successfully.
+- Migration rollback and reapplication verified.
+- EF Core model synchronized.
+- Original database remains unchanged.
+
+Status: Database-level implementation and testing complete.
+
+Pending:
+- Git synchronization.
+- Final database integrity and initialization verification.
+- Verified classification data import.
+- Search API and frontend integration.
+
+Next phase: Bibliographic Reference Storage.

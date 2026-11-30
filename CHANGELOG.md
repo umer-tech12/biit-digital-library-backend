@@ -184,3 +184,18 @@ implementation and relevant testing have been performed.
 - Final DBCC integrity confirmation.
 - Latest migration verification on InitTest.
 - Populated database metadata backfill strategy.
+
+## Academic Classification — 2026-11-30
+
+### Added
+- Department and Area database entities.
+- Optional article classification.
+- Classification uniqueness and foreign key constraints.
+- Area-based article filtering index.
+
+### Verified
+- Backend build successful.
+- Structural verification passed.
+- All 12 functional tests passed.
+- Migration rollback and reapplication successful.
+- No pending EF Core model changes.

@@ -13,6 +13,8 @@ public partial class Article
 
     public string? Topic { get; set; }
 
+    public int? AreaId { get; set; }
+
     public int CitationCount { get; set; }
 
     public virtual ICollection<ArticleCitation> ArticleCitationCitedArticles { get; set; } = new List<ArticleCitation>();
@@ -26,6 +28,8 @@ public partial class Article
     public virtual ICollection<AuthorArticle> AuthorArticles { get; set; } = new List<AuthorArticle>();
 
     public virtual Magazine MidNavigation { get; set; } = null!;
+
+    public virtual Area? Area { get; set; }
 
     public virtual ICollection<MissedReference> MissedReferences { get; set; } = new List<MissedReference>();
 }

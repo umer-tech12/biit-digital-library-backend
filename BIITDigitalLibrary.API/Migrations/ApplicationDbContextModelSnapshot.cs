@@ -22,6 +22,30 @@ namespace BIITDigitalLibrary.API.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.Area", b =>
+                {
+                    b.Property<int>("AreaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AreaId"));
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("AreaId");
+
+                    b.HasIndex(new[] { "DepartmentId", "Name" }, "UQ_Area_Department_Name")
+                        .IsUnique();
+
+                    b.ToTable("Area", (string)null);
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Article", b =>
                 {
                     b.Property<int>("Arid")
@@ -30,6 +54,9 @@ namespace BIITDigitalLibrary.API.Migrations
                         .HasColumnName("arid");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Arid"));
+
+                    b.Property<int?>("AreaId")
+                        .HasColumnType("int");
 
                     b.Property<int>("CitationCount")
                         .ValueGeneratedOnAdd()
@@ -50,6 +77,8 @@ namespace BIITDigitalLibrary.API.Migrations
                         .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Arid");
+
+                    b.HasIndex(new[] { "AreaId" }, "IX_Article_AreaId");
 
                     b.HasIndex(new[] { "Mid" }, "IX_Article_mid");
 
@@ -224,6 +253,27 @@ namespace BIITDigitalLibrary.API.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.Department", b =>
+                {
+                    b.Property<int>("DepartmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DepartmentId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("DepartmentId");
+
+                    b.HasIndex(new[] { "Name" }, "UQ_Department_Name")
+                        .IsUnique();
+
+                    b.ToTable("Department", (string)null);
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Magazine", b =>
                 {
                     b.Property<int>("Mid")
@@ -347,13 +397,33 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.Area", b =>
+                {
+                    b.HasOne("BIITDigitalLibrary.API.Models.Department", "Department")
+                        .WithMany("Areas")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_Area_Department");
+
+                    b.Navigation("Department");
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Article", b =>
                 {
+                    b.HasOne("BIITDigitalLibrary.API.Models.Area", "Area")
+                        .WithMany("Articles")
+                        .HasForeignKey("AreaId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_Article_Area");
+
                     b.HasOne("BIITDigitalLibrary.API.Models.Magazine", "MidNavigation")
                         .WithMany("Articles")
                         .HasForeignKey("Mid")
                         .IsRequired()
                         .HasConstraintName("FK_Article_Magazine");
+
+                    b.Navigation("Area");
 
                     b.Navigation("MidNavigation");
                 });
@@ -437,6 +507,11 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Navigation("Ar");
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.Area", b =>
+                {
+                    b.Navigation("Articles");
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Article", b =>
                 {
                     b.Navigation("ArticleCitationCitedArticles");
@@ -457,6 +532,11 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Navigation("ArticleReferences");
 
                     b.Navigation("AuthorArticles");
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.Department", b =>
+                {
+                    b.Navigation("Areas");
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Magazine", b =>

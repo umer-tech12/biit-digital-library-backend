@@ -28,6 +28,10 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<AuthorArticle> AuthorArticles { get; set; }
 
+    public virtual DbSet<Department> Departments { get; set; }
+
+    public virtual DbSet<Area> Areas { get; set; }
+
     public virtual DbSet<Magazine> Magazines { get; set; }
 
     public virtual DbSet<MissedReference> MissedReferences { get; set; }
@@ -39,6 +43,15 @@ public partial class ApplicationDbContext : DbContext
     {
         modelBuilder.Entity<Article>(entity =>
         {
+
+            entity.HasIndex(e => e.AreaId, "IX_Article_AreaId");
+
+            entity.HasOne(d => d.Area)
+                .WithMany(p => p.Articles)
+                .HasForeignKey(d => d.AreaId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_Article_Area");
+
             entity.HasKey(e => e.Arid);
 
             entity.ToTable("Article");
@@ -219,6 +232,41 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.FullName).HasMaxLength(150);
             entity.Property(e => e.PasswordHash).HasMaxLength(255);
             entity.Property(e => e.Role).HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<Department>(entity =>
+        {
+            entity.HasKey(e => e.DepartmentId);
+
+            entity.ToTable("Department");
+
+            entity.HasIndex(e => e.Name, "UQ_Department_Name")
+            .IsUnique();
+
+            entity.Property(e => e.Name)
+            .IsRequired()
+            .HasMaxLength(150);
+        });
+
+        modelBuilder.Entity<Area>(entity =>
+        {
+            entity.HasKey(e => e.AreaId);
+
+            entity.ToTable("Area");
+
+            entity.HasIndex(e => new { e.DepartmentId, e.Name },
+            "UQ_Area_Department_Name")
+            .IsUnique();
+
+            entity.Property(e => e.Name)
+            .IsRequired()
+            .HasMaxLength(150);
+
+            entity.HasOne(d => d.Department)
+            .WithMany(p => p.Areas)
+            .HasForeignKey(d => d.DepartmentId)
+            .OnDelete(DeleteBehavior.NoAction)
+            .HasConstraintName("FK_Area_Department");
         });
 
         OnModelCreatingPartial(modelBuilder);

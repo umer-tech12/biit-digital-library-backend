@@ -1245,3 +1245,23 @@ Detailed initialization instructions are available in [Database Initialization R
 - Physical page limits must also be validated against the original PDF.
 - Latest migration verification on InitTest remains pending.
 - Non-numeric printed page labels are not currently supported.
+
+## Academic Classification — 30 November 2026
+
+- Added Department and Area entities.
+- Added nullable AreaId to Article.
+- Enforced unique department names and area names per department.
+- Configured foreign keys without cascade deletion.
+- Added an index for area-based article filtering.
+- Migration: 20261130182115_AddAcademicClassification.
+- Database structure: 11 tables, 52 columns, 11 primary keys,
+  and 11 foreign keys.
+- Structural verification passed.
+- Functional tests: 12/12 passed.
+- Migration rollback and reapplication successful.
+- No pending EF Core model changes.
+
+Classification values will be populated using verified academic data.
+Search API and frontend filter integration remain pending.
+Rollback removes classification data and must not be performed
+on a populated database without an approved recovery strategy.
