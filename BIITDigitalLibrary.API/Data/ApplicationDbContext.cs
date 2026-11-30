@@ -226,16 +226,51 @@ public partial class ApplicationDbContext : DbContext
                 .HasConstraintName("FK_MissedReferences_Article");
         });
 
+
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasIndex(e => e.Email, "UQ_Users_Email").IsUnique();
+            entity.ToTable("Users", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_Users_Role",
+                    "[Role] = 'Student' OR [Role] = 'Librarian'");
 
-            entity.Property(e => e.UserId).HasColumnName("UserID");
-            entity.Property(e => e.Email).HasMaxLength(150);
-            entity.Property(e => e.FullName).HasMaxLength(150);
-            entity.Property(e => e.PasswordHash).HasMaxLength(255);
-            entity.Property(e => e.Role).HasMaxLength(20);
+                tb.HasCheckConstraint(
+                    "CK_Users_FullName_NotEmpty",
+                    "LEN(LTRIM(RTRIM([FullName]))) > 0");
+
+                tb.HasCheckConstraint(
+                    "CK_Users_Email_NotEmpty",
+                    "LEN(LTRIM(RTRIM([Email]))) > 0");
+
+                tb.HasCheckConstraint(
+                    "CK_Users_PasswordHash_NotEmpty",
+                    "LEN(LTRIM(RTRIM([PasswordHash]))) > 0");
+            });
+
+            entity.HasIndex(e => e.Email, "UQ_Users_Email")
+                .IsUnique();
+
+            entity.Property(e => e.UserId)
+                .HasColumnName("UserID");
+
+            entity.Property(e => e.FullName)
+                .IsRequired()
+                .HasMaxLength(150);
+
+            entity.Property(e => e.Email)
+                .IsRequired()
+                .HasMaxLength(150);
+
+            entity.Property(e => e.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(255);
+
+            entity.Property(e => e.Role)
+                .IsRequired()
+                .HasMaxLength(20);
         });
+
 
         modelBuilder.Entity<Department>(entity =>
         {

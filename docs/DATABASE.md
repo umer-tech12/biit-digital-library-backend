@@ -1338,3 +1338,47 @@ Pending:
 - Transactional citation synchronization service.
 - Concurrent transaction testing.
 - Historical citation count repair.
+
+
+## User and Authentication Integrity
+
+Migration: `20261130200516_ImproveUserIntegrity`
+
+The Users table retains its existing structure, primary key,
+case-insensitive unique email index, and Student/Librarian
+role constraint.
+
+Three additional check constraints were introduced:
+
+- CK_Users_FullName_NotEmpty
+- CK_Users_Email_NotEmpty
+- CK_Users_PasswordHash_NotEmpty
+
+These constraints prevent empty and ordinary space-only
+values from being stored.
+
+The existing CK_Users_Role constraint was mapped in EF Core
+without recreating or removing it during migration operations.
+
+### Verification
+
+- Migration applied successfully to BIITDigitalLibraryDB_Test.
+- All four user check constraints are enabled and trusted.
+- All 17 structural/functional test cases passed.
+- Duplicate and case-insensitive duplicate emails were rejected.
+- Invalid roles, empty fields, and NULL values were rejected.
+- Synthetic user records were removed through transaction rollback.
+- Migration rollback and reapplication succeeded.
+- No pending EF Core model changes remain.
+
+### Remaining Authentication Requirements
+
+- Email normalization and format validation.
+- Secure password hashing and verification.
+- JWT authentication.
+- Role-based authorization.
+- Prevention of unauthorized librarian registration.
+- Complete application-level whitespace validation.
+
+Database integrity does not replace application-level
+authentication and authorization.

@@ -250,3 +250,13 @@ implementation and relevant testing have been performed.
 - Automatic citation relationship synchronization.
 - Concurrent transaction testing.
 - Historical count repair.
+
+
+### Database - User Integrity (2026-12-01)
+
+- Added non-empty FullName, Email, and PasswordHash constraints.
+- Preserved the existing Student/Librarian role constraint.
+- Verified case-insensitive email uniqueness.
+- Passed all 17 user integrity tests.
+- Verified migration rollback and reapplication.
+- Confirmed EF Core model synchronization.

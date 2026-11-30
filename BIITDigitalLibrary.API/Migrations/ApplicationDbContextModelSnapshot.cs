@@ -511,7 +511,16 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.HasIndex(new[] { "Email" }, "UQ_Users_Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_Email_NotEmpty", "LEN(LTRIM(RTRIM([Email]))) > 0");
+
+                            t.HasCheckConstraint("CK_Users_FullName_NotEmpty", "LEN(LTRIM(RTRIM([FullName]))) > 0");
+
+                            t.HasCheckConstraint("CK_Users_PasswordHash_NotEmpty", "LEN(LTRIM(RTRIM([PasswordHash]))) > 0");
+
+                            t.HasCheckConstraint("CK_Users_Role", "[Role] = 'Student' OR [Role] = 'Librarian'");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Area", b =>
