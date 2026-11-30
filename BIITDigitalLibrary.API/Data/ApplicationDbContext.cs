@@ -57,7 +57,12 @@ public partial class ApplicationDbContext : DbContext
 
             entity.HasKey(e => e.Arid);
 
-            entity.ToTable("Article");
+            entity.ToTable("Article", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_Article_CitationCount",
+                    "[CitationCount] >= 0");
+            });
 
             entity.HasIndex(e => e.Mid, "IX_Article_mid");
 
@@ -78,7 +83,14 @@ public partial class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ArticleCitation>(entity =>
         {
-            entity.ToTable("ArticleCitation", tb => tb.HasTrigger("TR_ArticleCitation_UpdateArticleCount"));
+            entity.ToTable("ArticleCitation", tb =>
+            {
+                tb.HasTrigger("TR_ArticleCitation_UpdateArticleCount");
+
+                tb.HasCheckConstraint(
+                    "CK_ArticleCitation_NoSelfCitation",
+                    "[CitingArticleID] <> [CitedArticleID]");
+            });
 
             entity.HasIndex(e => new { e.CitingArticleId, e.CitedArticleId }, "UQ_ArticleCitation_Pair").IsUnique();
 
@@ -156,7 +168,12 @@ public partial class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Aid);
 
-            entity.ToTable("Author");
+            entity.ToTable("Author", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_Author_CitationCount",
+                    "[CitationCount] >= 0");
+            });
 
             entity.HasIndex(e => e.NormalizedName, "IX_Author_NormalizedName");
 
@@ -200,7 +217,20 @@ public partial class ApplicationDbContext : DbContext
         {
             entity.HasKey(e => e.Mid);
 
-            entity.ToTable("Magazine");
+            entity.ToTable("Magazine", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_Magazine_Issue",
+                    "[Issue] IS NULL OR [Issue] >= 0");
+
+                tb.HasCheckConstraint(
+                    "CK_Magazine_Volume",
+                    "[Volume] IS NULL OR [Volume] >= 0");
+
+                tb.HasCheckConstraint(
+                    "CK_Magazine_Year",
+                    "[Year] IS NULL OR [Year] BETWEEN 1000 AND 9999");
+            });
 
             entity.Property(e => e.Mid).HasColumnName("mid");
             entity.Property(e => e.Editor).HasMaxLength(150);
@@ -212,6 +242,15 @@ public partial class ApplicationDbContext : DbContext
         modelBuilder.Entity<MissedReference>(entity =>
         {
             entity.HasKey(e => e.MissedId);
+
+            entity.ToTable("MissedReferences", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_MissedReferences_Pages",
+                    "([PFrom] IS NULL OR [PFrom] > 0) AND " +
+                    "([PTo] IS NULL OR [PTo] >= 0) AND " +
+                    "([PFrom] IS NULL OR [PTo] IS NULL OR [PTo] >= [PFrom])");
+            });
 
             entity.HasIndex(e => e.NormalizedAuthorName, "IX_MissedReferences_NormalizedAuthorName");
 

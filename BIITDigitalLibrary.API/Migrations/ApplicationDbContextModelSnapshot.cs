@@ -88,7 +88,10 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.HasIndex(new[] { "Mid" }, "IX_Article_mid");
 
-                    b.ToTable("Article", (string)null);
+                    b.ToTable("Article", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Article_CitationCount", "[CitationCount] >= 0");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.ArticleCitation", b =>
@@ -118,6 +121,8 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.ToTable("ArticleCitation", null, t =>
                         {
                             t.HasTrigger("TR_ArticleCitation_UpdateArticleCount");
+
+                            t.HasCheckConstraint("CK_ArticleCitation_NoSelfCitation", "[CitingArticleID] <> [CitedArticleID]");
                         });
 
                     b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
@@ -222,7 +227,10 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.HasIndex(new[] { "NormalizedName" }, "IX_Author_NormalizedName");
 
-                    b.ToTable("Author", (string)null);
+                    b.ToTable("Author", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Author_CitationCount", "[CitationCount] >= 0");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.AuthorArticle", b =>
@@ -439,7 +447,14 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.HasKey("Mid");
 
-                    b.ToTable("Magazine", (string)null);
+                    b.ToTable("Magazine", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Magazine_Issue", "[Issue] IS NULL OR [Issue] >= 0");
+
+                            t.HasCheckConstraint("CK_Magazine_Volume", "[Volume] IS NULL OR [Volume] >= 0");
+
+                            t.HasCheckConstraint("CK_Magazine_Year", "[Year] IS NULL OR [Year] BETWEEN 1000 AND 9999");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.MissedReference", b =>
@@ -485,7 +500,10 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.HasIndex(new[] { "NormalizedAuthorName" }, "IX_MissedReferences_NormalizedAuthorName");
 
-                    b.ToTable("MissedReferences");
+                    b.ToTable("MissedReferences", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_MissedReferences_Pages", "([PFrom] IS NULL OR [PFrom] > 0) AND ([PTo] IS NULL OR [PTo] >= 0) AND ([PFrom] IS NULL OR [PTo] IS NULL OR [PTo] >= [PFrom])");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.User", b =>

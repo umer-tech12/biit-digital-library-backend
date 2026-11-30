@@ -71,7 +71,7 @@ Application tables:
 
 System table:
 
-- __EFMigrationsHistory
+- \_\_EFMigrationsHistory
 
 ## 4. Existing Table Structures
 
@@ -82,13 +82,13 @@ Store application user accounts.
 
 Columns:
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| UserID | INT | Primary Key |
-| FullName | NVARCHAR(150) | Required |
-| Email | NVARCHAR(150) | Required, Unique |
-| PasswordHash | NVARCHAR(255) | Required |
-| Role | NVARCHAR(20) | Required |
+| Column       | Data Type     | Constraint       |
+| ------------ | ------------- | ---------------- |
+| UserID       | INT           | Primary Key      |
+| FullName     | NVARCHAR(150) | Required         |
+| Email        | NVARCHAR(150) | Required, Unique |
+| PasswordHash | NVARCHAR(255) | Required         |
+| Role         | NVARCHAR(20)  | Required         |
 
 Supported application roles:
 
@@ -106,16 +106,16 @@ that secure authentication is already implemented.
 Purpose:
 Store parent academic publication issue information.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| mid | INT | Primary Key |
-| Name | NVARCHAR(255) | Required |
-| Volume | INT | Nullable |
-| Issue | INT | Nullable |
-| Editor | NVARCHAR(150) | Nullable |
-| Publisher | NVARCHAR(150) | Nullable |
-| Year | INT | Nullable |
-| PdfFilePath | NVARCHAR(500) | Nullable |
+| Column      | Data Type     | Constraint  |
+| ----------- | ------------- | ----------- |
+| mid         | INT           | Primary Key |
+| Name        | NVARCHAR(255) | Required    |
+| Volume      | INT           | Nullable    |
+| Issue       | INT           | Nullable    |
+| Editor      | NVARCHAR(150) | Nullable    |
+| Publisher   | NVARCHAR(150) | Nullable    |
+| Year        | INT           | Nullable    |
+| PdfFilePath | NVARCHAR(500) | Nullable    |
 
 One magazine may contain multiple articles.
 
@@ -124,13 +124,13 @@ One magazine may contain multiple articles.
 Purpose:
 Store individual academic articles.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| arid | INT | Primary Key |
-| mid | INT | Foreign Key |
-| Title | NVARCHAR(500) | Required |
-| Topic | NVARCHAR(150) | Nullable |
-| CitationCount | INT | Default 0 |
+| Column        | Data Type     | Constraint  |
+| ------------- | ------------- | ----------- |
+| arid          | INT           | Primary Key |
+| mid           | INT           | Foreign Key |
+| Title         | NVARCHAR(500) | Required    |
+| Topic         | NVARCHAR(150) | Nullable    |
+| CitationCount | INT           | Default 0   |
 
 Foreign Key:
 
@@ -144,12 +144,12 @@ its original parent publication.
 Purpose:
 Store article page range information.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| pageRangeId | INT | Primary Key |
-| arid | INT | Foreign Key, Unique |
-| pgStart | INT | Required |
-| pgEnd | INT | Required |
+| Column      | Data Type | Constraint          |
+| ----------- | --------- | ------------------- |
+| pageRangeId | INT       | Primary Key         |
+| arid        | INT       | Foreign Key, Unique |
+| pgStart     | INT       | Required            |
+| pgEnd       | INT       | Required            |
 
 Foreign Key:
 
@@ -166,12 +166,12 @@ printed and physical PDF page numbers.
 Purpose:
 Store academic author information.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| Aid | INT | Primary Key |
-| Name | NVARCHAR(150) | Required |
-| NormalizedName | NVARCHAR(150) | Nullable |
-| CitationCount | INT | Default 0 |
+| Column         | Data Type     | Constraint  |
+| -------------- | ------------- | ----------- |
+| Aid            | INT           | Primary Key |
+| Name           | NVARCHAR(150) | Required    |
+| NormalizedName | NVARCHAR(150) | Nullable    |
+| CitationCount  | INT           | Default 0   |
 
 NormalizedName supports author lookup and matching.
 
@@ -183,11 +183,11 @@ represent the same academic author.
 Purpose:
 Represent article authorship relationships.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| id | INT | Primary Key |
-| aid | INT | Foreign Key |
-| arid | INT | Foreign Key |
+| Column | Data Type | Constraint  |
+| ------ | --------- | ----------- |
+| id     | INT       | Primary Key |
+| aid    | INT       | Foreign Key |
+| arid   | INT       | Foreign Key |
 
 Foreign Keys:
 
@@ -208,11 +208,11 @@ The current schema does not preserve author order.
 Purpose:
 Associate a source article with a referenced author.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| id | INT | Primary Key |
-| aid | INT | Foreign Key |
-| arid | INT | Foreign Key |
+| Column | Data Type | Constraint  |
+| ------ | --------- | ----------- |
+| id     | INT       | Primary Key |
+| aid    | INT       | Foreign Key |
+| arid   | INT       | Foreign Key |
 
 Foreign Keys:
 
@@ -236,11 +236,11 @@ by a single author-article relationship.
 Purpose:
 Represent article-to-article citation relationships.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| ArticleCitationID | INT | Primary Key |
-| CitingArticleID | INT | Foreign Key |
-| CitedArticleID | INT | Foreign Key |
+| Column            | Data Type | Constraint  |
+| ----------------- | --------- | ----------- |
+| ArticleCitationID | INT       | Primary Key |
+| CitingArticleID   | INT       | Foreign Key |
+| CitedArticleID    | INT       | Foreign Key |
 
 Foreign Keys:
 
@@ -263,16 +263,16 @@ relationships between the same two articles.
 Purpose:
 Store unresolved reference information.
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| missedId | INT | Primary Key |
-| arid | INT | Foreign Key |
-| ReferredAuthorName | NVARCHAR(150) | Required |
-| NormalizedAuthorName | NVARCHAR(150) | Nullable |
-| Title | NVARCHAR(500) | Nullable |
-| Year | INT | Nullable |
-| PFrom | INT | Nullable |
-| PTo | INT | Nullable |
+| Column               | Data Type     | Constraint  |
+| -------------------- | ------------- | ----------- |
+| missedId             | INT           | Primary Key |
+| arid                 | INT           | Foreign Key |
+| ReferredAuthorName   | NVARCHAR(150) | Required    |
+| NormalizedAuthorName | NVARCHAR(150) | Nullable    |
+| Title                | NVARCHAR(500) | Nullable    |
+| Year                 | INT           | Nullable    |
+| PFrom                | INT           | Nullable    |
+| PTo                  | INT           | Nullable    |
 
 Foreign Key:
 
@@ -359,13 +359,13 @@ The approved baseline migration converted the five
 original unique constraints into equivalent unique
 indexes with the same names and indexed columns.
 
-| Unique Index | Indexed Columns |
-|---|---|
-| UQ_Users_Email | Email |
-| UQ_ArticlePageRange_arid | arid |
-| UQ_AuthorArticle_Author_Article | aid, arid |
-| UQ_ArticleReference_Author_Article | aid, arid |
-| UQ_ArticleCitation_Pair | CitingArticleID, CitedArticleID |
+| Unique Index                       | Indexed Columns                 |
+| ---------------------------------- | ------------------------------- |
+| UQ_Users_Email                     | Email                           |
+| UQ_ArticlePageRange_arid           | arid                            |
+| UQ_AuthorArticle_Author_Article    | aid, arid                       |
+| UQ_ArticleReference_Author_Article | aid, arid                       |
+| UQ_ArticleCitation_Pair            | CitingArticleID, CitedArticleID |
 
 This change aligns the existing database uniqueness
 mechanism with Entity Framework Core model mappings.
@@ -397,11 +397,11 @@ not been applied to it.
 
 The baseline synchronization migration introduced:
 
-| Index | Table | Column |
-|---|---|---|
-| IX_ArticleCitation_CitedArticleID | ArticleCitation | CitedArticleID |
-| IX_AuthorArticle_arid | AuthorArticle | arid |
-| IX_MissedReferences_arid | MissedReferences | arid |
+| Index                             | Table            | Column         |
+| --------------------------------- | ---------------- | -------------- |
+| IX_ArticleCitation_CitedArticleID | ArticleCitation  | CitedArticleID |
+| IX_AuthorArticle_arid             | AuthorArticle    | arid           |
+| IX_MissedReferences_arid          | MissedReferences | arid           |
 
 These indexes align the database with the foreign key
 index conventions represented in the EF Core model.
@@ -411,15 +411,15 @@ authorship lookups and missed reference retrieval.
 
 ### 8.3 Verified Index Counts
 
-| Index Category | Original Database | Test Database |
-|---|---:|---:|
-| Application clustered primary key indexes | 9 | 9 |
-| Unique constraint indexes | 5 | 0 |
-| Standalone unique indexes | 0 | 5 |
-| Non-unique nonclustered indexes | 4 | 7 |
-| Total application indexes | 18 | 21 |
-| Migration history primary key index | 1 | 1 |
-| Total indexes | 19 | 22 |
+| Index Category                            | Original Database | Test Database |
+| ----------------------------------------- | ----------------: | ------------: |
+| Application clustered primary key indexes |                 9 |             9 |
+| Unique constraint indexes                 |                 5 |             0 |
+| Standalone unique indexes                 |                 0 |             5 |
+| Non-unique nonclustered indexes           |                 4 |             7 |
+| Total application indexes                 |                18 |            21 |
+| Migration history primary key index       |                 1 |             1 |
+| Total indexes                             |                19 |            22 |
 
 All inspected application indexes are enabled.
 
@@ -557,18 +557,18 @@ before use in the final reference matching workflow.
 Verified on 28 November 2026 after baseline migration
 reapplication and functional database testing:
 
-| Table | Original Database | Test Database |
-|---|---:|---:|
-| Users | 0 | 0 |
-| Magazine | 0 | 0 |
-| Article | 0 | 0 |
-| ArticlePageRange | 0 | 0 |
-| Author | 0 | 0 |
-| AuthorArticle | 0 | 0 |
-| ArticleReference | 0 | 0 |
-| ArticleCitation | 0 | 0 |
-| MissedReferences | 0 | 0 |
-| __EFMigrationsHistory | 1 | 2 |
+| Table                   | Original Database | Test Database |
+| ----------------------- | ----------------: | ------------: |
+| Users                   |                 0 |             0 |
+| Magazine                |                 0 |             0 |
+| Article                 |                 0 |             0 |
+| ArticlePageRange        |                 0 |             0 |
+| Author                  |                 0 |             0 |
+| AuthorArticle           |                 0 |             0 |
+| ArticleReference        |                 0 |             0 |
+| ArticleCitation         |                 0 |             0 |
+| MissedReferences        |                 0 |             0 |
+| \_\_EFMigrationsHistory |                 1 |             2 |
 
 Both databases contain the existing nine application
 tables and the Entity Framework migration history table.
@@ -674,10 +674,10 @@ The baseline migration was:
 
 ### 12.4 Current Migration History
 
-| Migration | Original Database | Test Database |
-|---|---|---|
-| 20261122010117_InitialCreate | Applied | Applied |
-| 20261128062520_SynchronizeExistingSchema | Not applied | Applied |
+| Migration                                | Original Database | Test Database |
+| ---------------------------------------- | ----------------- | ------------- |
+| 20261122010117_InitialCreate             | Applied           | Applied       |
+| 20261128062520_SynchronizeExistingSchema | Not applied       | Applied       |
 
 ### 12.5 Final Entity Framework Verification
 
@@ -1042,18 +1042,18 @@ Last updated: 28 November 2026
 
 ### 18.2 Verified Testing Results
 
-| Testing Category | Result |
-|---|---|
-| Unique index enforcement | 5/5 passed |
-| Article citation trigger | 7/7 passed |
-| Author citation trigger | 7/7 passed |
-| Missed reference reconciliation procedure | 9/9 passed |
-| Total functional tests | 28/28 passed |
-| Rollback structural checks | 11/11 passed |
-| Final structural checks | 13/13 passed |
-| SQL Server DBCC CHECKDB | Successful |
-| Pending EF Core model changes | None |
-| Temporary application records remaining | 0 |
+| Testing Category                          | Result       |
+| ----------------------------------------- | ------------ |
+| Unique index enforcement                  | 5/5 passed   |
+| Article citation trigger                  | 7/7 passed   |
+| Author citation trigger                   | 7/7 passed   |
+| Missed reference reconciliation procedure | 9/9 passed   |
+| Total functional tests                    | 28/28 passed |
+| Rollback structural checks                | 11/11 passed |
+| Final structural checks                   | 13/13 passed |
+| SQL Server DBCC CHECKDB                   | Successful   |
+| Pending EF Core model changes             | None         |
+| Temporary application records remaining   | 0            |
 
 The baseline migration preserves the existing nine
 application tables, 43 application columns, nine
@@ -1112,7 +1112,6 @@ All subsequent functionality must be implemented,
 tested, documented and reviewed before being marked
 as completed.
 
-
 ---
 
 ## Reproducible Database Initialization — 30 November 2026
@@ -1138,21 +1137,21 @@ The original schema must be initialized before applying the EF Core baseline mig
 
 ### Verified Post-Migration Structure
 
-| Database Object | Count |
-|---|---:|
-| Application tables | 9 |
-| Application columns | 43 |
-| Identity columns | 9 |
-| Primary keys | 9 |
-| Foreign keys | 9 |
-| Standalone unique indexes | 5 |
-| Non-unique nonclustered indexes | 7 |
-| Unique constraints | 0 |
-| Check constraints | 9 |
-| Default constraints | 2 |
-| Enabled triggers | 2 |
-| Stored procedures | 1 |
-| Applied migrations | 2 |
+| Database Object                 | Count |
+| ------------------------------- | ----: |
+| Application tables              |     9 |
+| Application columns             |    43 |
+| Identity columns                |     9 |
+| Primary keys                    |     9 |
+| Foreign keys                    |     9 |
+| Standalone unique indexes       |     5 |
+| Non-unique nonclustered indexes |     7 |
+| Unique constraints              |     0 |
+| Check constraints               |     9 |
+| Default constraints             |     2 |
+| Enabled triggers                |     2 |
+| Stored procedures               |     1 |
+| Applied migrations              |     2 |
 
 ### Existing Check Constraints
 
@@ -1265,6 +1264,7 @@ Classification values will be populated using verified academic data.
 Search API and frontend filter integration remain pending.
 Rollback removes classification data and must not be performed
 on a populated database without an approved recovery strategy.
+
 ## Bibliographic Reference Storage
 
 Implemented through migration:
@@ -1339,7 +1339,6 @@ Pending:
 - Concurrent transaction testing.
 - Historical citation count repair.
 
-
 ## User and Authentication Integrity
 
 Migration: `20261130200516_ImproveUserIntegrity`
@@ -1383,7 +1382,6 @@ without recreating or removing it during migration operations.
 Database integrity does not replace application-level
 authentication and authorization.
 
-
 ## Publication Metadata Completion
 
 Migration: `20261130202855_CompletePublicationMetadata`
@@ -1420,3 +1418,32 @@ within the original PDF, not a printed academic page number.
 - Preservation of unavailable metadata as NULL.
 
 Rollback removes both new columns and their stored metadata.
+
+## Final Structural Audit and Legacy Constraint Synchronization
+
+Migration: `20261130205247_SynchronizeLegacyConstraints`
+
+- Completed comprehensive database structural verification.
+- Mapped seven existing legacy check constraints in EF Core.
+- Preserved all existing SQL Server constraints.
+- Implemented a metadata-only synchronization migration.
+- Verified forward and rollback SQL scripts.
+- Successfully applied the migration to the test database.
+- Confirmed no pending EF Core model changes.
+
+Final verified application schema:
+
+- 13 application tables
+- 73 columns
+- 13 primary keys
+- 15 foreign keys
+- 22 check constraints
+- 3 default constraints
+- 2 triggers supporting INSERT, UPDATE and DELETE
+- 1 stored procedure
+- 9 applied migrations
+
+All check constraints and foreign keys are enabled and trusted.
+
+The synchronization migration depends on the original
+baseline schema and does not recreate missing constraints.
