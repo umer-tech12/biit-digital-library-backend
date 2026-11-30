@@ -81,8 +81,19 @@ public partial class ApplicationDbContext : DbContext
         modelBuilder.Entity<ArticlePageRange>(entity =>
         {
             entity.HasKey(e => e.PageRangeId);
+            entity.ToTable("ArticlePageRange", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_ArticlePageRange_Pages",
+                    "([pgStart] IS NULL AND [pgEnd] IS NULL) OR " +
+                    "([pgStart] IS NOT NULL AND [pgEnd] IS NOT NULL " +
+                    "AND [pgStart] > 0 AND [pgEnd] >= [pgStart])");
 
-            entity.ToTable("ArticlePageRange");
+                tb.HasCheckConstraint(
+                    "CK_ArticlePageRange_PdfPages",
+                    "[PdfPageStart] > 0 AND [PdfPageEnd] >= [PdfPageStart]");
+            });
+
 
             entity.HasIndex(e => e.Arid, "UQ_ArticlePageRange_arid").IsUnique();
 
@@ -90,6 +101,8 @@ public partial class ApplicationDbContext : DbContext
             entity.Property(e => e.Arid).HasColumnName("arid");
             entity.Property(e => e.PgEnd).HasColumnName("pgEnd");
             entity.Property(e => e.PgStart).HasColumnName("pgStart");
+            entity.Property(e => e.PdfPageStart).IsRequired();
+            entity.Property(e => e.PdfPageEnd).IsRequired();
 
             entity.HasOne(d => d.Ar).WithOne(p => p.ArticlePageRange)
                 .HasForeignKey<ArticlePageRange>(d => d.Arid)
@@ -136,9 +149,18 @@ public partial class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<AuthorArticle>(entity =>
         {
-            entity.ToTable("AuthorArticle");
+            entity.ToTable("AuthorArticle", tb =>
+{
+    tb.HasCheckConstraint(
+        "CK_AuthorArticle_AuthorOrder",
+        "[AuthorOrder] > 0");
+});
 
             entity.HasIndex(e => new { e.Aid, e.Arid }, "UQ_AuthorArticle_Author_Article").IsUnique();
+            entity.HasIndex(
+                e => new { e.Arid, e.AuthorOrder },
+                "UQ_AuthorArticle_Article_AuthorOrder")
+                .IsUnique();
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Aid).HasColumnName("aid");

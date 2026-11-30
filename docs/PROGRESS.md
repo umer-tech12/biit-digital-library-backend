@@ -249,9 +249,9 @@ database and a dedicated Git feature branch.
 | 1.4 | Restore isolated test database | Completed |
 | 1.5 | Verify restored database structure | Completed |
 | 1.6 | Configure safe test database targeting | Completed |
-| 1.7 | Synchronize and verify migration baseline | In Progress |
+| 1.7 | Synchronize and verify migration baseline | Completed |
 
-Completed major steps: 6 of 7.
+Completed major steps: 7 of 7.
 
 ### 7.3 Migration Baseline Synchronization
 
@@ -264,9 +264,9 @@ Completed major steps: 6 of 7.
 | 1.7.5 | Prepare safe baseline synchronization | Completed |
 | 1.7.6 | Apply approved migration to test database | Completed |
 | 1.7.7 | Verify schema and functional behavior | Completed |
-| 1.7.8 | Finalize documentation and Git synchronization | In Progress |
+| 1.7.8 | Finalize documentation and Git synchronization | Completed |
 
-Completed migration baseline steps: 7 of 8.
+Completed migration baseline steps: 8 of 8.
 
 ### 7.4 Baseline Finalization
 
@@ -275,8 +275,8 @@ Completed migration baseline steps: 7 of 8.
 | Final EF Core verification | Completed |
 | Preliminary source code review | Completed |
 | Project documentation updates | Completed |
-| Final staged review and Git commit | Pending |
-| GitHub push and final verification | Pending |
+| Final staged review and Git commit | Completed |
+| GitHub push and final verification | Completed |
 
 The baseline migration has been successfully applied,
 rolled back and reapplied on the isolated test database.
@@ -376,8 +376,8 @@ remain incomplete.
 | Existing project audit | Completed |
 | Planning and practical preparation | Completed |
 | Database implementation | In Progress |
-| Database safety and recovery preparation | 6/7 major steps |
-| Migration baseline synchronization | 7/8 steps |
+| Database safety and recovery preparation | 7/7 major steps |
+| Migration baseline synchronization | 8/8 steps |
 | Post-migration testing | 8/8 steps |
 | Executed database functional tests | 28/28 passed |
 
@@ -457,12 +457,13 @@ Additional implementation progress:
 - Completed final EF Core and backend build verification.
 - Baseline documentation updates completed and reviewed.
 
-Remaining activities:
+- Completed final staged source and documentation review.
+- Committed the approved database baseline changes.
+- Successfully pushed and verified the feature branch on GitHub.
 
-- Perform final staged source and documentation review.
-- Commit and synchronize the approved baseline changes.
+Database implementation Phase 1: COMPLETED.
 
-Daily development status: IN PROGRESS.
+Daily development status: COMPLETED.
 
 ### 29 November 2026
 
@@ -836,6 +837,7 @@ Visibility: Private.
 |---|---|
 | d881806 | Preserve original backend baseline before FYP development |
 | f1b6cd1 | Establish FYP architecture and development documentation |
+| 4426917 | Synchronize and verify existing EF Core migration baseline |
 
 ### 14.2 Repository Branches
 
@@ -872,12 +874,24 @@ Documentation updates:
 - docs/PROGRESS.md
 - docs/DECISIONS.md
 
-At the time of this progress update, the migration
-baseline changes are undergoing final documentation
-and source review.
+The migration baseline changes have completed
+documentation and source review.
 
-The new migration baseline commit and remote
-synchronization remain pending.
+The approved changes were committed with the following
+Git commit:
+
+4426917eaab84efc70ed58c0100c3391302fc22e
+
+Commit message:
+
+feat(database): synchronize and verify existing EF Core migration baseline
+
+The feature/database-improvements branch was successfully
+pushed to GitHub on 28 November 2026.
+
+The local and remote commit hashes were verified to match.
+
+The original main and develop branches remain preserved.
 
 ### 14.4 Repository Safety
 
@@ -885,11 +899,11 @@ Database backups, original academic PDFs, generated
 parser output, credentials and machine-specific
 private configuration must not be committed.
 
-The final staged changes must be inspected before
-creating the database baseline commit.
+All staged changes must be inspected before
+creating future development commits.
 
-The feature branch must be synchronized and verified
-after committing approved changes.
+The active development branch must be synchronized
+and verified after committing approved changes.
 
 Frontend repositories will be prepared during
 their respective setup stages.
@@ -1142,11 +1156,17 @@ updated and individually reviewed.
 The cross-document keyword-based consistency
 inspection has been completed.
 
-Final staged source and documentation review remains
-pending.
+Final staged source and documentation review has been
+completed.
 
-The database baseline Git commit and GitHub
-synchronization remain pending.
+The approved database baseline changes were committed
+with Git commit 4426917.
+
+GitHub synchronization and local-to-remote commit hash
+verification have been completed successfully.
+
+Database Implementation Phase 1 - Safety and Recovery
+Preparation is complete.
 
 ### 16.9 Identified Limitations
 
@@ -1164,17 +1184,23 @@ synchronization remain pending.
 
 ### 16.10 Next Development Priorities
 
-- Perform final staged source and documentation review.
-- Commit approved baseline changes.
-- Synchronize and verify the feature branch on GitHub.
-- Finalize database safety and recovery preparation.
-- Prepare reproducible database initialization.
-- Continue approved functional database improvements.
-- Perform relevant migration and regression testing.
+- Review reproducible database initialization prerequisites.
+- Begin Database Implementation Phase 2.
+- Implement original article author sequence.
+- Separate printed and physical PDF page ranges.
+- Generate and review the corresponding EF Core migration.
+- Apply approved changes to the isolated test database.
+- Perform relevant structural, functional and regression testing.
+- Document verified implementation results.
+- Commit and synchronize approved changes with GitHub.
 
-The daily development log must be updated again
-after the remaining baseline finalization activities
-are successfully completed.
+Development resumed on 30 November 2026 from the
+verified database baseline commit 4426917.
+
+Database Implementation Phase 1 is complete.
+
+Database Implementation Phase 2 - Core Database Metadata
+Improvements is in progress.
 
 ## 17. Development Completion Policy
 
@@ -1216,3 +1242,42 @@ Database changes must be recorded in DATABASE.md.
 
 Significant implementation changes must
 be recorded in CHANGELOG.md.
+
+## 18. Core Database Metadata Improvements — 30 November 2026
+
+### Completed Implementation
+
+- Reproducible original database initialization verified.
+- Added AuthorOrder to preserve original publication author sequence.
+- Enforced positive and unique author positions within each article.
+- Separated printed academic pages from physical PDF page positions.
+- Allowed unavailable printed page ranges to remain null.
+- Enforced valid physical PDF page ranges.
+- Generated and reviewed ImproveAuthorAndPageMetadata migration.
+- Successfully applied the migration to BIITDigitalLibraryDB_Test.
+- Successfully rolled back and reapplied the migration.
+
+### Verification Results
+
+- Backend build: Passed.
+- Functional database tests: 13/13 passed.
+- Failed functional tests: 0.
+- Temporary test records: Removed through rollback.
+- All nine application tables: Empty after test cleanup.
+- EF Core pending model changes: None.
+- Original application database: Unmodified.
+
+### Remaining Activities
+
+- Final database integrity verification.
+- Verify the latest migration on the initialization test database.
+- Finalize documentation and Git synchronization.
+- Implement academic classification using Department and Area.
+- Prepare verified academic data for database import.
+
+### Current Status
+
+Core author sequence and page metadata implementation is
+complete on the isolated development database.
+
+Final verification and Git synchronization remain pending.

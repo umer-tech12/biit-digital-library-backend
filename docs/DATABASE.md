@@ -1111,3 +1111,137 @@ module or the overall FYP implementation.
 All subsequent functionality must be implemented,
 tested, documented and reviewed before being marked
 as completed.
+
+
+---
+
+## Reproducible Database Initialization — 30 November 2026
+
+### Initialization Strategy
+
+The original SQL Server schema can now be reproduced without restoring the original database backup.
+
+The initialization resources are:
+
+- `database/scripts/001_OriginalSchema.sql`
+- `database/README.md`
+
+The original schema must be initialized before applying the EF Core baseline migrations because the original InitialCreate migration contains no application table creation operations.
+
+### Verified Initialization Environment
+
+- SQL Server 2022 Express
+- Entity Framework Core 8.0.34
+- Isolated database: BIITDigitalLibraryDB_InitTest
+- Database collation: SQL_Latin1_General_CP1_CI_AS
+- Verification date: 30 November 2026
+
+### Verified Post-Migration Structure
+
+| Database Object | Count |
+|---|---:|
+| Application tables | 9 |
+| Application columns | 43 |
+| Identity columns | 9 |
+| Primary keys | 9 |
+| Foreign keys | 9 |
+| Standalone unique indexes | 5 |
+| Non-unique nonclustered indexes | 7 |
+| Unique constraints | 0 |
+| Check constraints | 9 |
+| Default constraints | 2 |
+| Enabled triggers | 2 |
+| Stored procedures | 1 |
+| Applied migrations | 2 |
+
+### Existing Check Constraints
+
+The original schema inspection identified nine existing SQL Server check constraints that were not previously represented in the EF Core model:
+
+- CK_Article_CitationCount
+- CK_ArticleCitation_NoSelfCitation
+- CK_ArticlePageRange_Pages
+- CK_Author_CitationCount
+- CK_Magazine_Issue
+- CK_Magazine_Volume
+- CK_Magazine_Year
+- CK_MissedReferences_Pages
+- CK_Users_Role
+
+These are existing database constraints, not newly implemented constraints.
+
+Their definitions and enabled/trusted status were verified during the original-to-initialization database comparison.
+
+Future EF Core migrations must account for these existing constraints without attempting duplicate creation.
+
+### Verification Outcome
+
+- Original schema initialization verified.
+- Column, index, foreign key, and check constraint comparisons passed.
+- Both baseline migrations applied successfully.
+- DBCC CHECKDB reported no integrity errors.
+- All eight selected SQL module runtime checks passed.
+- Temporary runtime records were rolled back.
+- All nine application tables contained zero records after cleanup.
+- No pending EF Core model changes were reported.
+- The development connection target was restored to BIITDigitalLibraryDB_Test.
+
+### Limitations
+
+The recreated SQL module definitions were not byte-for-byte identical to the original definitions. Observed formatting differences were reviewed, and selected runtime behavior was verified.
+
+A duplicate schema execution attempt reported an existing Article table. The database was inspected before proceeding, and no existing objects were dropped to bypass the error.
+
+The exact cause of the duplicate execution remains unconfirmed.
+
+Populated database migration testing, concurrency testing, and comprehensive SQL module behavioral verification remain pending.
+
+The original application database was not modified during this initialization exercise.
+
+### Next Database Improvements
+
+- Author sequence metadata.
+- Separate printed and physical PDF page ranges.
+- Existing check constraint synchronization.
+- Academic classification.
+- Bibliographic reference storage.
+- Citation integrity improvements.
+- User integrity improvements.
+
+Detailed initialization instructions are available in [Database Initialization README](../database/README.md).
+
+## Core Database Metadata Improvements — 30 November 2026
+
+### Author Sequence
+
+- Added required AuthorOrder to AuthorArticle.
+- Author positions must be positive.
+- Author positions must be unique within each article.
+- Original author sequence is preserved for APA 7 citations.
+
+### Article Page Metadata
+
+- PgStart and PgEnd represent printed academic pages.
+- Both printed page values may be null when unavailable.
+- PdfPageStart and PdfPageEnd represent physical PDF pages.
+- Physical PDF page positions are required and 1-based.
+- Database constraints prevent invalid page ranges.
+
+### Migration
+
+20261130173926_ImproveAuthorAndPageMetadata
+
+### Verification
+
+- Migration applied, rolled back and reapplied successfully.
+- All 13 functional database tests passed.
+- No temporary test records remain.
+- No pending EF Core model changes.
+- Original database remains unchanged.
+
+### Limitations
+
+- Existing populated records require verified metadata backfill.
+- Physical page limits must also be validated against the original PDF.
+- Latest migration verification on InitTest remains pending.
+- Non-numeric printed page labels are not currently supported.

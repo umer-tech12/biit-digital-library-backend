@@ -101,11 +101,17 @@ namespace BIITDigitalLibrary.API.Migrations
                         .HasColumnType("int")
                         .HasColumnName("arid");
 
-                    b.Property<int>("PgEnd")
+                    b.Property<int>("PdfPageEnd")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PdfPageStart")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PgEnd")
                         .HasColumnType("int")
                         .HasColumnName("pgEnd");
 
-                    b.Property<int>("PgStart")
+                    b.Property<int?>("PgStart")
                         .HasColumnType("int")
                         .HasColumnName("pgStart");
 
@@ -114,7 +120,12 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.HasIndex(new[] { "Arid" }, "UQ_ArticlePageRange_arid")
                         .IsUnique();
 
-                    b.ToTable("ArticlePageRange", (string)null);
+                    b.ToTable("ArticlePageRange", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_ArticlePageRange_Pages", "([pgStart] IS NULL AND [pgEnd] IS NULL) OR ([pgStart] IS NOT NULL AND [pgEnd] IS NOT NULL AND [pgStart] > 0 AND [pgEnd] >= [pgStart])");
+
+                            t.HasCheckConstraint("CK_ArticlePageRange_PdfPages", "[PdfPageStart] > 0 AND [PdfPageEnd] >= [PdfPageStart]");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.ArticleReference", b =>
@@ -196,14 +207,21 @@ namespace BIITDigitalLibrary.API.Migrations
                         .HasColumnType("int")
                         .HasColumnName("arid");
 
+                    b.Property<int>("AuthorOrder")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("Arid");
+                    b.HasIndex(new[] { "Arid", "AuthorOrder" }, "UQ_AuthorArticle_Article_AuthorOrder")
+                        .IsUnique();
 
                     b.HasIndex(new[] { "Aid", "Arid" }, "UQ_AuthorArticle_Author_Article")
                         .IsUnique();
 
-                    b.ToTable("AuthorArticle", (string)null);
+                    b.ToTable("AuthorArticle", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AuthorArticle_AuthorOrder", "[AuthorOrder] > 0");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Magazine", b =>
