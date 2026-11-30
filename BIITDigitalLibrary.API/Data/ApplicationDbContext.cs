@@ -32,13 +32,16 @@ public partial class ApplicationDbContext : DbContext
 
     public virtual DbSet<Area> Areas { get; set; }
 
+    public virtual DbSet<BibliographicReference> BibliographicReferences { get; set; }
+
+    public virtual DbSet<BibliographicReferenceAuthor> BibliographicReferenceAuthors { get; set; }
+
     public virtual DbSet<Magazine> Magazines { get; set; }
 
     public virtual DbSet<MissedReference> MissedReferences { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
-   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Article>(entity =>
@@ -163,11 +166,11 @@ public partial class ApplicationDbContext : DbContext
         modelBuilder.Entity<AuthorArticle>(entity =>
         {
             entity.ToTable("AuthorArticle", tb =>
-{
-    tb.HasCheckConstraint(
-        "CK_AuthorArticle_AuthorOrder",
-        "[AuthorOrder] > 0");
-});
+            {
+                tb.HasCheckConstraint(
+               "CK_AuthorArticle_AuthorOrder",
+               "[AuthorOrder] > 0");
+            });
 
             entity.HasIndex(e => new { e.Aid, e.Arid }, "UQ_AuthorArticle_Author_Article").IsUnique();
             entity.HasIndex(
@@ -268,6 +271,128 @@ public partial class ApplicationDbContext : DbContext
             .OnDelete(DeleteBehavior.NoAction)
             .HasConstraintName("FK_Area_Department");
         });
+
+        modelBuilder.Entity<BibliographicReference>(entity =>
+    {
+        entity.HasKey(e => e.ReferenceId);
+
+        entity.ToTable("BibliographicReference", tb =>
+        {
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_Number",
+                "[ReferenceNumber] IS NULL OR [ReferenceNumber] > 0");
+
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_Year",
+                "[Year] IS NULL OR [Year] BETWEEN 1000 AND 9999");
+
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_ReviewStatus",
+                "[ReviewStatus] IN ('Pending', 'Confirmed', 'Unmatched', 'Rejected')");
+
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_ConfirmedMatch",
+                "[ReviewStatus] <> 'Confirmed' OR [MatchedArticleId] IS NOT NULL");
+
+            tb.HasCheckConstraint(
+                "CK_BibliographicReference_NoSelfMatch",
+                "[MatchedArticleId] IS NULL OR [SourceArticleId] <> [MatchedArticleId]");
+        });
+
+        entity.Property(e => e.RawReference)
+            .HasColumnType("nvarchar(max)");
+
+        entity.Property(e => e.Title)
+            .HasMaxLength(1000);
+
+        entity.Property(e => e.PublicationName)
+            .HasMaxLength(500);
+
+        entity.Property(e => e.Volume)
+            .HasMaxLength(50);
+
+        entity.Property(e => e.Issue)
+            .HasMaxLength(50);
+
+        entity.Property(e => e.PageStart)
+            .HasMaxLength(50);
+
+        entity.Property(e => e.PageEnd)
+            .HasMaxLength(50);
+
+        entity.Property(e => e.DOI)
+            .HasMaxLength(500);
+
+        entity.Property(e => e.ReviewStatus)
+            .IsRequired()
+            .HasMaxLength(20)
+            .HasDefaultValue("Pending");
+
+        entity.HasIndex(
+            e => new { e.SourceArticleId, e.ReferenceNumber },
+            "UQ_BibliographicReference_Article_Number")
+            .IsUnique()
+            .HasFilter("[ReferenceNumber] IS NOT NULL");
+
+        entity.HasIndex(
+            e => e.MatchedArticleId,
+            "IX_BibliographicReference_MatchedArticleId");
+
+        entity.HasOne(d => d.SourceArticle)
+            .WithMany(p => p.SourceReferences)
+            .HasForeignKey(d => d.SourceArticleId)
+            .OnDelete(DeleteBehavior.NoAction)
+            .HasConstraintName("FK_BibliographicReference_SourceArticle");
+
+        entity.HasOne(d => d.MatchedArticle)
+            .WithMany(p => p.MatchedReferences)
+            .HasForeignKey(d => d.MatchedArticleId)
+            .OnDelete(DeleteBehavior.NoAction)
+            .HasConstraintName("FK_BibliographicReference_MatchedArticle");
+    });
+
+
+        modelBuilder.Entity<BibliographicReferenceAuthor>(entity =>
+        {
+            entity.HasKey(e => e.ReferenceAuthorId);
+
+            entity.ToTable("BibliographicReferenceAuthor", tb =>
+            {
+                tb.HasCheckConstraint(
+                    "CK_BibliographicReferenceAuthor_AuthorOrder",
+                    "[AuthorOrder] > 0");
+
+                tb.HasCheckConstraint(
+                    "CK_BibliographicReferenceAuthor_Name",
+                    "LEN(LTRIM(RTRIM([AuthorName]))) > 0");
+            });
+
+            entity.Property(e => e.AuthorName)
+                .IsRequired()
+                .HasMaxLength(250);
+
+            entity.HasIndex(
+                e => new { e.ReferenceId, e.AuthorOrder },
+                "UQ_BibliographicReferenceAuthor_Reference_Order")
+                .IsUnique();
+
+            entity.HasIndex(
+                e => e.MatchedAuthorId,
+                "IX_BibliographicReferenceAuthor_MatchedAuthorId");
+
+            entity.HasOne(d => d.Reference)
+                .WithMany(p => p.ReferenceAuthors)
+                .HasForeignKey(d => d.ReferenceId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_BibliographicReferenceAuthor_Reference");
+
+            entity.HasOne(d => d.MatchedAuthor)
+                .WithMany(p => p.MatchedReferenceAuthors)
+                .HasForeignKey(d => d.MatchedAuthorId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_BibliographicReferenceAuthor_Author");
+        });
+
 
         OnModelCreatingPartial(modelBuilder);
     }

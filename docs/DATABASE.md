@@ -1265,3 +1265,42 @@ Classification values will be populated using verified academic data.
 Search API and frontend filter integration remain pending.
 Rollback removes classification data and must not be performed
 on a populated database without an approved recovery strategy.
+## Bibliographic Reference Storage
+
+Implemented through migration:
+20261130192629_AddBibliographicReferences
+
+Two new tables were introduced:
+
+- BibliographicReference
+- BibliographicReferenceAuthor
+
+The database now contains 13 application tables,
+71 columns, 13 primary keys, and 15 foreign keys.
+
+The reference storage design supports:
+
+- Original raw reference preservation.
+- Structured bibliographic metadata.
+- Numbered and unnumbered references.
+- Ordered reference authors.
+- Optional internal article and author matching.
+- Pending, Confirmed, Unmatched, and Rejected statuses.
+- Duplicate reference prevention.
+- Self-matching prevention.
+- Restricted parent record deletion.
+
+Validation completed on BIITDigitalLibraryDB_Test:
+
+- Structural verification passed.
+- All 23 functional tests passed.
+- Transaction cleanup verified.
+- Migration rollback and reapplication passed.
+- No pending EF Core model changes.
+
+Automatic citation synchronization, matching algorithms,
+and librarian review services remain pending.
+
+Rollback removes both bibliographic reference tables
+and must not be performed on populated databases
+without appropriate data protection.

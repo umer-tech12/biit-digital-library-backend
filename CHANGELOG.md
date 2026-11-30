@@ -199,3 +199,31 @@ implementation and relevant testing have been performed.
 - All 12 functional tests passed.
 - Migration rollback and reapplication successful.
 - No pending EF Core model changes.
+
+## 2026-12-01 - Bibliographic Reference Storage
+
+### Added
+
+- BibliographicReference entity and table.
+- BibliographicReferenceAuthor entity and table.
+- Structured reference metadata storage.
+- Original raw reference preservation.
+- Ordered reference author storage.
+- Reference review statuses.
+- Optional internal article and author relationships.
+- Reference integrity constraints and indexes.
+
+### Verified
+
+- Successful backend build.
+- Successful EF Core migration.
+- Structural database verification.
+- 23 out of 23 functional tests passed.
+- Successful migration rollback and reapplication.
+- No pending model changes.
+
+### Pending
+
+- Citation synchronization.
+- Reference matching services.
+- Librarian review workflow.

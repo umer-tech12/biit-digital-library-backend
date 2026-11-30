@@ -1303,3 +1303,28 @@ Pending:
 - Search API and frontend integration.
 
 Next phase: Bibliographic Reference Storage.
+
+## 20. Bibliographic Reference Storage
+
+Status: Completed on test database.
+
+Completion Date: 2026-12-01
+
+Completed:
+
+- Created bibliographic reference entity models.
+- Configured navigation properties and relationships.
+- Implemented metadata storage and author ordering.
+- Configured unique indexes and check constraints.
+- Generated and reviewed EF Core migration.
+- Generated forward and rollback SQL scripts.
+- Applied migration to the isolated test database.
+- Verified database structure.
+- Passed all 23 functional tests.
+- Verified transaction cleanup.
+- Successfully tested rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+The original database remains unchanged.
+
+Next Phase: Citation Integrity.

@@ -32,4 +32,11 @@ public partial class Article
     public virtual Area? Area { get; set; }
 
     public virtual ICollection<MissedReference> MissedReferences { get; set; } = new List<MissedReference>();
+
+    public virtual ICollection<BibliographicReference> SourceReferences
+    { get; set; } = new List<BibliographicReference>();
+
+    public virtual ICollection<BibliographicReference> MatchedReferences
+    { get; set; } = new List<BibliographicReference>();
+
 }

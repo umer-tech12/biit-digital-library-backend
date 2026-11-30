@@ -253,6 +253,123 @@ namespace BIITDigitalLibrary.API.Migrations
                         });
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.BibliographicReference", b =>
+                {
+                    b.Property<int>("ReferenceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReferenceId"));
+
+                    b.Property<string>("DOI")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Issue")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("MatchedArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PageEnd")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PageStart")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PublicationName")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("RawReference")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ReferenceNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReviewStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Pending");
+
+                    b.Property<int>("SourceArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Volume")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("ReferenceId");
+
+                    b.HasIndex(new[] { "MatchedArticleId" }, "IX_BibliographicReference_MatchedArticleId");
+
+                    b.HasIndex(new[] { "SourceArticleId", "ReferenceNumber" }, "UQ_BibliographicReference_Article_Number")
+                        .IsUnique()
+                        .HasFilter("[ReferenceNumber] IS NOT NULL");
+
+                    b.ToTable("BibliographicReference", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BibliographicReference_ConfirmedMatch", "[ReviewStatus] <> 'Confirmed' OR [MatchedArticleId] IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_BibliographicReference_NoSelfMatch", "[MatchedArticleId] IS NULL OR [SourceArticleId] <> [MatchedArticleId]");
+
+                            t.HasCheckConstraint("CK_BibliographicReference_Number", "[ReferenceNumber] IS NULL OR [ReferenceNumber] > 0");
+
+                            t.HasCheckConstraint("CK_BibliographicReference_ReviewStatus", "[ReviewStatus] IN ('Pending', 'Confirmed', 'Unmatched', 'Rejected')");
+
+                            t.HasCheckConstraint("CK_BibliographicReference_Year", "[Year] IS NULL OR [Year] BETWEEN 1000 AND 9999");
+                        });
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.BibliographicReferenceAuthor", b =>
+                {
+                    b.Property<int>("ReferenceAuthorId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReferenceAuthorId"));
+
+                    b.Property<string>("AuthorName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("AuthorOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MatchedAuthorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReferenceId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ReferenceAuthorId");
+
+                    b.HasIndex(new[] { "MatchedAuthorId" }, "IX_BibliographicReferenceAuthor_MatchedAuthorId");
+
+                    b.HasIndex(new[] { "ReferenceId", "AuthorOrder" }, "UQ_BibliographicReferenceAuthor_Reference_Order")
+                        .IsUnique();
+
+                    b.ToTable("BibliographicReferenceAuthor", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BibliographicReferenceAuthor_AuthorOrder", "[AuthorOrder] > 0");
+
+                            t.HasCheckConstraint("CK_BibliographicReferenceAuthor_Name", "LEN(LTRIM(RTRIM([AuthorName]))) > 0");
+                        });
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Department", b =>
                 {
                     b.Property<int>("DepartmentId")
@@ -496,6 +613,46 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Navigation("Ar");
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.BibliographicReference", b =>
+                {
+                    b.HasOne("BIITDigitalLibrary.API.Models.Article", "MatchedArticle")
+                        .WithMany("MatchedReferences")
+                        .HasForeignKey("MatchedArticleId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_BibliographicReference_MatchedArticle");
+
+                    b.HasOne("BIITDigitalLibrary.API.Models.Article", "SourceArticle")
+                        .WithMany("SourceReferences")
+                        .HasForeignKey("SourceArticleId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_BibliographicReference_SourceArticle");
+
+                    b.Navigation("MatchedArticle");
+
+                    b.Navigation("SourceArticle");
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.BibliographicReferenceAuthor", b =>
+                {
+                    b.HasOne("BIITDigitalLibrary.API.Models.Author", "MatchedAuthor")
+                        .WithMany("MatchedReferenceAuthors")
+                        .HasForeignKey("MatchedAuthorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_BibliographicReferenceAuthor_Author");
+
+                    b.HasOne("BIITDigitalLibrary.API.Models.BibliographicReference", "Reference")
+                        .WithMany("ReferenceAuthors")
+                        .HasForeignKey("ReferenceId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_BibliographicReferenceAuthor_Reference");
+
+                    b.Navigation("MatchedAuthor");
+
+                    b.Navigation("Reference");
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.MissedReference", b =>
                 {
                     b.HasOne("BIITDigitalLibrary.API.Models.Article", "Ar")
@@ -524,7 +681,11 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.Navigation("AuthorArticles");
 
+                    b.Navigation("MatchedReferences");
+
                     b.Navigation("MissedReferences");
+
+                    b.Navigation("SourceReferences");
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Author", b =>
@@ -532,6 +693,13 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Navigation("ArticleReferences");
 
                     b.Navigation("AuthorArticles");
+
+                    b.Navigation("MatchedReferenceAuthors");
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.BibliographicReference", b =>
+                {
+                    b.Navigation("ReferenceAuthors");
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Department", b =>
