@@ -227,3 +227,26 @@ implementation and relevant testing have been performed.
 - Citation synchronization.
 - Reference matching services.
 - Librarian review workflow.
+
+## 2026-12-01 - Citation Integrity Improvements
+
+### Improved
+
+- Article citation count trigger.
+- Author reference count trigger.
+- UPDATE operation support.
+- Old and new relationship count recalculation.
+
+### Verified
+
+- Single-row and multiple-row operations.
+- All 18 functional tests passed.
+- Aggregate count consistency.
+- Migration rollback and reapplication.
+- No pending EF Core model changes.
+
+### Pending
+
+- Automatic citation relationship synchronization.
+- Concurrent transaction testing.
+- Historical count repair.

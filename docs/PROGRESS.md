@@ -1328,3 +1328,25 @@ Completed:
 The original database remains unchanged.
 
 Next Phase: Citation Integrity.
+
+## 21. Citation Integrity Improvements
+
+Status: Completed on test database.
+Completion Date: 2026-12-01
+
+Completed:
+
+- Audited existing citation triggers.
+- Reviewed legacy reconciliation procedure.
+- Added UPDATE support to both citation triggers.
+- Preserved existing citation metric definitions.
+- Generated and reviewed migration scripts.
+- Applied migration to isolated test database.
+- Passed all 18 functional tests.
+- Verified aggregate count consistency.
+- Successfully tested rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+The original database remains unchanged.
+
+Next Phase: User and Authentication Integrity.

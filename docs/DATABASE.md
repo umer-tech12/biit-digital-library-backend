@@ -1304,3 +1304,37 @@ and librarian review services remain pending.
 Rollback removes both bibliographic reference tables
 and must not be performed on populated databases
 without appropriate data protection.
+
+## Citation Integrity Improvements
+
+Migration:
+20261130194732_ImproveCitationIntegrity
+
+Updated existing SQL Server triggers:
+
+- TR_ArticleCitation_UpdateArticleCount
+- TR_ArticleReference_UpdateAuthorCount
+
+Both triggers now support INSERT, UPDATE, and DELETE
+operations, including multiple-row operations.
+
+The existing citation count definitions are preserved.
+Affected old and new relationships are identified
+using the inserted and deleted logical tables.
+
+Validation:
+
+- All 18 functional tests passed.
+- Aggregate count consistency verified.
+- Transaction cleanup verified.
+- Rollback and reapplication successful.
+- No pending EF Core model changes.
+
+The legacy reconciliation procedure remains unchanged
+and will not be used for automatic verified matching.
+
+Pending:
+
+- Transactional citation synchronization service.
+- Concurrent transaction testing.
+- Historical citation count repair.
