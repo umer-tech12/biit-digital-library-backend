@@ -13,6 +13,10 @@ public partial class Article
 
     public string? Topic { get; set; }
 
+    public string? DOI { get; set; }
+
+    public int? AreaId { get; set; }
+
     public int CitationCount { get; set; }
 
     public virtual ICollection<ArticleCitation> ArticleCitationCitedArticles { get; set; } = new List<ArticleCitation>();
@@ -27,5 +31,14 @@ public partial class Article
 
     public virtual Magazine MidNavigation { get; set; } = null!;
 
+    public virtual Area? Area { get; set; }
+
     public virtual ICollection<MissedReference> MissedReferences { get; set; } = new List<MissedReference>();
+
+    public virtual ICollection<BibliographicReference> SourceReferences
+    { get; set; } = new List<BibliographicReference>();
+
+    public virtual ICollection<BibliographicReference> MatchedReferences
+    { get; set; } = new List<BibliographicReference>();
+
 }

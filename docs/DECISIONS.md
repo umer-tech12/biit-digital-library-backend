@@ -4,6 +4,8 @@
 
 Created: 28 November 2026
 
+Last updated: 28 November 2026
+
 This document records significant architectural,
 technical and development decisions.
 
@@ -14,9 +16,23 @@ Each decision should explain:
 - What alternatives were considered.
 - What benefits and limitations exist.
 - Whether implementation has been completed.
+- What practical verification has been performed.
+- What implementation limitations remain.
 
 An approved decision does not automatically
 mean that its implementation is complete.
+
+The original architectural decisions are preserved.
+
+Subsequent implementation decisions are recorded
+through additional Architecture Decision Records.
+
+Database baseline synchronization decisions have
+been documented following successful migration
+application, rollback, reapplication and functional
+testing on an isolated test database.
+
+The original database remains unchanged.
 
 ## 2. Decision Status Definitions
 
@@ -452,19 +468,67 @@ currently justified.
 
 ### Safeguards
 
-- Create verified backups.
+- Create verified and recoverable backups.
 - Inspect existing schema.
 - Review affected relationships.
 - Approve significant schema changes.
+- Use an isolated test database.
+- Review forward and rollback migration operations.
 - Test data integrity.
 - Synchronize Entity Framework models.
+- Obtain separate approval before modifying
+  the original database.
+
+### Original Technical Problem
+
+The original Entity Framework migration snapshot
+contained no application entities despite the
+existing nine application tables in SQL Server.
+
+Applying an automatically generated migration
+without reconciliation could attempt to recreate
+existing database tables.
+
+### Current Implementation Status
+
+The original database backup was successfully
+restored into an isolated test database.
+
+The approved synchronization migration is:
+
+20261128062520_SynchronizeExistingSchema
+
+The migration was successfully applied,
+rolled back and reapplied on the test database.
+
+The current EF Core model and migration snapshot
+are synchronized.
+
+All 28 executed database functional tests passed.
+
+The original database remains unchanged.
 
 ### Considerations
 
-The migration snapshot is inconsistent
-with the actual database schema.
+The existing database foundation has been preserved.
 
-A safe migration strategy remains pending.
+Further functional schema improvements remain pending.
+
+The synchronization migration has not yet been
+applied to the original database.
+
+Fresh database initialization and populated
+academic data preservation require separate testing.
+
+### Related Decisions
+
+- ADR-026 - Isolated Database Migration Testing.
+- ADR-027 - Controlled EF Core Baseline Synchronization.
+- ADR-028 - Unique Constraint and Index Alignment.
+- ADR-029 - Existing Citation Count Default Mapping.
+- ADR-030 - Migration Reversibility and Verification.
+- ADR-031 - Reproducible Database Initialization.
+- ADR-032 - Explicit Database Targeting.
 
 ## ADR-011 - Preserve Original Author Order
 
@@ -862,11 +926,15 @@ common backend compatibility.
 
 - Commit verified changes regularly.
 - Use meaningful commit messages.
+- Inspect staged changes before committing.
 - Exclude generated build files.
 - Exclude passwords and secrets.
 - Exclude original academic PDFs.
 - Exclude database backups.
 - Exclude generated parser output.
+- Exclude private local configuration overrides.
+- Verify remote synchronization after pushing.
+- Preserve historical baseline commits.
 
 ### Current Status
 
@@ -876,10 +944,42 @@ Original baseline commit:
 
 d881806
 
+Initial technical documentation commit:
+
+f1b6cd1
+
 Main and develop branches have been
 created and synchronized.
 
+A dedicated database improvement branch
+has been created from develop:
+
+feature/database-improvements
+
+The feature branch has been synchronized
+with GitHub.
+
+Database baseline synchronization changes
+are being finalized on this feature branch.
+
+The new migration baseline commit and
+remote synchronization remain pending.
+
 Frontend repositories remain pending.
+
+### Considerations
+
+A feature branch provides source code isolation
+but does not automatically isolate database changes.
+
+Database connection targeting and isolated
+database testing remain mandatory.
+
+Significant changes must be reviewed before
+integration into the develop branch.
+
+The main branch must remain protected from
+unverified development changes.
 
 ## ADR-022 - Backup Strategy
 
@@ -899,23 +999,83 @@ introduce unintended regressions.
 
 Backups provide a recovery foundation.
 
+Backup verification and actual restoration
+must be treated as separate activities.
+
 ### Current Status
 
 - Original backend backup created.
 - Original database backup created.
-- Database backup verification successful.
+- Database backup checksum verification successful.
 - Original backend committed to GitHub.
+- Initial technical documentation committed to GitHub.
+- Original database backup successfully restored.
+- Restored database structure verified.
+- Restored database integrity verified.
+- Pre-synchronization migration files backed up.
+- Original ApplicationDbContext backed up.
+- Forward and rollback migration SQL preserved.
+
+### Verified Database Backup
+
+Backup filename:
+
+BIITDigitalLibraryDB_Original_2026-11-28.bak
+
+Backup type:
+
+Full copy-only backup with checksum.
+
+Backup size:
+
+4,968,448 bytes.
+
+Local backup directory:
+
+G:\FYP_Backups\Database
+
+### Recovery Verification
+
+The original database backup was successfully
+restored into:
+
+BIITDigitalLibraryDB_Test
+
+Separate physical database and log files were used.
+
+The original database was not overwritten.
+
+Structural verification and SQL Server DBCC CHECKDB
+completed successfully.
+
+Actual recovery from the original backup
+has therefore been demonstrated.
+
+### Migration Safety Backup
+
+Pre-synchronization migration files,
+ApplicationDbContext and reviewed migration SQL
+are preserved in:
+
+G:\FYP_Backups\Migration_Baseline_2026-11-28
 
 ### Considerations
-
-Actual database restoration remains untested.
 
 Local backups on partitions of the same
 physical disk do not protect against
 physical disk failure.
 
-An independent external backup is required
-for stronger recovery protection.
+An independent external or approved private
+cloud backup remains pending.
+
+GitHub source code synchronization does not
+replace SQL Server database backups.
+
+Database backups and original academic PDFs
+must remain outside the source code repository.
+
+Future significant database changes require
+current and recoverable backups.
 
 ## ADR-023 - Incremental Development Workflow
 
@@ -1019,18 +1179,718 @@ dependencies may require adjustments.
 Testing and code understanding must
 continue throughout implementation.
 
+## ADR-026 - Isolated Database Migration Testing
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED
+
+### Context
+
+The existing SQL Server database must be preserved
+while migration synchronization and functional
+schema improvements are developed.
+
+### Alternatives Considered
+
+- Apply migrations directly to the original database.
+- Create an unrelated empty test database.
+- Restore the original database into an isolated
+  test database.
+
+### Decision
+
+Restore the verified original database backup
+into a dedicated test database.
+
+Original database:
+
+BIITDigitalLibraryDB
+
+Test database:
+
+BIITDigitalLibraryDB_Test
+
+Use separate physical database and log files.
+
+Perform migration testing and synthetic record
+functional testing against the test database.
+
+### Reason
+
+A restored database provides a representative
+starting structure while protecting the original
+database from experimental schema modifications.
+
+It also demonstrates practical backup recovery.
+
+### Benefits
+
+- Original database preservation.
+- Representative migration testing environment.
+- Practical restoration verification.
+- Controlled functional testing.
+- Safe rollback and reapplication testing.
+
+### Limitations
+
+Both databases currently use the same local
+SQL Server instance.
+
+The original database remains accessible to
+the development account.
+
+Database isolation does not eliminate the risk
+of incorrect connection targeting.
+
+The restored database initially contained
+no application records.
+
+Populated academic data preservation requires
+separate testing.
+
+### Implementation Result
+
+The original database backup was successfully
+restored on 28 November 2026.
+
+The restored database structure was compared
+against the original database.
+
+Both databases were verified as ONLINE.
+
+Separate physical database files were verified.
+
+SQL Server DBCC CHECKDB completed successfully.
+
+All baseline migration operations were performed
+on the isolated test database.
+
+The original database remains unchanged.
+
+### Related Decisions
+
+ADR-010, ADR-022 and ADR-032.
+
+## ADR-027 - Controlled EF Core Baseline Synchronization
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED ON TEST DATABASE
+
+### Context
+
+The original migration was:
+
+20261122010117_InitialCreate
+
+Its Up and Down methods were empty.
+
+The original migration designer and model snapshot
+contained no application entities.
+
+However, SQL Server already contained nine
+application tables.
+
+### Problem
+
+An automatically generated migration attempted
+to create tables that already existed.
+
+Applying that migration directly would not
+provide safe schema reconciliation.
+
+### Alternatives Considered
+
+- Delete and recreate the existing database.
+- Remove the original migration history.
+- Apply an unmodified generated migration.
+- Create a snapshot-only synchronization migration.
+- Create a controlled reconciliation migration.
+
+### Decision
+
+Preserve the original migration files,
+migration history and existing application tables.
+
+Generate a new migration to synchronize
+the current EF Core model snapshot.
+
+Replace unsafe generated table creation and
+deletion operations with explicitly reviewed
+schema reconciliation operations.
+
+The approved migration is:
+
+20261128062520_SynchronizeExistingSchema
+
+### Reason
+
+The existing database structure is reusable.
+
+Controlled reconciliation avoids an unnecessary
+database rewrite while addressing verified
+differences between SQL Server and EF Core.
+
+A snapshot-only migration would not address
+the identified uniqueness mechanism and
+foreign key index differences.
+
+### Implementation Details
+
+The final migration Up method performs:
+
+- Five DropUniqueConstraint operations.
+- Five unique CreateIndex operations.
+- Three additional non-unique CreateIndex operations.
+
+The final migration Down method performs:
+
+- Three DropIndex operations for additional indexes.
+- Five DropIndex operations for standalone unique indexes.
+- Five AddUniqueConstraint operations.
+
+Neither method creates or drops application tables.
+
+Neither method removes application columns
+or explicitly deletes application records.
+
+### Affected Files
+
+- ApplicationDbContext.cs
+- ApplicationDbContextModelSnapshot.cs
+- 20261128062520_SynchronizeExistingSchema.cs
+- 20261128062520_SynchronizeExistingSchema.Designer.cs
+
+### Implementation Result
+
+The migration was successfully applied,
+rolled back and reapplied on the test database.
+
+The current model snapshot contains nine
+application entities.
+
+No pending EF Core model changes remain.
+
+The final backend build succeeded.
+
+### Limitations
+
+The original database has not received
+the synchronization migration.
+
+The migration assumes that the original
+application schema already exists.
+
+Fresh database initialization requires
+a separate reproducible initialization strategy.
+
+Populated data migration preservation
+remains unverified.
+
+### Related Decisions
+
+ADR-028, ADR-029, ADR-030 and ADR-031.
+
+## ADR-028 - Unique Constraint and Index Alignment
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED ON TEST DATABASE
+
+### Context
+
+SQL Server contained five unique constraints.
+
+The existing EF Core model represented the
+corresponding uniqueness rules using unique indexes.
+
+Three foreign key indexes represented in the
+EF Core model were absent from SQL Server.
+
+### Alternatives Considered
+
+- Preserve the existing differences without reconciliation.
+- Modify the EF Core model to use alternate keys
+  for all existing unique constraints.
+- Convert the existing unique constraints into
+  equivalent standalone unique indexes.
+
+### Decision
+
+Retain the existing EF Core unique index mappings.
+
+Convert the following unique constraints into
+equivalent standalone unique indexes:
+
+| Index | Columns |
+|---|---|
+| UQ_Users_Email | Email |
+| UQ_ArticlePageRange_arid | arid |
+| UQ_AuthorArticle_Author_Article | aid, arid |
+| UQ_ArticleReference_Author_Article | aid, arid |
+| UQ_ArticleCitation_Pair | CitingArticleID, CitedArticleID |
+
+Preserve existing names, indexed columns
+and uniqueness enforcement.
+
+Add the following non-unique indexes:
+
+- IX_ArticleCitation_CitedArticleID
+- IX_AuthorArticle_arid
+- IX_MissedReferences_arid
+
+### Reason
+
+The selected approach aligns SQL Server
+with the existing EF Core mappings.
+
+The identified unique constraints were not
+referenced by foreign keys.
+
+No inspected SQL module explicitly depended
+on the affected index names.
+
+The additional indexes align the database
+with the EF Core foreign key index conventions.
+
+### Benefits
+
+- Consistent EF Core and SQL Server index structures.
+- Preserved uniqueness enforcement.
+- Support for incoming citation lookups.
+- Support for article authorship lookups.
+- Support for missed reference retrieval.
+
+### Limitations and Trade-offs
+
+Unique constraints and standalone unique indexes
+are different database objects.
+
+The selected conversion preserves the required
+uniqueness behavior but changes the database
+metadata representation.
+
+Additional indexes require storage and introduce
+maintenance overhead during data modifications.
+
+Performance improvements have not been measured
+on populated academic datasets.
+
+### Implementation Result
+
+All five uniqueness conversions succeeded.
+
+All three additional indexes were created.
+
+All five duplicate insertion tests passed.
+
+Duplicate insertion attempts returned
+SQL Server error 2601.
+
+Rollback restored the original unique constraints.
+
+Reapplication restored the approved index structure.
+
+The original database retains its original
+unique constraints and indexes.
+
+## ADR-029 - Existing Citation Count Default Mapping
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED
+
+### Context
+
+The existing SQL Server database contained
+default constraints for:
+
+- Article.CitationCount.
+- Author.CitationCount.
+
+Both existing default values were zero.
+
+The corresponding EF Core model mappings
+did not explicitly represent these defaults.
+
+### Decision
+
+Configure both CitationCount properties
+using HasDefaultValue(0) in ApplicationDbContext.
+
+Preserve the existing SQL Server default constraints.
+
+### Reason
+
+The EF Core model should accurately represent
+the existing database default behavior.
+
+The database defaults already exist.
+
+Recreating or modifying the existing database
+columns is unnecessary for this synchronization.
+
+### Affected File
+
+Data/ApplicationDbContext.cs
+
+### Implementation Result
+
+Both default value mappings were added.
+
+The migration was regenerated after the
+model mapping correction.
+
+The updated migration snapshot represents
+both default values.
+
+The existing SQL Server default constraints
+were preserved.
+
+The final backend build succeeded.
+
+No pending EF Core model changes remain.
+
+### Limitations
+
+Default values establish initial citation counts.
+
+They do not replace citation count triggers
+or establish correctness of citation matching.
+
+Existing trigger UPDATE behavior and concurrent
+operations require further development or testing.
+
+## ADR-030 - Migration Reversibility and Verification
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED FOR CURRENT BASELINE
+
+### Decision
+
+Significant database migrations must be reviewed
+and tested before approval for original database use.
+
+The current baseline migration must demonstrate
+successful application, rollback and reapplication
+on the isolated test database.
+
+### Required Verification
+
+1. Verify the target database.
+2. Review generated migration operations.
+3. Review forward and rollback SQL.
+4. Apply the approved migration.
+5. Inspect affected database structures.
+6. Execute relevant functional tests.
+7. Roll back the migration.
+8. Compare the restored baseline structure.
+9. Reapply the migration.
+10. Verify final database integrity.
+11. Verify EF Core migration and model consistency.
+12. Document observed results and limitations.
+
+### Reason
+
+A successful migration command does not
+independently establish database correctness.
+
+Rollback testing provides evidence that the
+approved schema changes can be reversed
+under the tested conditions.
+
+Functional testing verifies that existing
+database behavior remains operational.
+
+### Implementation Result
+
+| Verification | Result |
+|---|---|
+| Migration application | PASS |
+| Unique index enforcement | 5/5 PASS |
+| Article citation trigger | 7/7 PASS |
+| Author citation trigger | 7/7 PASS |
+| Stored procedure execution | 9/9 PASS |
+| Total functional tests | 28/28 PASS |
+| Migration rollback | PASS |
+| Rollback structural checks | 11/11 PASS |
+| Migration reapplication | PASS |
+| Final structural checks | 13/13 PASS |
+| SQL Server DBCC CHECKDB | PASS |
+| Pending EF Core model changes | None |
+| Final backend build | PASS |
+| Remaining temporary application records | 0 |
+
+### Limitations
+
+The executed migration tests used an initially
+empty application database.
+
+Synthetic functional test records were inserted
+and subsequently rolled back.
+
+Populated academic data preservation has not
+yet been demonstrated.
+
+SQL Server identity counters may advance during
+rolled-back insertions.
+
+Identity counters were not reset.
+
+Concurrent database operations remain unverified.
+
+Existing citation triggers handle INSERT and DELETE
+but not UPDATE operations.
+
+Passing the executed tests does not establish
+complete database module correctness.
+
+### Related Documentation
+
+- DATABASE.md
+- TESTING.md
+- PROGRESS.md
+- CHANGELOG.md
+
+## ADR-031 - Reproducible Database Initialization
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: PENDING
+
+### Context
+
+The original InitialCreate migration contains
+no application table creation operations.
+
+The baseline synchronization migration assumes
+that the original database schema already exists.
+
+### Problem
+
+The current migration chain cannot independently
+initialize a completely empty SQL Server database.
+
+This creates a deployment and team environment
+reproducibility limitation.
+
+### Alternatives Considered
+
+- Require every developer to restore the original backup.
+- Rewrite the existing migration history.
+- Introduce a reproducible original schema
+  initialization script.
+
+### Decision
+
+Preserve the existing migration history.
+
+Prepare a reproducible SQL Server initialization
+script for the original database schema.
+
+The initialization strategy must establish the
+correct original migration baseline before
+subsequent EF Core migrations are applied.
+
+The script must include the required:
+
+- Application tables.
+- Column definitions.
+- Identity configurations.
+- Primary keys.
+- Foreign keys.
+- Original unique constraints.
+- Original indexes.
+- Default constraints.
+- Database triggers.
+- Stored procedure.
+- Compatible original migration history.
+
+### Reason
+
+A reproducible initialization process enables
+team members to establish compatible database
+environments without rewriting historical migrations.
+
+It also preserves database objects that are not
+fully created through the current EF Core
+migration chain.
+
+### Required Verification
+
+- Review the complete initialization script.
+- Execute it against a separate empty database.
+- Verify the original database structure.
+- Verify migration history consistency.
+- Apply the synchronization migration.
+- Verify the final schema and SQL modules.
+- Execute relevant functional tests.
+- Verify database integrity.
+- Document setup instructions.
+
+### Current Status
+
+The initialization strategy has been approved.
+
+The initialization script has not yet been created
+or practically verified.
+
+The existing backup restoration process is
+currently the verified recovery method.
+
+### Limitations
+
+The exact initialization script, deployment
+procedure and fresh database test environment
+require further preparation and review.
+
+The existing migration chain must not be
+represented as a complete fresh database
+initialization solution.
+
+## ADR-032 - Explicit Database Targeting
+
+Date: 28 November 2026
+Decision Status: APPROVED
+Implementation: COMPLETED FOR CURRENT DEVELOPMENT SESSION
+
+### Context
+
+The backend default connection string targets
+the original SQL Server database.
+
+Migration testing must instead target the
+isolated test database.
+
+### Decision
+
+Use a session-specific environment variable
+to override the default database connection
+during local migration testing.
+
+Environment variable:
+
+ConnectionStrings__DefaultConnection
+
+Verify the active EF Core database target
+before executing migration commands.
+
+Use an explicit connection string with
+database update commands.
+
+Verify the selected database in SQL Server
+Management Studio before running test scripts.
+
+### Reason
+
+Explicit targeting reduces the risk of applying
+experimental migrations to the original database.
+
+A session-specific override avoids committing
+temporary test configuration changes.
+
+### Required Safeguards
+
+- Verify the current Git development branch.
+- Verify the intended database name.
+- Verify the EF Core database connection.
+- Inspect pending migrations.
+- Review migration operations.
+- Use explicit database update connection targeting.
+- Use database name guards in destructive
+  or synthetic record test scripts.
+- Obtain separate approval before modifying
+  the original database.
+
+### Implementation Result
+
+The session-specific environment variable
+was configured successfully.
+
+EF Core DbContext information confirmed
+BIITDigitalLibraryDB_Test as the active target.
+
+Migration application, rollback and reapplication
+used explicit test database connections.
+
+SQL Server verification confirmed that the
+original migration history remained unchanged.
+
+### Limitations
+
+The environment variable applies only to
+the current command-line session and its
+child processes.
+
+A new command-line session requires
+connection configuration and verification.
+
+The environment override is a targeting safeguard,
+not a permission-level security boundary.
+
+The development account can still access
+the original database.
+
+Future migration operations require renewed
+database target verification.
+
+No temporary connection override or private
+credentials should be committed to GitHub.
+
+
 ## 3. Pending Technical Decisions
+
+Last updated: 28 November 2026.
+
+### 3.1 Approved Database Decisions
+
+The following technical approaches have
+already been approved:
+
+- Controlled EF Core migration synchronization.
+- Isolated database migration testing.
+- Existing uniqueness mechanism alignment.
+- Existing citation count default mapping.
+- Migration rollback and reapplication testing.
+- Reproducible original schema initialization strategy.
+- Explicit database connection targeting.
+- Incremental database improvement sequence.
+- Preservation of original author sequence.
+- Separation of printed and physical page numbers.
+- Department and area classification approach.
+- Proposed bibliographic reference structures.
+- Verified reference matching and manual review.
+
+Approval does not establish complete implementation.
+
+The detailed functional database design remains
+subject to verified academic data requirements
+and implementation review.
+
+### 3.2 Pending Detailed Technical Decisions
 
 The following decisions require further
 evaluation or explicit approval:
 
-- Safe Entity Framework migration strategy.
-- Final database schema changes.
-- Department and area relationships.
-- Complete bibliographic reference schema.
-- Referenced author relationship design.
-- Final author citation metric.
+- Final column definitions and constraints for
+  functional database schema improvements.
+- Exact original schema initialization script
+  and deployment procedure.
+- Original database migration application.
+- Printed page number nullability and support
+  for non-numeric page labels.
+- Verified department and area classification values.
+- Final academic classification cardinality.
+- Bibliographic reference validation rules.
+- Detailed referenced author identity resolution.
+- Long-term role of existing ArticleReference
+  and MissedReferences structures.
+- Final author citation metric and ranking semantics.
 - Reference matching scoring rules.
+- Citation relationship UPDATE handling.
+- Concurrent citation operation strategy.
 - Exact API request and response DTOs.
 - Flutter dependency selection.
 - PDF viewer package selection.
@@ -1040,8 +1900,24 @@ evaluation or explicit approval:
 - Final PDF storage configuration.
 - OCR support scope.
 
-These items must not be treated as
-finalized implementation decisions.
+### 3.3 Pending Implementation and Verification
+
+- Reproducible original database initialization script.
+- Fresh database initialization testing.
+- Original database migration after separate approval.
+- Populated academic data migration preservation.
+- Independent external backup.
+- Approved functional database schema improvements.
+- Verified academic data seeding.
+- Database and API integration.
+- Final database baseline Git commit and synchronization.
+
+These items must not be treated as completed
+implementation decisions.
+
+Approved approaches, pending technical details
+and practically verified implementation must
+remain clearly distinguishable.
 
 ## 4. Future Decision Record Template
 

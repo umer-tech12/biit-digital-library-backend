@@ -183,7 +183,9 @@ baseline and identified required improvements.
 
 ## 7. Phase 3 - Planning and Preparation
 
-Status: IN PROGRESS
+Status: COMPLETED
+
+Completion date: 28 November 2026.
 
 ### Approved Planning Tasks
 
@@ -199,39 +201,130 @@ Status: IN PROGRESS
 
 ### Practical Preparation
 
-| Task | Status |
-|---|---|
-| Backup directory creation | Completed |
-| Original backend backup | Completed |
-| Original database backup | Completed |
-| Database backup verification | Completed |
-| Git identity configuration | Completed |
-| Existing repository inspection | Completed |
-| Local backend repository setup | Completed |
-| Private GitHub repository setup | Completed |
-| Original baseline commit | Completed |
-| Main and develop branches | Completed |
-| Remote synchronization | Completed |
-| Technical documentation creation | Completed |
-| Documentation review and corrections | In Progress |
-| Documentation commit and remote synchronization | Pending |
-| Database improvement preparation | Pending |
+| Task                                                    | Status    |
+| ------------------------------------------------------- | --------- |
+| Backup directory creation                               | Completed |
+| Original backend backup                                 | Completed |
+| Original database backup                                | Completed |
+| Database backup verification                            | Completed |
+| Git identity configuration                              | Completed |
+| Existing repository inspection                          | Completed |
+| Local backend repository setup                          | Completed |
+| Private GitHub repository setup                         | Completed |
+| Original baseline commit                                | Completed |
+| Main and develop branches                               | Completed |
+| Remote synchronization                                  | Completed |
+| Technical documentation creation                        | Completed |
+| Initial documentation review and corrections            | Completed |
+| Initial documentation commit and remote synchronization | Completed |
+| Database improvement preparation                        | Completed |
+| EF Core command-line tool installation                  | Completed |
+| Safe migration synchronization strategy                 | Approved  |
+| Proposed database improvement design                    | Approved  |
+| Controlled database modification sequence               | Approved  |
 
-No application source code or database schema
-modifications have been performed during
-the preparation phase.
+The original application source and database schema
+were preserved throughout the preparation phase.
+
+Subsequent source and test database modifications
+belong to the actual database implementation phase.
+
+### 7.1 Actual Database Implementation
+
+Status: IN PROGRESS
+
+Development started: 28 November 2026.
+
+The approved database improvement strategy is being
+implemented incrementally using an isolated test
+database and a dedicated Git feature branch.
+
+### 7.2 Database Implementation Phase 1 - Safety and Recovery
+
+| Step | Task                                       | Status    |
+| ---- | ------------------------------------------ | --------- |
+| 1.1  | Verify Git repository baseline             | Completed |
+| 1.2  | Create database improvement feature branch | Completed |
+| 1.3  | Inspect database backup file information   | Completed |
+| 1.4  | Restore isolated test database             | Completed |
+| 1.5  | Verify restored database structure         | Completed |
+| 1.6  | Configure safe test database targeting     | Completed |
+| 1.7  | Synchronize and verify migration baseline  | Completed |
+
+Completed major steps: 7 of 7.
+
+### 7.3 Migration Baseline Synchronization
+
+| Step  | Task                                           | Status    |
+| ----- | ---------------------------------------------- | --------- |
+| 1.7.1 | Verify active migration files and Git status   | Completed |
+| 1.7.2 | Inspect model and snapshot differences         | Completed |
+| 1.7.3 | Generate baseline migration                    | Completed |
+| 1.7.4 | Review generated migration and SQL operations  | Completed |
+| 1.7.5 | Prepare safe baseline synchronization          | Completed |
+| 1.7.6 | Apply approved migration to test database      | Completed |
+| 1.7.7 | Verify schema and functional behavior          | Completed |
+| 1.7.8 | Finalize documentation and Git synchronization | Completed |
+
+Completed migration baseline steps: 8 of 8.
+
+### 7.4 Baseline Finalization
+
+| Task                               | Status    |
+| ---------------------------------- | --------- |
+| Final EF Core verification         | Completed |
+| Preliminary source code review     | Completed |
+| Project documentation updates      | Completed |
+| Final staged review and Git commit | Completed |
+| GitHub push and final verification | Completed |
+
+The baseline migration has been successfully applied,
+rolled back and reapplied on the isolated test database.
+
+All 28 executed database functional tests passed.
+
+Rollback structural verification reported 11/11
+checks passed.
+
+Final structural verification reported 13/13
+checks passed.
+
+SQL Server DBCC CHECKDB completed successfully.
+
+The original database remains unchanged.
+
+### 7.5 Remaining Database Implementation
+
+- Reproducible original database initialization.
+- Fresh database initialization testing.
+- Original database migration after separate approval.
+- Author sequence implementation.
+- Printed and physical page number separation.
+- Academic department and area classification.
+- Complete bibliographic reference storage.
+- Reference review and confirmation support.
+- Citation integrity improvements.
+- User data integrity and authentication support.
+- Verified academic data seeding.
+- Database and API integration testing.
+
+The current baseline synchronization establishes
+a foundation for these improvements.
+
+It does not establish completion of the full
+database module.
 
 ## 8. Approved Functional Requirements
 
 Total documented requirements: 68
 
-| Requirement Category | Count |
-|---|---|
-| Student requirements | 21 |
-| Librarian requirements | 19 |
-| Backend and database requirements | 16 |
-| Quality and architecture requirements | 12 |
-| Total | 68 |
+| Requirement Category                  | Count |
+| ------------------------------------- | ----- |
+| Student requirements                  | 21    |
+| Librarian requirements                | 19    |
+| Backend and database requirements     | 16    |
+| Quality and architecture requirements | 12    |
+| Total                                 | 68    |
 
 These requirements include functional,
 technical and quality requirements.
@@ -241,28 +334,61 @@ application screens or features.
 
 ## 9. Weighted Implementation Tracker
 
-| Module | Weight | Priority | Completion |
-|---|---:|---|---|
-| Architecture and Foundation | 7% | Critical | Not Assessed |
-| Database and Verified Data | 12% | Critical | Not Assessed |
-| Authentication | 7% | Critical | Not Assessed |
-| Student Digital Library | 8% | Critical | Not Assessed |
-| Search, Filters and Related Publications | 12% | Critical | Not Assessed |
-| PDF Reader and Page Navigation | 9% | Critical | Not Assessed |
-| APA 7 Formatting | 7% | Critical | Not Assessed |
-| Reference Matching and Citations | 10% | Critical | Not Assessed |
-| Authors and Analytics | 6% | High | Not Assessed |
-| Python Parser | 10% | High | Not Assessed |
-| Librarian Functionality | 9% | High | Not Assessed |
-| Integration and Documentation | 3% | Critical | Not Assessed |
-| Total | 100% | | Not Assessed |
+| Module                                   | Weight | Priority | Completion   |
+| ---------------------------------------- | -----: | -------- | ------------ |
+| Architecture and Foundation              |     7% | Critical | Not Assessed |
+| Database and Verified Data               |    12% | Critical | Not Assessed |
+| Authentication                           |     7% | Critical | Not Assessed |
+| Student Digital Library                  |     8% | Critical | Not Assessed |
+| Search, Filters and Related Publications |    12% | Critical | Not Assessed |
+| PDF Reader and Page Navigation           |     9% | Critical | Not Assessed |
+| APA 7 Formatting                         |     7% | Critical | Not Assessed |
+| Reference Matching and Citations         |    10% | Critical | Not Assessed |
+| Authors and Analytics                    |     6% | High     | Not Assessed |
+| Python Parser                            |    10% | High     | Not Assessed |
+| Librarian Functionality                  |     9% | High     | Not Assessed |
+| Integration and Documentation            |     3% | Critical | Not Assessed |
+| Total                                    |   100% |          | Not Assessed |
 
-Existing backend functionality must be evaluated
-against the approved completion criteria before
-assigning implementation percentages.
+### 9.1 Current Assessment Status
+
+The approved module weights and completion criteria
+remain unchanged.
+
+The existing backend functionality, parser behavior
+and database implementation must be evaluated against
+the approved completion criteria before assigning
+implementation percentages.
+
+The database baseline synchronization and functional
+testing provide verified evidence of foundational
+database development.
+
+However, the required functional database improvements,
+verified academic dataset and application integration
+remain incomplete.
+
+### 9.2 Separate Preparation and Implementation Tracking
+
+| Activity                                 | Completion      |
+| ---------------------------------------- | --------------- |
+| Development environment setup            | Completed       |
+| Existing project audit                   | Completed       |
+| Planning and practical preparation       | Completed       |
+| Database implementation                  | In Progress     |
+| Database safety and recovery preparation | 7/7 major steps |
+| Migration baseline synchronization       | 8/8 steps       |
+| Post-migration testing                   | 8/8 steps       |
+| Executed database functional tests       | 28/28 passed    |
+
+These activity counts must not be interpreted as
+weighted overall FYP implementation percentages.
 
 Preparation progress must not be confused with
 functional implementation progress.
+
+A formal module-by-module assessment is required
+before reporting overall implementation completion.
 
 ## 10. Module Completion Criteria
 
@@ -301,6 +427,8 @@ must be successfully verified.
 
 ### 28 November 2026
 
+Original plan:
+
 Planning and project preparation.
 
 - Finalize requirements.
@@ -311,11 +439,37 @@ Planning and project preparation.
 - Prepare technical documentation.
 - Prepare database improvement strategy.
 
-Status: IN PROGRESS
+Planning and preparation status: COMPLETED.
+
+Additional implementation progress:
+
+- Created the database improvement feature branch.
+- Restored the original database into an isolated
+  test database.
+- Verified restored database structure and integrity.
+- Configured safe test database targeting.
+- Prepared and reviewed the baseline migration.
+- Applied the migration to the test database.
+- Executed 28 successful database functional tests.
+- Successfully rolled back the migration.
+- Successfully reapplied the migration.
+- Completed final database integrity verification.
+- Completed final EF Core and backend build verification.
+- Baseline documentation updates completed and reviewed.
+
+- Completed final staged source and documentation review.
+- Committed the approved database baseline changes.
+- Successfully pushed and verified the feature branch on GitHub.
+
+Database implementation Phase 1: COMPLETED.
+
+Daily development status: COMPLETED.
 
 ### 29 November 2026
 
 Database improvements.
+
+Original planned activities:
 
 - Establish safe migration strategy.
 - Synchronize database and EF Core models.
@@ -325,7 +479,29 @@ Database improvements.
 - Improve bibliographic reference structure.
 - Review citation triggers.
 
-Status: PLANNED
+Progress achieved ahead of the original schedule:
+
+- Safe migration strategy approved.
+- EF Core model snapshot synchronized.
+- Baseline migration tested on the isolated database.
+- Existing citation triggers inspected and tested
+  for INSERT and DELETE behavior.
+
+Remaining priorities:
+
+- Finalize the tested migration baseline if required.
+- Prepare and verify reproducible database initialization.
+- Implement approved author sequence improvements.
+- Implement printed and physical page metadata.
+- Implement approved academic classification.
+- Implement bibliographic reference structures.
+- Improve citation and user data integrity.
+- Perform relevant migration and regression testing.
+
+Status: PLANNED.
+
+Remaining priorities are subject to actual development
+progress, technical dependencies and explicit approval.
 
 ### 30 November 2026
 
@@ -582,34 +758,70 @@ Status: NOT YET VERIFIED
 
 ## 13. Current Technical Risks
 
-### Critical and High-Priority Risks
+### 13.1 Critical and High-Priority Risks
 
 - Limited development time.
 - Significant workload concentrated on one developer.
-- Inconsistent Entity Framework migration snapshot.
 - Empty application database.
+- Original database baseline migration remains pending.
+- Fresh database initialization is not yet reproducible
+  through the current migration chain alone.
+- Populated academic data migration preservation
+  remains unverified.
+- Incomplete functional database schema improvements.
 - Incomplete authentication implementation.
 - Incomplete publication and search APIs.
 - Significant parser author extraction errors.
-- Missing reference metadata.
+- Missing bibliographic reference metadata.
 - Incomplete reference matching workflow.
+- Name ambiguity in existing author reconciliation.
+- Metadata loss risk in existing reconciliation logic.
 - No permanent PDF storage workflow.
-- Untested citation count trigger behavior.
-- Pending frontend integration.
+- Citation triggers do not handle UPDATE operations.
+- Concurrent database operations remain unverified.
+- Pending frontend implementation and integration.
 - Limited laptop hardware resources.
+- Independent external backup remains pending.
 
-### Risk Management
+### 13.2 Risks Mitigated During Baseline Synchronization
+
+| Original Risk                                      | Current Status                      |
+| -------------------------------------------------- | ----------------------------------- |
+| Empty EF Core model snapshot                       | Synchronized with nine-entity model |
+| Unverified database backup recovery                | Actual restoration successful       |
+| Unsafe migration testing against original database | Isolated test database established  |
+| Untested uniqueness enforcement after migration    | 5/5 tests passed                    |
+| Untested article citation trigger behavior         | 7/7 INSERT and DELETE tests passed  |
+| Untested author citation trigger behavior          | 7/7 INSERT and DELETE tests passed  |
+| Untested stored procedure behavior                 | 9/9 synthetic tests passed          |
+| Unverified migration rollback                      | Rollback successfully tested        |
+| Unverified migration reapplication                 | Reapplication successfully tested   |
+| Unverified test database integrity                 | DBCC CHECKDB successful             |
+
+These mitigations apply to the tested baseline
+and executed scenarios.
+
+They do not establish complete database correctness
+under all future workloads.
+
+### 13.3 Risk Management
 
 - Prioritize critical demonstration workflows.
-- Preserve the original backend baseline.
+- Preserve the original backend and database baseline.
 - Maintain regular source code backups.
-- Maintain verified database backups.
+- Maintain verified and recoverable database backups.
+- Establish an independent external backup.
+- Use isolated databases for migration testing.
+- Review migration operations before execution.
+- Obtain approval before modifying the original database.
 - Test each feature during implementation.
+- Retest affected existing functionality.
 - Share stable API contracts with team members.
 - Delegate academic data verification where possible.
 - Avoid unnecessary scope expansion.
 - Record technical blockers immediately.
 - Adjust the roadmap according to actual progress.
+- Distinguish verified results from planned functionality.
 
 ## 14. Git Repository Status
 
@@ -617,28 +829,84 @@ Backend repository:
 
 https://github.com/umer-tech12/biit-digital-library-backend
 
-Visibility:
+Visibility: Private.
 
-Private
+### 14.1 Existing Verified Commits
 
-Original baseline commit:
+| Commit  | Description                                                |
+| ------- | ---------------------------------------------------------- |
+| d881806 | Preserve original backend baseline before FYP development  |
+| f1b6cd1 | Establish FYP architecture and development documentation   |
+| 4426917 | Synchronize and verify existing EF Core migration baseline |
 
-d881806
+### 14.2 Repository Branches
 
-Branches:
-
-- main
-- develop
+| Branch                        | Purpose                          |
+| ----------------------------- | -------------------------------- |
+| main                          | Stable original baseline         |
+| develop                       | Development integration          |
+| feature/database-improvements | Controlled database improvements |
 
 Current development branch:
 
-develop
+feature/database-improvements
 
-The backend repository has been initialized
-and synchronized successfully.
+The feature branch was created from develop and
+successfully synchronized with GitHub.
 
-Frontend repositories will be prepared
-during their respective setup stages.
+The original baseline and initial documentation
+commits have been preserved.
+
+### 14.3 Current Database Improvement Changes
+
+Source files created or modified:
+
+- BIITDigitalLibrary.API/Data/ApplicationDbContext.cs
+- BIITDigitalLibrary.API/Migrations/ApplicationDbContextModelSnapshot.cs
+- BIITDigitalLibrary.API/Migrations/20261128062520_SynchronizeExistingSchema.cs
+- BIITDigitalLibrary.API/Migrations/20261128062520_SynchronizeExistingSchema.Designer.cs
+
+Documentation updates:
+
+- CHANGELOG.md
+- docs/DATABASE.md
+- docs/TESTING.md
+- docs/PROGRESS.md
+- docs/DECISIONS.md
+
+The migration baseline changes have completed
+documentation and source review.
+
+The approved changes were committed with the following
+Git commit:
+
+4426917eaab84efc70ed58c0100c3391302fc22e
+
+Commit message:
+
+feat(database): synchronize and verify existing EF Core migration baseline
+
+The feature/database-improvements branch was successfully
+pushed to GitHub on 28 November 2026.
+
+The local and remote commit hashes were verified to match.
+
+The original main and develop branches remain preserved.
+
+### 14.4 Repository Safety
+
+Database backups, original academic PDFs, generated
+parser output, credentials and machine-specific
+private configuration must not be committed.
+
+All staged changes must be inspected before
+creating future development commits.
+
+The active development branch must be synchronized
+and verified after committing approved changes.
+
+Frontend repositories will be prepared during
+their respective setup stages.
 
 ## 15. Daily Development Report Template
 
@@ -684,9 +952,11 @@ Next Day Priorities:
 
 ### 28 November 2026
 
-Status: IN PROGRESS
+Developer: Umer.
 
-Completed:
+Status: IN PROGRESS.
+
+### 16.1 Completed Planning and Preparation
 
 - Existing backend and database audit.
 - Practical backend verification.
@@ -707,8 +977,12 @@ Completed:
 - Original baseline commit.
 - Main and develop branch setup.
 - Remote repository synchronization.
+- EF Core command-line tool installation.
+- Safe database synchronization strategy approval.
+- Proposed relational database design approval.
+- Controlled database modification sequence approval.
 
-Documentation setup:
+### 16.2 Initial Documentation Setup
 
 - README.md created, reviewed and corrected.
 - CHANGELOG.md created and updated.
@@ -725,14 +999,208 @@ Documentation setup:
 - Selected architectural terminology and milestones verified.
 - Clickable documentation links added to README.md.
 - Initial documentation consistency checks completed.
+- Initial documentation committed and pushed to develop.
 
-Remaining preparation:
+Documentation commit:
 
-- Final documentation review and corrections.
-- Documentation Git staging and inspection.
-- Documentation Git commit.
-- Documentation remote synchronization.
-- Database improvement preparation.
+f1b6cd1
+
+### 16.3 Database Safety and Recovery Implementation
+
+- Verified the existing Git repository baseline.
+- Created feature/database-improvements.
+- Synchronized the feature branch with GitHub.
+- Inspected original database backup file information.
+- Verified proposed test database file locations.
+- Restored the original database backup into
+  BIITDigitalLibraryDB_Test.
+- Verified separate physical database files.
+- Verified restored database tables and columns.
+- Verified primary keys, foreign keys and indexes.
+- Verified identity column configuration.
+- Compared trigger and stored procedure definitions.
+- Verified migration history and application record counts.
+- Completed restored database integrity verification.
+- Configured a session-specific test database connection.
+- Verified the active EF Core database target.
+
+### 16.4 Migration Baseline Implementation
+
+Migration:
+
+20261128062520_SynchronizeExistingSchema
+
+Completed activities:
+
+- Inspected original migration files.
+- Confirmed the empty original model snapshot.
+- Generated and inspected the initial reconciliation migration.
+- Identified unsafe generated table creation operations.
+- Backed up existing migration files and DbContext.
+- Reviewed actual SQL Server constraints and indexes.
+- Approved controlled uniqueness mechanism conversion.
+- Configured existing citation count default mappings.
+- Regenerated the synchronization migration.
+- Prepared controlled Up and Down migration methods.
+- Generated and reviewed forward and rollback SQL.
+- Applied the approved migration to the test database.
+- Verified database structure after migration.
+- Executed database functional tests.
+- Successfully rolled back the migration.
+- Verified rollback structure.
+- Successfully reapplied the migration.
+- Completed final database integrity checks.
+- Verified EF Core migration and model consistency.
+- Completed final backend build.
+
+### 16.5 Verified Database Changes
+
+Changes applied to the isolated test database:
+
+- Converted five unique constraints into equivalent
+  standalone unique indexes.
+- Added three foreign key indexes.
+- Added the synchronization migration history record.
+
+Source changes:
+
+- Synchronized the EF Core model snapshot.
+- Added the synchronization migration and designer.
+- Configured existing Article and Author CitationCount
+  default mappings.
+
+Preserved:
+
+- Nine application tables.
+- 43 application columns.
+- Nine application primary keys.
+- Nine foreign keys.
+- Two existing citation count default constraints.
+- Two database triggers.
+- One stored procedure.
+- Original migration history record.
+
+The original database was not modified.
+
+### 16.6 Testing Results
+
+| Verification                              | Result     |
+| ----------------------------------------- | ---------- |
+| Database backup restoration               | PASS       |
+| Restored database structural verification | PASS       |
+| Unique index enforcement                  | 5/5 PASS   |
+| Article citation trigger                  | 7/7 PASS   |
+| Author citation trigger                   | 7/7 PASS   |
+| Stored procedure execution                | 9/9 PASS   |
+| Total functional tests                    | 28/28 PASS |
+| Migration rollback                        | PASS       |
+| Rollback structural verification          | 11/11 PASS |
+| Migration reapplication                   | PASS       |
+| Final structural verification             | 13/13 PASS |
+| SQL Server DBCC CHECKDB                   | PASS       |
+| EF Core pending model changes             | None       |
+| Final backend build                       | PASS       |
+| Remaining temporary application records   | 0          |
+
+All baseline functional tests were executed on
+the isolated test database.
+
+The original database retains its original
+migration history.
+
+### 16.7 Technical Concepts Covered
+
+- SQL Server backup verification and restoration.
+- Isolated database migration testing.
+- Entity Framework migration snapshots.
+- Schema reconciliation.
+- Unique constraints and unique indexes.
+- Foreign key indexing.
+- Default value mappings.
+- Forward and rollback migration SQL.
+- Transaction-based functional testing.
+- Citation count trigger behavior.
+- Stored procedure execution.
+- Database integrity verification.
+- Git feature branch development.
+
+These topics require continued practical understanding
+and technical explanation preparation before the FYP demo.
+
+### 16.8 Documentation Finalization
+
+| Documentation File | Status               |
+| ------------------ | -------------------- |
+| CHANGELOG.md       | Updated and reviewed |
+| docs/DATABASE.md   | Updated and reviewed |
+| docs/TESTING.md    | Updated and reviewed |
+| docs/PROGRESS.md   | Updated and reviewed |
+| docs/DECISIONS.md  | Updated and reviewed |
+
+Completed verification activities:
+
+- Individual documentation content reviews.
+- Combined repository inspection.
+- Documentation formatting corrections.
+- Heading spacing verification.
+- End-of-file newline verification.
+- Git whitespace verification.
+- Migration identifier consistency inspection.
+- Database testing result consistency inspection.
+- Original database preservation status verification.
+- Remaining technical limitation consistency inspection.
+
+All five planned documentation files have been
+updated and individually reviewed.
+
+The cross-document keyword-based consistency
+inspection has been completed.
+
+Final staged source and documentation review has been
+completed.
+
+The approved database baseline changes were committed
+with Git commit 4426917.
+
+GitHub synchronization and local-to-remote commit hash
+verification have been completed successfully.
+
+Database Implementation Phase 1 - Safety and Recovery
+Preparation is complete.
+
+### 16.9 Identified Limitations
+
+- Original database migration requires separate approval.
+- Fresh database initialization requires a reproducible
+  original schema creation script and testing.
+- Populated academic data preservation remains unverified.
+- Existing citation triggers do not handle UPDATE events.
+- Concurrent database operations remain unverified.
+- Existing author reconciliation is name-based.
+- Verified publication-level matching is not implemented.
+- Parser accuracy improvements remain pending.
+- Verified academic records have not been seeded.
+- Independent external backup remains pending.
+
+### 16.10 Next Development Priorities
+
+- Review reproducible database initialization prerequisites.
+- Begin Database Implementation Phase 2.
+- Implement original article author sequence.
+- Separate printed and physical PDF page ranges.
+- Generate and review the corresponding EF Core migration.
+- Apply approved changes to the isolated test database.
+- Perform relevant structural, functional and regression testing.
+- Document verified implementation results.
+- Commit and synchronize approved changes with GitHub.
+
+Development resumed on 30 November 2026 from the
+verified database baseline commit 4426917.
+
+Database Implementation Phase 1 is complete.
+
+Database Implementation Phase 2 - Core Database Metadata
+Improvements is in progress.
 
 ## 17. Development Completion Policy
 
@@ -774,3 +1242,218 @@ Database changes must be recorded in DATABASE.md.
 
 Significant implementation changes must
 be recorded in CHANGELOG.md.
+
+## 18. Core Database Metadata Improvements — 30 November 2026
+
+### Completed Implementation
+
+- Reproducible original database initialization verified.
+- Added AuthorOrder to preserve original publication author sequence.
+- Enforced positive and unique author positions within each article.
+- Separated printed academic pages from physical PDF page positions.
+- Allowed unavailable printed page ranges to remain null.
+- Enforced valid physical PDF page ranges.
+- Generated and reviewed ImproveAuthorAndPageMetadata migration.
+- Successfully applied the migration to BIITDigitalLibraryDB_Test.
+- Successfully rolled back and reapplied the migration.
+
+### Verification Results
+
+- Backend build: Passed.
+- Functional database tests: 13/13 passed.
+- Failed functional tests: 0.
+- Temporary test records: Removed through rollback.
+- All nine application tables: Empty after test cleanup.
+- EF Core pending model changes: None.
+- Original application database: Unmodified.
+
+### Remaining Activities
+
+- Final database integrity verification.
+- Verify the latest migration on the initialization test database.
+- Finalize documentation and Git synchronization.
+- Implement academic classification using Department and Area.
+- Prepare verified academic data for database import.
+
+### Current Status
+
+Core author sequence and page metadata implementation is
+complete on the isolated development database.
+
+Final verification and Git synchronization remain pending.
+
+## 19. Academic Classification — 30 November 2026
+
+- Department and Area models implemented.
+- Article classification relationship implemented.
+- EF Core migration generated, reviewed and applied.
+- Structural verification passed.
+- All 12 functional tests passed.
+- Temporary test records rolled back successfully.
+- Migration rollback and reapplication verified.
+- EF Core model synchronized.
+- Original database remains unchanged.
+
+Status: Database-level implementation and testing complete.
+
+Pending:
+
+- Git synchronization.
+- Final database integrity and initialization verification.
+- Verified classification data import.
+- Search API and frontend integration.
+
+Next phase: Bibliographic Reference Storage.
+
+## 20. Bibliographic Reference Storage
+
+Status: Completed on test database.
+
+Completion Date: 2026-12-01
+
+Completed:
+
+- Created bibliographic reference entity models.
+- Configured navigation properties and relationships.
+- Implemented metadata storage and author ordering.
+- Configured unique indexes and check constraints.
+- Generated and reviewed EF Core migration.
+- Generated forward and rollback SQL scripts.
+- Applied migration to the isolated test database.
+- Verified database structure.
+- Passed all 23 functional tests.
+- Verified transaction cleanup.
+- Successfully tested rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+The original database remains unchanged.
+
+Next Phase: Citation Integrity.
+
+## 21. Citation Integrity Improvements
+
+Status: Completed on test database.
+Completion Date: 2026-12-01
+
+Completed:
+
+- Audited existing citation triggers.
+- Reviewed legacy reconciliation procedure.
+- Added UPDATE support to both citation triggers.
+- Preserved existing citation metric definitions.
+- Generated and reviewed migration scripts.
+- Applied migration to isolated test database.
+- Passed all 18 functional tests.
+- Verified aggregate count consistency.
+- Successfully tested rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+The original database remains unchanged.
+
+Next Phase: User and Authentication Integrity.
+
+## 22. Database Improvement Phase 6 - User Integrity
+
+Date: 2026-12-01
+
+Status: Implementation and testing completed.
+
+Completed:
+
+- Existing User model and database structure reviewed.
+- User entity configuration improved.
+- Existing role constraint preserved.
+- Three non-empty field constraints implemented.
+- Forward and rollback SQL scripts reviewed.
+- Migration applied to the isolated test database.
+- All 17 functional test cases passed.
+- Temporary test records removed.
+- Migration rollback and reapplication verified.
+- EF Core model synchronization verified.
+
+Current test database:
+
+- Application tables: 13
+- Applied migrations: 7
+- User check constraints: 4
+- Remaining synthetic users: 0
+- Pending model changes: None
+
+The original database has not been migrated.
+
+Next phase: Final Database Verification.
+
+## 23. Database Improvement Phase 7 - Publication Metadata
+
+Date: 2026-12-01
+
+Status: Publication metadata implementation and testing completed.
+
+Completed:
+
+- Reviewed remaining publication metadata gaps.
+- Added nullable Article DOI.
+- Added nullable reference source PDF page.
+- Added DOI lookup index.
+- Added positive source PDF page constraint.
+- Reviewed forward and rollback SQL scripts.
+- Applied migration to the isolated test database.
+- Passed all 14 functional tests.
+- Verified migration rollback and reapplication.
+- Confirmed EF Core model synchronization.
+
+Current verified test database structure:
+
+- Application tables: 13
+- Application columns: 73
+- Primary keys: 13
+- Foreign keys: 15
+- Applied migrations: 8
+- Pending model changes: None
+
+The original database remains unchanged.
+
+Next step: Comprehensive database structural verification.
+
+## 24. Comprehensive Database Structural Verification
+
+Date: 2026-12-01
+
+Status: Completed.
+
+- Verified the complete improved database structure.
+- Confirmed all 13 application tables were empty.
+- Verified indexes, constraints, triggers and migration history.
+- Synchronized seven legacy check constraint mappings.
+- Reviewed forward and rollback SQL scripts.
+- Applied the ninth migration successfully.
+- Confirmed no disabled or untrusted check constraints.
+- Confirmed no pending EF Core model changes.
+
+The original database remains unchanged.
+
+Next step: Fresh database initialization verification.
+
+## Final Database Deployment - 2026-12-01
+
+Status: Schema implementation and deployment completed.
+
+Completed:
+- All planned database schema improvements.
+- Legacy constraint metadata synchronization.
+- Test and fresh initialization database verification.
+- Original database migration.
+- Final structural and integrity verification.
+- Pre-migration and post-migration backups.
+
+Next priorities:
+- Final Git integration.
+- Flutter application foundation.
+- Authentication and publication APIs.
+- Verified magazine data seeding.
+- Student and librarian functional workflows.
+
+Database module estimated completion: 85%.
+
+Remaining database work primarily concerns real data
+seeding and application-level integration testing.

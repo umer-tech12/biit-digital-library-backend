@@ -16,4 +16,9 @@ public partial class Author
     public virtual ICollection<ArticleReference> ArticleReferences { get; set; } = new List<ArticleReference>();
 
     public virtual ICollection<AuthorArticle> AuthorArticles { get; set; } = new List<AuthorArticle>();
+
+    public virtual ICollection<BibliographicReferenceAuthor>
+        MatchedReferenceAuthors { get; set; }
+        = new List<BibliographicReferenceAuthor>();
+
 }
