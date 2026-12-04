@@ -1457,3 +1457,79 @@ Database module estimated completion: 85%.
 
 Remaining database work primarily concerns real data
 seeding and application-level integration testing.
+
+## Development Progress Update - 4 December 2026
+
+### Revised FYP Evaluation Schedule
+
+- Demonstration: 14 and 15 December 2026.
+- Pitching: 14, 15, 18, 21 and 22 December 2026.
+- Individual pitching duration: Two minutes.
+- Technical implementation questions will be included.
+- No group or student will be scheduled for both demonstration and pitching on the same day.
+- Individual group allocation remains pending.
+
+This schedule supersedes the previously documented evaluation date.
+
+### Supervisor and Committee Feedback
+
+The following functionalities must receive priority for the working demonstration:
+
+- Real academic magazine PDF uploading.
+- Automatic article extraction through the Python parser.
+- Automatic reference extraction and citation management.
+- Publication searching by title and author.
+- Meaningful academic area filtering instead of an unexplained department filter.
+- Reading the original PDF article through an integrated PDF viewer.
+- Automatic navigation to the selected article's physical PDF start page.
+
+### Flutter Foundation
+
+Completed:
+
+- Original Flutter application backup.
+- Private GitHub repository setup.
+- Feature-based modular architecture.
+- Centralized navy and light-mode design system.
+- Reusable UI components.
+- Centralized API configuration.
+- Reusable HTTP API client.
+- API error handling.
+- Ten automated tests passed.
+- Live Flutter web, ASP.NET Core API and SQL Server connectivity verified.
+
+Existing student and librarian interfaces remain partially dependent on mock data.
+
+### Backend Parser Reliability
+
+Completed:
+
+- Portable backend parser configuration.
+- Independent parsing files per request.
+- Configurable execution timeout.
+- Improved process execution and error handling.
+- PDF extension and signature validation.
+- Successful real magazine upload through Swagger.
+- Extraction of 33 articles from the tested magazine.
+- Successful invalid file rejection.
+- Successful temporary directory cleanup.
+- Successful SQL Server connectivity regression test.
+
+### Immediate Implementation Priorities
+
+1. Real PDF selection in Flutter.
+2. Typed parsing response models.
+3. Actual Flutter PDF upload and parsing integration.
+4. Display real extracted magazine, article, author and reference information.
+5. Librarian review and verified database persistence.
+6. Real publication search and academic area filtering.
+7. Original PDF reader and automatic article page navigation.
+8. Verified citation matching and citation management.
+
+### Current Limitations
+
+The complete student and librarian workflows have not yet been verified.
+
+Parser extraction accuracy, real academic data seeding, authentication, publication search, PDF reading and citation management require further implementation and testing.
+
+Overall project completion must be assessed against the approved weighted implementation tracker.

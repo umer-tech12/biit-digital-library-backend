@@ -433,3 +433,110 @@ after development and relevant testing.
 7. Integrate all three frontend applications.
 8. Verify consistent behavior across platforms.
 9. Update documentation and commit changes.
+
+## 19. Updated PDF Parsing API Contract - 4 December 2026
+
+This section supersedes outdated parser implementation details in Section 5.2.
+
+### Endpoint
+
+POST /api/Parsing/upload
+
+Development base URL:
+
+http://localhost:5139
+
+Content-Type: multipart/form-data
+
+Required request field: file
+
+Request size limit: 250000000 bytes, including applicable multipart request limits.
+
+### Successful Response
+
+HTTP 200 OK
+
+The existing JSON response structure remains unchanged.
+
+Root properties:
+
+- Magazine
+- TotalArticlesExtracted
+- Articles
+
+Magazine properties:
+
+- Name
+- Volume
+- Issue
+- Editor
+- Publisher
+- Year
+
+Article properties:
+
+- Title
+- PFrom
+- PTo
+- Authors
+- ArticleReferences
+
+Reference properties:
+
+- ref_no
+- ReferredAuthors
+- Title
+- Year
+- PFrom
+- PTo
+
+Article PFrom and PTo represent one-based physical PDF page numbers.
+
+Reference page values represent extracted bibliographic page information.
+
+### Verified Validation Responses
+
+HTTP 400 Bad Request - Invalid extension:
+
+```json
+{
+  "message": "Only PDF files are allowed."
+}
+```
+
+HTTP 400 Bad Request - Invalid PDF signature:
+
+```json
+{
+  "message": "The selected file is not a valid PDF."
+}
+```
+
+### Backend Execution
+
+- Configurable Python executable.
+- Relative parser script path.
+- Independent temporary input and output files.
+- Configured parser execution timeout: 480 seconds.
+- Temporary file cleanup.
+
+### Frontend Integration Requirements
+
+- Send the selected PDF using the multipart field named file.
+- Display a loading state during parsing.
+- Handle unsuccessful HTTP responses.
+- Use typed models for extraction results.
+- Preserve actual extracted values.
+- Do not invent missing academic metadata.
+- Do not report successful database persistence after parsing alone.
+
+### Current Limitations
+
+- Librarian authorization is not yet implemented.
+- Document type is not currently an API request field.
+- Permanent PDF storage is not implemented.
+- Parsing results are not automatically saved to SQL Server.
+- Verified citation matching is not yet integrated.
+- Extraction accuracy requires improvement.
+
+The endpoint has been verified using Swagger and command-line HTTP requests. Actual Flutter PDF upload integration remains pending.

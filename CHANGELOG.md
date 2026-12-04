@@ -293,3 +293,42 @@ implementation and relevant testing have been performed.
 - Verified database integrity and constraint health.
 - Created and verified pre-migration and post-migration backups.
 - Prepared the database foundation for frontend and API development.
+
+## 2026-12-04 - Backend Connectivity and Parser Reliability
+
+### Added
+
+- Development CORS policy for Flutter web connectivity.
+- Configurable Python executable and parser script path.
+- Configurable parser execution timeout.
+- Independent temporary files for parsing requests.
+- PDF file signature validation.
+
+### Improved
+
+- Python process execution.
+- Parser error handling.
+- Temporary file cleanup.
+- Backend portability.
+- Isolation of parsing request output.
+
+### Verified
+
+- Successful Flutter web to backend connectivity.
+- Successful SQL Server connectivity.
+- Successful backend compilation.
+- Real magazine PDF upload returned HTTP 200.
+- Parser returned 33 extracted articles.
+- Invalid file extension returned HTTP 400.
+- Invalid PDF signature returned HTTP 400.
+- Temporary parsing directory cleanup passed.
+
+### Pending
+
+- Concurrent upload testing.
+- Runtime timeout verification.
+- Complete JSON regression comparison.
+- Parser extraction accuracy improvements.
+- Permanent PDF storage.
+- Flutter upload and parsing integration.
+- Verified database persistence.

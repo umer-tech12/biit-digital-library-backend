@@ -1467,3 +1467,38 @@ separately from functional test totals.
 No unsupported claim of complete database module
 completion, overall FYP completion or production
 readiness should be made.
+
+## 27. Connectivity and Parser Reliability Testing - 4 December 2026
+
+### Verified Results
+
+| Test Scenario | Actual Result | Status |
+|---|---|---|
+| Flutter API client automated tests | 9/9 passed | PASS |
+| Complete Flutter automated test suite | 10/10 passed | PASS |
+| Flutter web to backend connectivity | Successful | PASS |
+| Approved development CORS origin | Accepted | PASS |
+| Unapproved CORS origin | No permission headers | PASS |
+| Improved backend compilation | Successful | PASS |
+| Real PDF upload: 2025_11_1.pdf | HTTP 200 | PASS |
+| Article extraction count | 33 articles | PASS |
+| Invalid file extension | HTTP 400 | PASS |
+| Invalid PDF signature | HTTP 400 | PASS |
+| Temporary parsing directory cleanup | No remaining entries | PASS |
+| SQL Server connectivity regression | Connected | PASS |
+
+### Pending Verification
+
+- Concurrent PDF parsing requests.
+- Runtime timeout enforcement.
+- Complete JSON baseline comparison.
+- Oversized and empty file rejection.
+- Parser accuracy across different publication layouts.
+- Complete Flutter upload and parsing workflow.
+- Permanent PDF storage and database persistence.
+
+The existing parser accuracy limitations remain unresolved.
+
+These results verify connectivity and basic parser execution reliability, not complete academic extraction accuracy.
+
+The revised evaluation schedule is recorded in PROGRESS.md. Earlier testing schedules are retained as historical planning records.

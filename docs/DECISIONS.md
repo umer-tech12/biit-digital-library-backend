@@ -1979,3 +1979,73 @@ available as historical records.
 The objective is to maintain a clear,
 understandable and adaptable project
 architecture.
+
+## ADR-033 - Centralized API Connectivity
+
+Date: 4 December 2026
+
+Implementation: IMPLEMENTED
+
+### Decision
+
+Use centralized API configuration, a reusable HTTP client and consistent API exception handling in Flutter.
+
+Allow the Flutter web development origin http://localhost:3000 through a development-only backend CORS policy.
+
+### Reason
+
+- Avoid duplicated HTTP communication logic.
+- Simplify backend integration.
+- Centralize request timeouts and error handling.
+- Support configurable backend addresses.
+
+### Verification
+
+- Complete Flutter test suite: 10/10 passed.
+- Live Flutter web, backend and SQL Server connectivity verified.
+- Approved and unapproved CORS origins tested.
+
+### Limitations
+
+Physical Android API connectivity, production deployment and authentication integration remain pending.
+
+CORS does not replace authentication or authorization.
+
+## ADR-034 - Isolated Parser Execution
+
+Date: 4 December 2026
+
+Implementation: IMPLEMENTED
+
+### Decision
+
+Use configurable parser settings and independent temporary input and output files for each parsing request.
+
+Configure a backend parser execution timeout of 480 seconds.
+
+Preserve the existing Python extraction algorithm and JSON response structure.
+
+### Reason
+
+The previous implementation depended on machine-specific paths and a shared JSON output file.
+
+Independent files reduce the risk of requests interfering with one another.
+
+### Alternatives
+
+- Continue using a shared JSON output file.
+- Completely rewrite the Python parser.
+
+### Verification
+
+- Backend compilation passed.
+- Real magazine upload returned HTTP 200.
+- Parser extracted 33 articles.
+- Invalid file extension and invalid PDF signature were rejected.
+- Temporary directory cleanup passed.
+
+### Limitations
+
+Concurrent request isolation and timeout enforcement require dedicated runtime tests.
+
+Extraction accuracy, permanent PDF storage and verified database persistence remain separate implementation tasks.

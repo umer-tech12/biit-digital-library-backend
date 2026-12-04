@@ -753,3 +753,54 @@ Pending:
 The existing parser is a functional extraction
 baseline, not a fully validated academic
 reference extraction system.
+
+## 24. Backend Parser Reliability Improvements - 4 December 2026
+
+### Implementation Status
+
+Backend parser reliability improvements implemented and basic runtime verification completed.
+
+### Completed Improvements
+
+- Replaced hardcoded backend parser paths with configurable settings.
+- Configured Python executable and relative parser script path.
+- Introduced independent temporary files for each parsing request.
+- Removed backend dependency on the shared parsed_output.json file.
+- Configured a parser execution timeout of 480 seconds.
+- Improved Python process execution and error handling.
+- Implemented PDF extension and file signature validation.
+- Implemented temporary file cleanup.
+- Preserved the existing Python extraction algorithm and JSON response structure.
+
+### Configuration
+
+- Python executable: python
+- Python script: PythonParser/parser.py
+- Execution timeout: 480 seconds
+- API endpoint: POST /api/Parsing/upload
+
+### Verified Runtime Results
+
+| Test | Result |
+|---|---|
+| Backend compilation | Passed |
+| Valid magazine PDF upload | HTTP 200 |
+| Articles extracted | 33 |
+| Invalid file extension | HTTP 400 |
+| Invalid PDF signature | HTTP 400 |
+| Temporary directory cleanup | Passed |
+| SQL Server connectivity | Passed |
+
+### Remaining Limitations
+
+- Author extraction accuracy requires improvement.
+- Reference extraction accuracy requires improvement.
+- Complete JSON baseline comparison remains pending.
+- Concurrent parsing requests require dedicated testing.
+- Timeout enforcement requires dedicated runtime testing.
+- Multiple document layouts require validation.
+- Permanent PDF storage is not implemented.
+- Verified academic record persistence is not implemented.
+- Librarian review and reference matching integration remain pending.
+
+These improvements address backend execution reliability, not the overall accuracy of the Python extraction algorithm.

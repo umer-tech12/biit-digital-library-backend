@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Text.Json;
@@ -9,105 +9,330 @@ namespace BIITDigitalLibrary.API.Controllers
     [Route("api/[controller]")]
     public class ParsingController : ControllerBase
     {
-        private readonly string parserPath =
-            @"D:\FYP\Backend-ASP.net-core-web-api\BIITDigitalLibrary\BIITDigitalLibrary.API\PythonParser\parser.py";
+        private const long MaxPdfSize = 250_000_000;
 
-        private readonly string outputPath =
-            @"D:\FYP\Backend-ASP.net-core-web-api\BIITDigitalLibrary\BIITDigitalLibrary.API\PythonParser\parsed_output.json";
+        private readonly string _pythonExecutable;
+        private readonly string _parserPath;
+        private readonly TimeSpan _parserTimeout;
+        private readonly ILogger<ParsingController> _logger;
+
+        public ParsingController(
+            IWebHostEnvironment environment,
+            IConfiguration configuration,
+            ILogger<ParsingController> logger)
+        {
+            _logger = logger;
+
+            _pythonExecutable =
+                configuration["Parser:PythonExecutable"] ?? "python";
+
+            string scriptPath =
+                configuration["Parser:ScriptPath"]
+                ?? "PythonParser/parser.py";
+
+            _parserPath = Path.GetFullPath(
+                scriptPath,
+                environment.ContentRootPath
+            );
+
+            int timeoutSeconds =
+                configuration.GetValue<int>(
+                    "Parser:TimeoutSeconds", 480
+                );
+
+            _parserTimeout = TimeSpan.FromSeconds(
+                timeoutSeconds > 0 ? timeoutSeconds : 480
+            );
+        }
 
         [HttpPost("upload")]
-        [RequestSizeLimit(250_000_000)]
-        [RequestFormLimits(MultipartBodyLengthLimit = 250_000_000)]
-        public async Task<IActionResult> UploadPdf(IFormFile file)
+        [RequestSizeLimit(MaxPdfSize)]
+        [RequestFormLimits(MultipartBodyLengthLimit = MaxPdfSize)]
+        public async Task<IActionResult> UploadPdf(
+            IFormFile file,
+            CancellationToken cancellationToken)
         {
             if (file == null || file.Length == 0)
-                return BadRequest("Please upload a PDF file.");
+            {
+                return BadRequest(new
+                {
+                    Message = "Please upload a PDF file."
+                });
+            }
+
+            if (file.Length > MaxPdfSize)
+            {
+                return StatusCode(413, new
+                {
+                    Message = "The selected PDF is too large."
+                });
+            }
 
             if (!Path.GetExtension(file.FileName)
                 .Equals(".pdf", StringComparison.OrdinalIgnoreCase))
-                return BadRequest("Only PDF files are allowed.");
+            {
+                return BadRequest(new
+                {
+                    Message = "Only PDF files are allowed."
+                });
+            }
 
-            if (!System.IO.File.Exists(parserPath))
-                return StatusCode(500, "Python parser file not found.");
+            if (!System.IO.File.Exists(_parserPath))
+            {
+                _logger.LogError(
+                    "Python parser not found at {ParserPath}",
+                    _parserPath
+                );
+
+                return StatusCode(500, new
+                {
+                    Message = "The PDF parser is unavailable."
+                });
+            }
+
+            // Each request gets its own files to prevent
+            // concurrent uploads from overwriting each other.
+            string jobDirectory = Path.Combine(
+                Path.GetTempPath(),
+                "BIITDigitalLibrary",
+                Guid.NewGuid().ToString("N")
+            );
 
             string uploadPath = Path.Combine(
-                Path.GetTempPath(),
-                Guid.NewGuid().ToString() + ".pdf"
+                jobDirectory, "input.pdf"
+            );
+
+            string outputPath = Path.Combine(
+                jobDirectory, "output.json"
             );
 
             try
             {
-                using (var stream = new FileStream(uploadPath, FileMode.Create))
+                Directory.CreateDirectory(jobDirectory);
+
+                // Validate the PDF signature before parsing.
+                using (var inputStream = file.OpenReadStream())
                 {
-                    await file.CopyToAsync(stream);
+                    byte[] signature = new byte[5];
+
+                  int bytesRead =
+             await inputStream.ReadAtLeastAsync(
+                               signature,
+                              signature.Length,
+                              false,
+                             cancellationToken
+                     );
+
+                    if (bytesRead != 5 ||
+                        !signature.AsSpan().SequenceEqual("%PDF-"u8))
+                    {
+                        return BadRequest(new
+                        {
+                            Message = "The selected file is not a valid PDF."
+                        });
+                    }
                 }
 
-                if (System.IO.File.Exists(outputPath))
-                    System.IO.File.Delete(outputPath);
+                using (var stream = new FileStream(
+                    uploadPath, FileMode.CreateNew))
+                {
+                    await file.CopyToAsync(
+                        stream, cancellationToken
+                    );
+                }
 
                 var startInfo = new ProcessStartInfo
                 {
-                    FileName = "python",
+                    FileName = _pythonExecutable,
+                    WorkingDirectory =
+                        Path.GetDirectoryName(_parserPath)!,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     UseShellExecute = false,
                     CreateNoWindow = true
                 };
 
-                startInfo.ArgumentList.Add(parserPath);
+                startInfo.ArgumentList.Add(_parserPath);
                 startInfo.ArgumentList.Add(uploadPath);
+                startInfo.ArgumentList.Add("--output");
+                startInfo.ArgumentList.Add(outputPath);
 
                 using var process = new Process
                 {
                     StartInfo = startInfo
                 };
 
-                process.Start();
-
-                string standardOutput =
-                    await process.StandardOutput.ReadToEndAsync();
-
-                string standardError =
-                    await process.StandardError.ReadToEndAsync();
-
-                await process.WaitForExitAsync();
-
-                if (process.ExitCode != 0)
+                if (!process.Start())
                 {
                     return StatusCode(500, new
                     {
-                        Message = "Python parser failed.",
-                        Error = standardError
+                        Message = "Unable to start the PDF parser."
+                    });
+                }
+
+                // Read both streams concurrently to avoid
+                // blocking the Python process.
+                Task<string> stdoutTask =
+                    process.StandardOutput.ReadToEndAsync();
+
+                Task<string> stderrTask =
+                    process.StandardError.ReadToEndAsync();
+
+                using var timeoutSource =
+                    new CancellationTokenSource(_parserTimeout);
+
+                using var linkedSource =
+                    CancellationTokenSource.CreateLinkedTokenSource(
+                        cancellationToken,
+                        timeoutSource.Token
+                    );
+
+                try
+                {
+                    await process.WaitForExitAsync(
+                        linkedSource.Token
+                    );
+                }
+                catch (OperationCanceledException)
+                {
+                    if (!process.HasExited)
+                    {
+                        try
+                        {
+                            process.Kill(entireProcessTree: true);
+                        }
+                        catch (InvalidOperationException)
+                            when (process.HasExited)
+                        {
+                            // Process exited before termination.
+                        }
+                    }
+
+                    await process.WaitForExitAsync();
+
+                    await Task.WhenAll(stdoutTask, stderrTask);
+
+                    if (cancellationToken.IsCancellationRequested)
+                    {
+                        throw;
+                    }
+
+                    _logger.LogWarning(
+                        "PDF parsing exceeded the configured timeout."
+                    );
+
+                    return StatusCode(504, new
+                    {
+                        Message = "PDF parsing timed out."
+                    });
+                }
+
+                string standardOutput = await stdoutTask;
+                string standardError = await stderrTask;
+
+                if (process.ExitCode != 0)
+                {
+                    _logger.LogError(
+                        "Parser failed with exit code {ExitCode}: {Error}",
+                        process.ExitCode,
+                        standardError
+                    );
+
+                    return StatusCode(500, new
+                    {
+                        Message = "Unable to parse the selected PDF."
                     });
                 }
 
                 if (!System.IO.File.Exists(outputPath))
                 {
+                    _logger.LogError(
+                        "Parser produced no JSON output. Output: {Output}",
+                        standardOutput
+                    );
+
                     return StatusCode(500, new
                     {
-                        Message = "Parser did not generate JSON output.",
-                        Output = standardOutput
+                        Message = "The parser returned no extraction results."
                     });
                 }
 
-                string json = await System.IO.File.ReadAllTextAsync(outputPath);
+                string json =
+                    await System.IO.File.ReadAllTextAsync(
+                        outputPath,
+                        cancellationToken
+                    );
 
-                JsonElement result = JsonSerializer.Deserialize<JsonElement>(json);
+                JsonElement result =
+                    JsonSerializer.Deserialize<JsonElement>(json);
+
+                if (result.ValueKind != JsonValueKind.Object ||
+                    !result.TryGetProperty("Magazine", out var magazine) ||
+                    magazine.ValueKind != JsonValueKind.Object ||
+                    !result.TryGetProperty("Articles", out var articles) ||
+                    articles.ValueKind != JsonValueKind.Array ||
+                    !result.TryGetProperty(
+                        "TotalArticlesExtracted", out var total
+                    ) ||
+                    !total.TryGetInt32(out int articleCount) ||
+                    articleCount != articles.GetArrayLength())
+                {
+                    _logger.LogError(
+                        "Parser returned an unexpected JSON structure."
+                    );
+
+                    return StatusCode(500, new
+                    {
+                        Message = "Invalid extraction results received."
+                    });
+                }
+
+                _logger.LogInformation(
+                    "PDF parsing completed. Articles extracted: {Count}",
+                    articleCount
+                );
 
                 return Ok(result);
             }
+            catch (OperationCanceledException)
+                when (cancellationToken.IsCancellationRequested)
+            {
+                _logger.LogInformation(
+                    "PDF parsing request was cancelled."
+                );
+
+                throw;
+            }
             catch (Exception ex)
             {
+                _logger.LogError(
+                    ex, "An error occurred during PDF parsing."
+                );
+
                 return StatusCode(500, new
                 {
-                    Message = "An error occurred during PDF parsing.",
-                    Error = ex.Message
+                    Message = "An error occurred during PDF parsing."
                 });
             }
             finally
             {
-                if (System.IO.File.Exists(uploadPath))
-                    System.IO.File.Delete(uploadPath);
+                // Temporary extraction files are no longer needed
+                // after the response has been prepared.
+                try
+                {
+                    if (Directory.Exists(jobDirectory))
+                    {
+                        Directory.Delete(
+                            jobDirectory, recursive: true
+                        );
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(
+                        ex, "Unable to clean temporary parsing files."
+                    );
+                }
             }
         }
     }
