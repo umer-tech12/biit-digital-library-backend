@@ -16,7 +16,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
-// Allow the local Flutter web application during development.
+// Allow configured local frontend origins during development.
 if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddCors(options =>
@@ -24,7 +24,15 @@ if (builder.Environment.IsDevelopment())
         options.AddPolicy(DevelopmentCorsPolicy, policy =>
         {
             policy
-                .WithOrigins("http://localhost:3000")
+                .WithOrigins(
+                    builder.Configuration
+                        .GetSection("Cors:AllowedOrigins")
+                        .Get<string[]>()
+                    ?? new[]
+                    {
+                        "http://localhost:3000",
+                        "http://localhost:5173"
+                    })
                 .AllowAnyHeader()
                 .AllowAnyMethod();
         });

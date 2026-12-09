@@ -1,5 +1,20 @@
 # BIIT Digital Library - Reference & Citation Management System
 
+## Latest Team Backend Setup
+
+For Flutter, React Native and ReactJS developers, follow the
+[Team Backend Setup Guide](docs/TEAM_BACKEND_SETUP.md).
+
+Updated on 9 December 2026.
+
+This guide contains the latest verified database initialization
+sequence, Python dependencies, parser configuration, development
+CORS settings, API integration instructions and current limitations.
+
+Where older setup instructions differ, follow the latest team guide.
+
+
+
 ## Project Overview
 
 BIIT Digital Library is a Final Year Project (FYP) developed for the Barani Institute of Information Technology (BIIT).
