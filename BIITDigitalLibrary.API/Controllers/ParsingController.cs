@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using System.Text.Json;
+using BIITDigitalLibrary.API.Services.Storage;
+using BIITDigitalLibrary.API.Services.Review;
 
 namespace BIITDigitalLibrary.API.Controllers
 {
@@ -15,12 +17,23 @@ namespace BIITDigitalLibrary.API.Controllers
         private readonly string _parserPath;
         private readonly TimeSpan _parserTimeout;
         private readonly ILogger<ParsingController> _logger;
+        private readonly bool _reviewIntegrationEnabled;
+
+        private readonly string? _reviewStorageRoot;
 
         public ParsingController(
-            IWebHostEnvironment environment,
-            IConfiguration configuration,
-            ILogger<ParsingController> logger)
+    IWebHostEnvironment environment,
+    IConfiguration configuration,
+    ILogger<ParsingController> logger)
         {
+            _reviewIntegrationEnabled =
+                environment.IsDevelopment() &&
+                configuration.GetValue<bool>(
+                    "ReviewIntegration:Enabled");
+
+            _reviewStorageRoot =
+                configuration["ReviewIntegration:StorageRoot"];
+
             _logger = logger;
 
             _pythonExecutable =
@@ -42,7 +55,7 @@ namespace BIITDigitalLibrary.API.Controllers
 
             _parserTimeout = TimeSpan.FromSeconds(
                 timeoutSeconds > 0 ? timeoutSeconds : 480
-            );
+                );
         }
 
         [HttpPost("upload")]
@@ -115,13 +128,13 @@ namespace BIITDigitalLibrary.API.Controllers
                 {
                     byte[] signature = new byte[5];
 
-                  int bytesRead =
-             await inputStream.ReadAtLeastAsync(
-                               signature,
-                              signature.Length,
-                              false,
-                             cancellationToken
-                     );
+                    int bytesRead =
+               await inputStream.ReadAtLeastAsync(
+                                 signature,
+                                signature.Length,
+                                false,
+                               cancellationToken
+                       );
 
                     if (bytesRead != 5 ||
                         !signature.AsSpan().SequenceEqual("%PDF-"u8))
@@ -292,7 +305,69 @@ namespace BIITDigitalLibrary.API.Controllers
                     articleCount
                 );
 
-                return Ok(result);
+                if (!_reviewIntegrationEnabled)
+                {
+                    return Ok(result);
+                }
+
+                if (string.IsNullOrWhiteSpace(_reviewStorageRoot) ||
+                    !Path.IsPathFullyQualified(_reviewStorageRoot))
+                {
+                    throw new InvalidOperationException(
+                        "Review integration storage root is not configured.");
+                }
+
+                var storageRoot = Path.GetFullPath(_reviewStorageRoot);
+
+                var inspectionScriptPath = Path.Combine(
+                    Path.GetDirectoryName(_parserPath)!,
+                    "inspect_pdf.py");
+
+                var inspectionService = new PdfPageCountService(
+                    _pythonExecutable,
+                    inspectionScriptPath);
+
+                var storageService = new PdfStorageService(
+                    Path.Combine(storageRoot, "PDFs"));
+
+                var reviewService = new ReviewSessionService(
+                    Path.Combine(storageRoot, "ReviewSessions"));
+
+                var inspection = await inspectionService.InspectAsync(
+                    uploadPath,
+                    cancellationToken);
+
+                var storedPdf = await storageService.StoreAsync(
+                    uploadPath,
+                    cancellationToken);
+
+                var session = await reviewService.CreateAsync(
+                    storedPdf,
+                    inspection,
+                    result,
+                    cancellationToken);
+
+                var response =
+                    new Dictionary<string, object?>(
+                        StringComparer.Ordinal);
+
+                foreach (var property in result.EnumerateObject())
+                {
+                    response[property.Name] = property.Value.Clone();
+                }
+
+                response["ReviewSessionId"] = session.SessionId;
+                response["PdfPageCount"] = session.PdfPageCount;
+                response["PdfSha256"] = session.PdfSha256;
+                response["PdfFileSizeBytes"] = session.PdfFileSizeBytes;
+
+                _logger.LogInformation(
+                    "Review session {SessionId} created for PDF {PdfHash}",
+                    session.SessionId,
+                    session.PdfSha256);
+
+                return Ok(response);
+
             }
             catch (OperationCanceledException)
                 when (cancellationToken.IsCancellationRequested)
