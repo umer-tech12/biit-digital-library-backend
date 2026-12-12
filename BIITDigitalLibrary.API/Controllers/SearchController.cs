@@ -105,12 +105,57 @@ public sealed class SearchController(
                 a.MidNavigation.Year == year.Value);
         }
 
+        // Interpret explicit numeric metadata queries.
+
+        int? metadataYear = null;
+        int? metadataVolume = null;
+        int? metadataIssue = null;
+
+        if (q.Length == 4 &&
+            int.TryParse(q, out var parsedYear) &&
+            parsedYear >= 1000 && parsedYear <= 9999)
+        {
+            metadataYear = parsedYear;
+        }
+
+        if (q.StartsWith("volume ",
+                StringComparison.OrdinalIgnoreCase) &&
+            int.TryParse(q[7..].Trim(), out var parsedVolume) &&
+            parsedVolume > 0)
+        {
+            metadataVolume = parsedVolume;
+        }
+
+        if (q.StartsWith("issue ",
+                StringComparison.OrdinalIgnoreCase) &&
+            int.TryParse(q[6..].Trim(), out var parsedIssue) &&
+            parsedIssue > 0)
+        {
+            metadataIssue = parsedIssue;
+        }
+
         // General search across verified library data.
 
         if (q.Length > 0)
         {
             query = query.Where(a =>
                 a.Title.Contains(q) ||
+
+                a.MidNavigation.Name.Contains(q) ||
+
+                (a.MidNavigation.Publisher != null &&
+                    a.MidNavigation.Publisher.Contains(q)) ||
+
+                (a.DOI != null && a.DOI.Contains(q)) ||
+
+                (metadataYear.HasValue &&
+                    a.MidNavigation.Year == metadataYear) ||
+
+                (metadataVolume.HasValue &&
+                    a.MidNavigation.Volume == metadataVolume) ||
+
+                (metadataIssue.HasValue &&
+                    a.MidNavigation.Issue == metadataIssue) ||
 
                 a.AuthorArticles.Any(aa =>
                     aa.AidNavigation.Name.Contains(q)) ||
@@ -132,7 +177,7 @@ public sealed class SearchController(
             );
         }
 
-        // Exact means full title or full author-name match.
+        // Exact includes direct title, author and publication metadata matches.
         // Filter-only browsing returns the matching records
         // in the exact results group.
 
@@ -143,14 +188,29 @@ public sealed class SearchController(
         if (q.Length > 0)
         {
             exactQuery = query.Where(a =>
-                a.Title == q ||
+                a.Title.Contains(q) ||
+
                 a.AuthorArticles.Any(aa =>
-                    aa.AidNavigation.Name == q));
+                    aa.AidNavigation.Name.Contains(q)) ||
+
+                a.MidNavigation.Name.Contains(q) ||
+
+                (a.MidNavigation.Publisher != null &&
+                    a.MidNavigation.Publisher.Contains(q)) ||
+
+                (a.DOI != null && a.DOI.Contains(q)) ||
+
+                (metadataYear.HasValue &&
+                    a.MidNavigation.Year == metadataYear) ||
+
+                (metadataVolume.HasValue &&
+                    a.MidNavigation.Volume == metadataVolume) ||
+
+                (metadataIssue.HasValue &&
+                    a.MidNavigation.Issue == metadataIssue));
 
             relatedQuery = query.Where(a =>
-                a.Title != q &&
-                !a.AuthorArticles.Any(aa =>
-                    aa.AidNavigation.Name == q));
+                !exactQuery.Any(e => e.Arid == a.Arid));
         }
 
         var exactCount = await exactQuery
