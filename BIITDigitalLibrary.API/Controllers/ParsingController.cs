@@ -1,3 +1,4 @@
+﻿using Microsoft.AspNetCore.Authorization;
 
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -58,6 +59,7 @@ namespace BIITDigitalLibrary.API.Controllers
                 );
         }
 
+        [Authorize(Roles = "Librarian")]
         [HttpPost("upload")]
         [RequestSizeLimit(MaxPdfSize)]
         [RequestFormLimits(MultipartBodyLengthLimit = MaxPdfSize)]

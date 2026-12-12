@@ -1,3 +1,4 @@
+﻿using Microsoft.AspNetCore.Authorization;
 using BIITDigitalLibrary.API.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using System.Text.RegularExpressions;
 namespace BIITDigitalLibrary.API.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Student,Librarian")]
 [Route("api/[controller]")]
 public sealed class PublicationsController(
     ApplicationDbContext db,

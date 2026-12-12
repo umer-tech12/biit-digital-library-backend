@@ -1,3 +1,4 @@
+﻿using Microsoft.AspNetCore.Authorization;
 using System.Net;
 using System.Text.Json;
 using BIITDigitalLibrary.API.Data;
@@ -22,6 +23,7 @@ public sealed class ReviewController(
         JsonElement Magazine,
         JsonElement Articles);
 
+    [Authorize(Roles = "Librarian")]
     [HttpPost("{sessionId:guid}/confirm")]
     [RequestSizeLimit(10_000_000)]
     public async Task<IActionResult> Confirm(

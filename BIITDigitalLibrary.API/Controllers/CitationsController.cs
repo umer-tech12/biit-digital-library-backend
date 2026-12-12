@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using Microsoft.AspNetCore.Authorization;
+using System.Net;
 using System.Text;
 using System.Data;
 using BIITDigitalLibrary.API.Data;
@@ -9,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 namespace BIITDigitalLibrary.API.Controllers;
 
 [ApiController]
+[Authorize(Roles = "Student,Librarian")]
 [Route("api/[controller]")]
 public sealed class CitationsController(
     ApplicationDbContext db,
@@ -57,6 +59,7 @@ public sealed class CitationsController(
             .Trim();
     }
 
+    [Authorize(Roles = "Librarian")]
     [HttpGet("matches")]
     public async Task<IActionResult> GetMatches(
         CancellationToken ct)
@@ -156,6 +159,7 @@ public sealed class CitationsController(
         int ArticleId,
         bool Confirmed);
 
+    [Authorize(Roles = "Librarian")]
     [HttpPost("references/{referenceId:int}/confirm")]
     public async Task<IActionResult> ConfirmMatch(
         int referenceId,

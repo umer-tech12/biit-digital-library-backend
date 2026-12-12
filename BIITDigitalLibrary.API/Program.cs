@@ -1,3 +1,7 @@
+﻿using BIITDigitalLibrary.API.Services;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.BearerToken;
+
 
 using BIITDigitalLibrary.API.Data;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +11,26 @@ var builder = WebApplication.CreateBuilder(args);
 const string DevelopmentCorsPolicy = "DevelopmentCors";
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<
+    IPasswordHasher<BIITDigitalLibrary.API.Models.User>,
+    PasswordHasher<BIITDigitalLibrary.API.Models.User>>();
+
+builder.Services.AddScoped<AuthenticationService>();
+
+builder.Services
+    .AddAuthentication(
+        BearerTokenDefaults.AuthenticationScheme)
+    .AddBearerToken(options =>
+    {
+        options.BearerTokenExpiration =
+            TimeSpan.FromHours(2);
+
+        options.RefreshTokenExpiration =
+            TimeSpan.FromHours(8);
+    });
+
+builder.Services.AddAuthorization();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -41,6 +65,12 @@ if (builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 
+if (args.Contains("--provision-librarian"))
+{
+    await LibrarianProvisioning.RunAsync(app.Services);
+    return;
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -61,6 +91,7 @@ if (app.Environment.IsDevelopment())
     app.UseCors(DevelopmentCorsPolicy);
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
