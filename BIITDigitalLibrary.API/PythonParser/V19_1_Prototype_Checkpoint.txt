@@ -1,0 +1,64 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM | FYP2
+V19.1 IEEE PILOT CHECKPOINT | 18 December 2026
+
+Base backend worktree: D:\FYP\BIITDigitalLibrary-FYP2
+Branch: feature/in-text-citation-management
+Existing Git checkpoint: 3d1af55 (V19 ACM pilot)
+Audited V18.1 base: d263ed6, normalized Git blob 61b20a53b8171e807533ff2aeea761c39a8d38ca
+New files: parser_candidate_v19_1.py, test_v19_1_pilot.py, this checkpoint
+Dependencies: existing V18.1, V19.0 and PyMuPDF installation. No new pip dependency.
+No source file, database, API, frontend, or original PDF overwritten by the pilot.
+
+Purpose: Director requested evidence of repeated in-text citations, not just one
+bibliography entry, and bulk processing. This pilot addresses occurrence extraction
+and PDF visualization. It does NOT implement batch upload or database integration.
+
+Actual tested PDF inputs (SHA-256):
+CACM July 2024 (2024_7(1).pdf):
+6fa1ea8f1cc4c4e40364a23566f1cceb19403654f301b895ceb0c6083c8a4690
+IEEE Security & Privacy Jan/Feb 2024 (1.pdf):
+89cb689ab8629641acb6905f2c1c5803ddaa3ba38f490f010b6d1ece6d1c1f76
+IEEE Transactions on Software Engineering Mar 2025 (2025_3_5.pdf):
+5cb182b5be18a1300c54dbbcaca1e42c09a0c7bfa2d49c13a72e1ff03629564e
+
+Results from actual runs on these fixtures:
+Publication | Articles | Author entries | V18.1 refs | Markers | Mapped marker candidates | Candidate mentions | Needs review markers
+CACM        | 18 | 27 | 198  | 243  | 219  | 318  | 24
+Security    | 10 | 36 | 143  | 151  | 150  | 160  | 1
+TSE         | 43 | 76 | 1396 | 1296 | 1275 | 1592 | 21
+All baseline fields/values unchanged. Original ACM V19 output identical except
+version/profile metadata. Original V19 acceptance suite passed again.
+Mapped candidate: all marker labels resolve to unique local bibliography indexes
+and no implemented heuristic flagged it; NOT a human-verified citation.
+Grouped marker (one box) can contribute multiple mentions; repeated source labels
+at distinct coordinates create distinct occurrences. Never infer global citation counts.
+
+Security: ArnoPro superscript typography; A1-A6 appendix labels separately
+resolved via unchanged V18.1 reference-record capture. First article (The Holy
+Grail...) contains A1 on PDF physical page 8; V18.1 misses singular "Appendix:
+Related Article" entry; V19.1 leaves it unresolved rather than falsely matching
+numeric ref 1. Metaverse article A1-A6 on physical page 10 resolve to their
+actual original bibliography indices (internal numbers 2-7).
+Friction Matters reading pages [78,76,77], with 13 citation markers on 78/76,
+no markers on bibliography page 77. PFrom/PTo remain 78/78 for compatibility.
+TSE: bracket numbers in 10pt AdvOT/Times-Roman prose, bibliography 8pt.
+First article page 6 [3], [7] grouped; reference 3 occurs twice in article.
+Page 10 bibliography yields no candidate. Mathematical or standalone markers
+and missing mappings flagged where heuristically identifiable.
+Red PDF rectangle = mapped candidate; amber = needs review. PDF annotations
+created only on separate copy, in physical page coordinates.
+IEEE profiles intentionally exact-file whitelist, not validated across all issues.
+ACM delegates existing V19 behavior. No OCR, full manual precision/recall
+measurement, full mathematical disambiguation, or cross-line group reconstruction.
+No final database citation links or citation totals changed.
+
+Expected command from PythonParser:
+python .\test_v19_1_pilot.py --cacm "$cacm" --security "$security" --tse "$tse"
+For separate annotated output (new filenames only):
+python .\parser_candidate_v19_1.py "$security" --output "security_v19_1.json" --annotated-pdf "security_v19_1_highlight.pdf"
+
+Next: run tests on user's Windows worktree, commit only new files, compare
+visual evidence, plan separate candidate/confirmed occurrence schema, then
+reliable batch import queue and human review workflows. Do not replace active
+parser or write production data. Resolve V18.1 missing appendix in distinct
+candidate version and regression tests, rather than silently altering baseline.
