@@ -1,0 +1,81 @@
+﻿BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.4 PRELIMINARY HOLDOUT EVALUATION
+Date: 2026-12-19
+
+DEVELOPMENT VALIDATION
+- Two IEEE Intelligent Systems development PDFs passed.
+- Nine previous regression fixtures passed.
+- Previous parser versions preserved.
+
+FRESH HOLDOUT RESULTS
+- Two unseen IEEE Intelligent Systems PDFs evaluated.
+- V19.3 supported: 0/2.
+- V19.4 supported: 1/2.
+- All four executions completed without crashes.
+- Source PDFs and frozen parser files remained unchanged.
+
+V19.4 - IEEE INTELLIGENT SYSTEMS 2024/4
+- Articles: 6
+- Author entries: 22
+- References: 110
+- Detected markers: 144
+- Mapped candidate markers: 139
+- Review markers: 5
+- Mapped candidate mentions: 160
+- Marker mapping coverage: 96.5278%
+
+V19.4 - IEEE INTELLIGENT SYSTEMS 2025/4
+- Unsupported layout.
+- Articles: 0
+- References: 0
+- Citation markers: 0
+
+PRELIMINARY BLIND SAMPLE SCORING
+- Six preregistered physical PDF pages.
+- Expected markers: 36
+- Expected mentions: 37
+- Prose markers: 18
+- Prose mentions: 19
+- Table markers: 18
+- Table mentions: 18
+- Preliminary sampled recall: 0% for both versions.
+- Precision: undefined due to zero sampled predictions.
+- Reusable scoring engine verification remains pending.
+
+KNOWN LIMITATIONS
+- Missing article candidates in 2024/4.
+- Unsupported 2025/4 layout.
+- Missed table citations.
+- AI-assisted ground truth is not independently human verified.
+- Mapping coverage is not extraction accuracy.
+- Full bibliography identity accuracy remains unmeasured.
+- V19.4 is not production-ready.
+
+NEXT VERSION: V19.5
+- Diagnose missing article boundaries.
+- Investigate unsupported 2025 layout.
+- Improve table citation detection.
+- Preserve previous parser versions.
+- Retain regression fixtures.
+- Select fresh independent holdout PDFs.
+
+No database, API or frontend changes.
+
+FORMAL SCORING VERIFICATION
+- Reusable scoring engine implemented.
+- Synthetic scoring tests passed.
+- Eight integrity rejection tests passed.
+- Full Windows local integrity verification passed.
+- Four parser result files cross-checked against receipts.
+- Both versions: TP=0, FP=0, FN=36 at marker level.
+- Both versions: TP=0, FP=0, FN=37 at mention level.
+- Precision undefined; recall and F1-score 0%.
+- Mapped-only scoring produced identical results.
+- Ground truth remains AI-assisted, not human-certified.
+- Matching thresholds defined after prediction availability;
+  zero predictions make current results threshold-independent.
+- No parser execution, input modification or database writes
+  during scoring.
+
+Formal results:
+D:\FYP\FYP2_V19_4_Formal_Scores

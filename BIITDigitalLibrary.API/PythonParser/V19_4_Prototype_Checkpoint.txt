@@ -1,0 +1,59 @@
+BIIT AUTHOR CITATION MANAGEMENT — V19.4 DEVELOPMENT PILOT
+Date: 19 December 2026
+Base stable commit: 6761bcc, feature/in-text-citation-management
+FYP2 worktree: D:\FYP\BIITDigitalLibrary-FYP2
+Purpose: add IEEE Intelligent Systems in-text citation candidate coverage without changing V19.3 behavior for other publications.
+
+FROZEN BENCHMARK (user verified manifest SHA256)
+D1D4F40C889049A2802CE1EEF7F638C42A11C4283B51EEFAAA0334A255A78B8B
+Known diagnostic 2024/1 (prior holdout, not independent); NOT opened in this development run.
+Development: 2024/3 SHA256 072725BCCDFB156183463911EA3FEAD285A8F631B0F67C6C23620783605C169B
+Development: 2025/2 SHA256 C4DC6F43AD873765C0313BC957015A106EFB70699970A9D87FD8941B5F4DA79A
+Fresh holdout (untouched): 2024/4 SHA256 D02402CB63717556690D0DE3DAEEEAE2B01E21988C8CDEDF2BDCD8EEA843BC59
+Fresh holdout (untouched): 2025/4 SHA256 C4691BC3E4912FF6C56E5A3F596CD0DE0C93CB1DC4C80DC5D1EA9F4F545A9CBF
+
+DISCOVERY
+2024/3 legacy output was misnamed IEEE Transactions on Privacy due to an advertisement;
+9 articles, 9 author entries, 164 bibliography entries. 2025/2 legacy output had no articles.
+A profile alone could not fix ownership. Added bounded layout-specific reconstruction only
+when cover URL and TOC ISSN identify IEEE Intelligent Systems, supported title/byline typography
+and title matches to table of contents support starts, and footer and geometry support ownership.
+Two typography profiles: AdvOT (2024), AdelleSans/Montserrat (2025).
+References recovered from headings, two-column order, font, labels, bio boundary. Numbered-label
+inventory must agree; missing/ambiguous bibliography fails closed locally. Raw text in audit.
+No hardcoded fixture hashes select profiles. Hashes are reproducibility checks in tests.
+No database writes. No OCR. No batch upload work yet. No UI/API integration yet.
+
+CLOUD DEVELOPMENT RESULTS (Python 3.12.16, PyMuPDF 1.26.6)
+Issue     Articles  Author entries  Reference entries  Markers  Mapped markers  Needs review  Mapped mentions
+2024/3    9         35              164                201      198             3             225
+2025/2    8         27              136                176      168             8             178
+Total     17        62              300                377      366             11            403
+All are extraction candidates; NOT confirmed citations or measured precision/recall.
+Six source visual spot checks: 2024 physical pages 7 (1), 16 (4,5), 78 (7);
+2025 pages 7 (7), 12 (13,14), 62 (14). Red rectangles visually checked on snippets.
+Article counts, boundaries, author extraction, references, local links, marker bounds,
+output annotation counts and unchanged input hashes checked by reproducible tests.
+Bibliographic metadata fields may still contain parsing errors (including source glyphs, URLs,
+line-breaks, titles and author names). Only the sampled markers were visually checked.
+Reference grouping across lines remains unresolved; V19.3 Test10 split group was not changed.
+No independent holdout precision/recall claims for V19.4.
+Previous V19.3 18-page preliminary results: mention precision 100%, recall 67.53% overall;
+supported-only 52/52 mentions; all AI-assisted truth draft, not independently human verified.
+
+NEXT
+1. Run test_v19_4_pilot.py against exact development PDFs and prior nine fixtures locally.
+   Windows uses different Python/PyMuPDF versions; if a check differs stop and inspect,
+   never silently replace expected values or modify baseline.
+2. Verify prior parser hashes and git status; freeze V19.4 artifacts only on pass.
+3. KnownDiagnostic 2024/1 can be run for retrospective comparison, not independent accuracy.
+4. After freeze, run the two fresh holdouts without tuning or adjusting thresholds.
+   Build blind manual page-level reference set before inspecting predictions.
+5. Report unsupported layouts, precision/recall and review workload separately.
+6. Later: persistence schema/API, occurrence highlighting, and scalable bulk ingestion.
+Do not change FYP1 branch, database, or original PDFs in this pilot.
+
+CLOUD TEST RESULT
+PASS: exact prior parser fingerprints; both new development fixtures; six previous
+development fixtures and three prior regression fixtures: full V19.3 output parity
+except Version for all nine. Source hashes unchanged. Windows acceptance pending.
