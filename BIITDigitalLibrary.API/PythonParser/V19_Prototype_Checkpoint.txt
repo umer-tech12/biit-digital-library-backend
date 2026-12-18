@@ -1,0 +1,86 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.0 pilot checkpoint | 18 December 2026
+Branch on user's PC: feature/in-text-citation-management
+Baseline: d263ed6 (V18.1), Git blob 61b20a53b8171e807533ff2aeea761c39a8d38ca
+
+STATUS
+Standalone prototype implemented and tested in the ChatGPT workspace.
+Windows worktree integration / local execution pending.
+No GitHub commit, C# API, live Flutter, or database changes in this step.
+
+FILES
+parser_candidate_v19.py - standalone wrapper using the exact audited V18.1.
+test_v19_prototype.py - repeatable acceptance checks.
+V19.0 adds a top-level InTextCitationAnalysis object while retaining all
+original Magazine, TotalArticlesExtracted and Articles fields verbatim in value.
+The original parser file is not included or changed.
+
+REQUIREMENTS
+Python 3.11+ and pymupdf (tested with 1.26.6).
+Place both .py files beside parser_candidate_v18_1.py in the FYP2 worktree.
+The wrapper enforces the audited Git blob after CRLF normalization.
+Tested fixture: Communications of the ACM, July 2024, Vol 67 Issue 7.
+Original PDF length 6106910 bytes. SHA-256:
+6fa1ea8f1cc4c4e40364a23566f1cceb19403654f301b895ceb0c6083c8a4690
+
+POWERSHELL (from FYP2 PythonParser folder)
+$hash = "6fa1ea8f1cc4c4e40364a23566f1cceb19403654f301b895ceb0c6083c8a4690"
+$pdf = "D:\FYP\BIIT_DigitalLibrary_Storage\Test\PDFs\$hash.pdf"
+if (-not (Test-Path -LiteralPath $pdf)) { throw "Locate the original July 2024 ACM PDF first." }
+python .\test_v19_prototype.py "$pdf"
+# Separate output folder. Use a fresh timestamp to avoid overwrites.
+$out = "D:\FYP\Parser_Benchmarks\V19_Pilot_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+New-Item -ItemType Directory -Path $out -Force | Out-Null
+python .\parser_candidate_v19.py "$pdf" --output "$out\CACM_V19.json" --annotated-pdf "$out\CACM_V19_Highlighted.pdf"
+# Red = mapped candidate; amber = needs review. Neither is approved.
+# The original PDF is unchanged.
+
+VERIFIED RESULTS (one original issue)
+18 articles, 27 author entries, 198 bibliographic references.
+Exact equality of all original baseline JSON fields.
+243 detected numeric superscript markers:
+  219 mapped candidate markers
+   24 needs-review markers (excluded from mapped candidate mention counts)
+318 mapped candidate mentions (a grouped marker may link several references).
+No claim of full accuracy for these 318 mentions. No external/publication
+citation counts or database records have been changed.
+
+27 acceptance checks passed:
+- Verified source PDF hash and baseline blob.
+- Group, bounded range and invalid label grammar.
+- Repeated labels within one marker are deduplicated.
+- Three real Kelly reference 6 markers on PDF page 54, distinct IDs and boxes;
+  same reference index 5 in source article (index 12, zero-based).
+- PDF page 57 produces no candidate markers.
+- Page 37 grouped marker 4,7,18,29 maps four local bibliography entries.
+- Two possible exponent candidates on PDF page 86 are needs-review.
+- No candidates from page 88 bibliography.
+- All rectangles in bounds; digit 6 inside each expected page-54 rectangle.
+- Annotation count and contents checked; original PDF hash unchanged.
+- Unsupported publication explicitly yields no markers.
+
+IMPLEMENTATION DETAILS
+MarkerId = hash of PDF hash, source article index, physical page,
+marker rectangle and parsed labels. Page geometry uses PyMuPDF
+unrotated coordinates in PDF points. ArticleIndex and ReferenceIndex are
+zero-based temporary JSON indices, not persistent SQL primary keys.
+A candidate only maps to the original article's numbered bibliography.
+Confirmation of a matched library article remains separate.
+V18.1 output remains unchanged. InTextCitationAnalysis is an additive pilot field.
+
+LIMITATIONS / NEXT PHASE
+- Numeric superscript candidates in the observed ACM font layout only.
+- Group parsing supports bounded numeric ranges but grouped/range layout
+  behavior across other PDFs and split lines remains to be tested.
+- Other publications and bracketed numeric, appendix and author-year
+  styles are not implemented by this pilot. Support must be explicit.
+- Math-context heuristics and typography are imperfect. Typography may vary
+  by issue. All markers must remain candidate data pending review.
+- Article bounds inherit V18.1, including missing noncontiguous pages.
+- No OCR, no rotated line support, no full corpus accuracy measurement.
+- Next: test on additional original ACM issues and add IEEE bracketed
+  citations and Security & Privacy with article reading pages/labels preserved.
+- Later: schema/API audit, database migration and verification, Flutter PDF
+  overlay and drill-down, then batch upload/queue. Reconcile the author metric
+  and retain separate mention-count and distinct citing-publication metrics.
+- Do not replace or deploy V18.1 after this pilot alone.
