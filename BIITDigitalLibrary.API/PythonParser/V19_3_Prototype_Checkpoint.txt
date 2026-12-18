@@ -1,0 +1,79 @@
+BIIT DIGITAL LIBRARY | FYP-2 | Step 15 | V19.3 pilot
+Date: 18 December 2026 (PKT)
+Worktree: D:\FYP\BIITDigitalLibrary-FYP2
+Branch: feature/in-text-citation-management
+Last verified pushed commit: 5f9acfa (V19.1)
+V19.2 and V19.3 should remain uncommitted until Windows validation.
+
+WHY THIS PILOT EXISTS
+The Windows V19.2 acceptance test stopped at development document 07_1.pdf
+(IEEE Computer). V18.1 actual Windows totals: 22 articles, 60 author
+entries, 217 references; V19.2 candidates 229 detected / 226 mapped /
+3 need review / 255 mapped mentions. Cloud baseline had 219 references,
+229/228/1/257, but reference 2 was incomplete and reference 7 contained
+author biography text. The same PDF and Git blob were used.
+Windows physical page 110 returned bibliography labels 1 and 2 before
+the REFERENCES heading in extracted block reading order. Source geometry
+shows the heading first and the two entries below it in the right column.
+Reference 2 continues at the beginning of PDF page 111.
+
+CHANGE
+V19.3 calls the unchanged V18.1 parser through V19.1, repairs a narrowly
+defined IEEE Computer bibliography section using line geometry rather than
+block order, then calls unchanged V19.2 citation mapping on the repaired
+copy. No PDF hash, page number, article title or reference title is used
+for repair selection. The geometry must support one rightmost-column
+heading, TisaPro reference typography, unique page ownership, numbered
+prefix, a cross-page continuation, separated column starts, contiguous
+unique labels, and agreement with preexisting labels. Repair requires
+missing prefix or evidence of malformed prefix metadata. Otherwise
+baseline is preserved. Audit explicitly records changed entries.
+Bibliography repair and local citation links are candidates, not confirmed
+database records. No SQL/API/frontend modifications; original PDFs untouched.
+
+Audited 07 article: Understanding the Impact of Artificial Intelligence
+in Academic Writing: Metadata to the Rescue, PDF pages 107-111.
+Recovered reference 1 (T. Wu et al., 2023, 1122-1136), reference 2
+(P. P. Ray, 2023, 121-154); corrected ref 6 line-break and ref 7
+biography contamination. Expected article bibliography 1 through 8.
+Expected corrected document totals: (22,60,219), 229/228/1/257.
+The V18.1 original source and all earlier parser sources remain unchanged.
+Expected correct marker mapping uses INDEX into returned ArticleReferences,
+not baseline indexes when references have been inserted.
+
+WINDOWS TEST
+Keep V19.2 files present. Extract this zip into PythonParser, then:
+  $development = "D:\FYP\FYP2_V19_2_Benchmark\Development"
+  $cacm = "D:\FYP\BIIT_DigitalLibrary_Storage\Test\PDFs\6fa1ea8f1cc4c4e40364a23566f1cceb19403654f301b895ceb0c6083c8a4690.pdf"
+  $security = "D:\FYP\DigitalLibrary_Backup\Digital_Library\BIIT Digital Library(Magazines) (13)\IEEE Security & Privacy\2024\1.pdf"
+  $tse = "D:\FYP\DigitalLibrary_Backup\Digital_Library\BIIT Digital Library(Magazines) (73)\IEEE Transactions on Software Engineering\2025\3.pdf"
+  python .\test_v19_3_pilot.py --development "$development" --cacm "$cacm" --security "$security" --tse "$tse"
+Stop on any mismatch and preserve full output. Do not edit expected values
+to force acceptance. No holdout inspection, no commit, no merge, no DB import
+until the Windows results are reviewed. A simulated missing-reference-prefix
+test is not a real Windows runtime test.
+
+NEXT STEPS
+1. Run acceptance in actual Windows Python 3.15.2 / PyMuPDF 1.28.2.
+2. If passed, inspect the output and commit V19.2 + V19.3 intentionally.
+3. Freeze development algorithm; evaluate untouched holdout with independent
+   manual ground truth and actual precision/recall (candidate counts are NOT
+   accuracy). Review any mismatches without silently changing ground truth.
+4. Then plan persistence, review UI, highlighting, and bulk ingestion as
+   separate stages, without altering production or the FYP-1 checkpoint.
+
+ACTUAL CLOUD TEST RUN
+Python 3.12.16; PyMuPDF 1.26.6; 9 known PDFs passed.
+Original inputs and older source files verified unchanged.
+Fixture | Articles | Author entries | References | Detected | Mapped markers | Needs review | Mapped mentions
+01 | 23 | 35 | 290 | 377 | 376 | 1 | 436
+03 | 12 | 43 | 173 | 173 | 170 | 3 | 194
+05 | 13 | 64 | 1016 | 1202 | 1189 | 13 | 1626
+07 | 22 | 60 | 219 | 229 | 228 | 1 | 257
+09 | 12 | 40 | 184 | 247 | 242 | 5 | 284
+12 | 1 | 10 | 68 | 57 | 57 | 0 | 71
+CACM | 18 | 27 | 198 | 243 | 219 | 24 | 318
+Security | 10 | 36 | 143 | 151 | 150 | 1 | 160
+TSE | 43 | 76 | 1396 | 1296 | 1275 | 21 | 1592
+Acceptance assertions printed PASS: 105.
+Simulated missing-prefix recovery passed. Actual Windows execution pending.

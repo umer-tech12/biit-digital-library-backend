@@ -1,0 +1,98 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM | FYP2
+V19.2 LAYOUT-PROFILE PILOT CHECKPOINT | 18 December 2026
+
+Backend worktree: D:\FYP\BIITDigitalLibrary-FYP2
+Branch: feature/in-text-citation-management
+Parent checkpoint: 5f9acfa (V19.1, pushed)
+Audited V18.1 base: d263ed6, normalized Git blob 61b20a53b8171e807533ff2aeea761c39a8d38ca
+New files: parser_candidate_v19_2.py, test_v19_2_pilot.py, this checkpoint.
+Dependencies: V18.1, V19, V19.1 and existing PyMuPDF. Environment validated with 1.26.6.
+No modification required to previous parser files, database, API or frontend.
+Use the standalone pilot only; do not change the active backend parser setting.
+
+PURPOSE
+Director feedback: find separate in-text citation occurrences, map each to
+its local bibliography label and highlight its location in a PDF copy.
+V19.1 recognized two exact IEEE fixtures. V19.2 selects profile using a
+recognized publication family and observed text/label typography rather
+than an exact PDF hash allowlist. Source hash still identifies records and
+test fixtures. Unrecognized or incompatible layouts fail closed.
+Profiles:
+- CACM Arnhem 9.5pt prose, Flama 6.5pt reference typography.
+- IEEE Security & Privacy ArnoPro 10pt prose, 9pt bibliography; preserves
+  captured physical reading order and A-label reconstruction.
+- IEEE Transactions on Software Engineering and Fuzzy Systems: 10pt
+  Times-Roman/AdvOT body, 8pt bibliography; square-bracket groups/ranges.
+  Other IEEE Transactions titles may enter the same profile if matching
+  typography is observed; not independently validated yet.
+- IEEE Computer TisaPro 8.8pt prose / 8pt refs; smaller superscript markers.
+- IEEE Computer Graphics and Applications AdvTT 9pt prose / 8pt refs.
+  Ignore whitespace-only superscript spans when bounding candidate ink.
+
+DATA SPLIT
+215 local PDFs identified by user's inventory; 12 unique benchmark files,
+distinct from the three existing pilot fixtures. Six development files
+(prefixes 01,03,05,07,09,12) used in implementation. Six holdout files
+(prefixes 02,04,06,08,10,11) not supplied or inspected in this pilot.
+Do not tune this version on holdout before recording its first evaluation.
+
+CANDIDATE OUTPUT
+Preserve every original V18.1 JSON field/value. Add InTextCitationAnalysis.
+One MarkerId/BBox per detected location; a group can map multiple labels.
+Mapped candidate means every label has unique local bibliography index
+and no implemented review heuristic triggered. Human verification still
+required. Candidate mentions are not confirmed global citation counts.
+Red = mapped candidate; amber = needs review in separate annotated PDF.
+No source PDF modifications and no database writes.
+
+DEVELOPMENT FIXTURES
+Test hashes and expected structural results stored in test_v19_2_pilot.py.
+Development counts below are not precision or recall:
+Prefix / Publication / Articles / Author entries / Refs / Markers / Mapped / Mentions / Flagged
+01 CACM              23 35  290  377  376  436  1
+03 Security          12 43  173  173  170  194  3
+05 TSE               13 64 1016 1202 1189 1626 13
+07 Computer          22 60  219  229  228  257  1
+09 CGA               12 40  184  247  242  284  5
+12 Fuzzy Systems      1 10   68   57   57   71  0
+
+Selected visual spot checks: Computer PDF p29 marker 2,3; CGA PDF p12
+marker 1 after Visualization in the Wild; Fuzzy PDF p1 marker [1].
+Security development last article physical reading order [98,96,97].
+CGA A1/A2 appendix markers withheld; ordinary numeric reference labels
+must not be substituted for missing source appendix labels.
+
+LIMITATIONS
+The pilot uses specific typography and cannot detect all citation styles.
+It excludes typography outside these profiles, including some captions,
+small body/figure text, nonstandard fonts, possible cross-line citation groups.
+Typography-based bibliography exclusion is not a full semantic boundary
+detector; some equation/index/footnote false positives may remain. Missing
+V18.1 reference entries, original article boundaries and metadata errors are
+not repaired. No OCR. No independently measured precision/recall yet.
+No final import, batch processing queue, verified occurrence persistence,
+or cross-publication citation/link confirmation has been implemented.
+Next: run this test suite in Windows, commit only three new files, freeze
+candidate, assess holdout against manual ground truth, then design candidate/
+confirmed occurrence schema and scalable batch review workflow.
+
+WINDOWS TEST (from PythonParser; variables must point to correct paths)
+python .\test_v19_2_pilot.py --development "$development" --cacm "$cacm" --security "$security" --tse "$tse"
+
+Standalone output (new output filenames only):
+python .\parser_candidate_v19_2.py "$pdf" --output "v19_2_result.json" --annotated-pdf "v19_2_highlight.pdf"
+
+ACTUAL CLOUD EXECUTION STATUS
+All six development fixtures and three previous fixtures passed the suite.
+83 individual PASS checks plus final PASS message.
+Prior V19.1 marker records and per-reference counts exactly unchanged:
+CACM    243 detected / 219 mapped / 318 candidate mentions / 24 flagged
+Security 151 detected / 150 mapped / 160 candidate mentions / 1 flagged
+TSE     1296 detected / 1275 mapped / 1592 candidate mentions / 21 flagged
+Development totals: 83 articles, 252 author entries, 1950 reference entries,
+2285 detected markers, 2262 mapped candidates, 2868 candidate mentions,
+23 flagged markers. All 2285 markers require human evaluation, not just
+the flagged subset. All original JSON values and source PDF hashes preserved.
+Known publication with incompatible typography and unknown publication
+both produce zero candidates. Earlier V18.1/V19/V19.1 source files unchanged.
+Windows execution is pending at this checkpoint.

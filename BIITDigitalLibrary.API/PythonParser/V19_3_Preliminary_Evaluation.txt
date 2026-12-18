@@ -1,0 +1,55 @@
+﻿BIIT DIGITAL LIBRARY - FYP-2
+V19.3 PRELIMINARY EVALUATION CHECKPOINT
+Date: 19 December 2026
+
+Windows development and regression fixtures: 9/9 PASS
+Holdout execution: 6/6 completed
+Supported holdout PDFs: 5/6
+Sampled physical pages: 18
+AI-assisted reference markers: 65
+AI-assisted reference mentions: 77
+
+OVERALL EXACT GROUP RESULTS
+TP: 43
+FP: 2
+FN: 22
+Precision: 95.5556%
+Recall: 66.1538%
+F1: 78.1818%
+
+OVERALL INDIVIDUAL MENTION RESULTS
+TP: 52
+FP: 0
+FN: 25
+Precision: 100%
+Recall: 67.5325%
+F1: 80.6202%
+
+SUPPORTED PDF SAMPLE RESULTS
+Sampled pages: 15
+Correct mentions: 52/52
+Precision, Recall and F1: 100%
+
+IDENTIFIED LIMITATIONS
+1. IEEE Intelligent Systems layout unsupported.
+   21 markers and 25 mentions missed.
+2. Test 10, physical page 6:
+   Cross-line labels 21 and 32 detected separately
+   instead of one group. Both mentions detected correctly.
+
+IMPORTANT
+Reference annotations are AI-assisted, not human-verified.
+16 figure-legend labels excluded from primary prose evaluation.
+Results apply only to sampled pages, not the complete corpus.
+Bibliography target and author identity accuracy not established.
+Future parser tuning requires a new independent holdout.
+
+All frozen parser fingerprints and original PDF hashes passed.
+Database, API and frontend unchanged.
+
+LOCAL EVIDENCE
+D:\FYP\FYP2_V19_3_Holdout_Evaluation
+D:\FYP\FYP2_V19_3_Sample_Scores
+D:\FYP\V19_3_Sample_Scoring
+D:\FYP\V19_3_Blind_Ground_Truth_Draft
+D:\FYP\V19_3_Blind_Manual_Samples
