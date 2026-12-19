@@ -1,0 +1,62 @@
+[
+  {
+    "Version": "V19.4",
+    "Subset": "All8Pages",
+    "Scope": "All",
+    "Metric": "ExactGroup",
+    "Pages": 8,
+    "TP": 2,
+    "FP": 0,
+    "FN": 23,
+    "GroundTruth": 25,
+    "Predicted": 2,
+    "PrecisionPct": 100.0,
+    "RecallPct": 8.0,
+    "F1Pct": 14.8148
+  },
+  {
+    "Version": "V19.4",
+    "Subset": "All8Pages",
+    "Scope": "All",
+    "Metric": "Mention",
+    "Pages": 8,
+    "TP": 2,
+    "FP": 0,
+    "FN": 25,
+    "GroundTruth": 27,
+    "Predicted": 2,
+    "PrecisionPct": 100.0,
+    "RecallPct": 7.4074,
+    "F1Pct": 13.7931
+  },
+  {
+    "Version": "V19.5",
+    "Subset": "All8Pages",
+    "Scope": "All",
+    "Metric": "ExactGroup",
+    "Pages": 8,
+    "TP": 10,
+    "FP": 0,
+    "FN": 15,
+    "GroundTruth": 25,
+    "Predicted": 10,
+    "PrecisionPct": 100.0,
+    "RecallPct": 40.0,
+    "F1Pct": 57.1429
+  },
+  {
+    "Version": "V19.5",
+    "Subset": "All8Pages",
+    "Scope": "All",
+    "Metric": "Mention",
+    "Pages": 8,
+    "TP": 11,
+    "FP": 0,
+    "FN": 16,
+    "GroundTruth": 27,
+    "Predicted": 11,
+    "PrecisionPct": 100.0,
+    "RecallPct": 40.7407,
+    "F1Pct": 57.8947
+  }
+]

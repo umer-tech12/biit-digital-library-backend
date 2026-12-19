@@ -1,0 +1,71 @@
+﻿BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.5 FINAL HOLDOUT EVALUATION
+Date: 2026-12-19
+
+PARSER CHECKPOINT
+4049da8cd6c3bfc1802008872097cb1d925e0bb3
+
+BENCHMARK
+- Two fresh IEEE Intelligent Systems issues.
+- 2024/5 and 2025/6.
+- Eight preregistered physical PDF pages.
+- Human-reviewed ground truth: 25 markers and 27 mentions.
+- Reviewed by Muhammad Umer Sajid.
+- Project-team review, not external certification.
+- Scoring protocol frozen before parser inference.
+
+REGRESSION AND INTEGRITY
+- Previous parser versions preserved.
+- All four fresh holdout executions completed.
+- All structural checks passed.
+- Original PDFs unchanged.
+- Frozen parser and ground truth files unchanged.
+- Formal evaluation integrity: 22/22 PASS.
+
+OVERALL EXACT-GROUP RESULTS
+V19.4: TP=2, FP=0, FN=23
+Precision=100%, Recall=8%, F1=14.8148%
+
+V19.5: TP=10, FP=0, FN=15
+Precision=100%, Recall=40%, F1=57.1429%
+
+OVERALL CITATION MENTION RESULTS
+V19.4: TP=2, FP=0, FN=25
+Precision=100%, Recall=7.4074%, F1=13.7931%
+
+V19.5: TP=11, FP=0, FN=16
+Precision=100%, Recall=40.7407%, F1=57.8947%
+
+SUPPORTED PDF: 2025/6
+V19.4: TP=2, FP=0, FN=9
+V19.5: TP=11, FP=0, FN=0
+
+V19.5 sampled mention precision: 100%
+V19.5 sampled mention recall: 100%
+V19.5 sampled mention F1: 100%
+
+UNSUPPORTED PDF: 2024/5
+- Both versions unsupported.
+- Sixteen citation mentions missed by each version.
+- All V19.5 sampled misses originate from this PDF.
+
+CONCLUSION
+V19.5 improves sampled citation detection while retaining
+zero observed false positives on this eight-page benchmark.
+
+LIMITATIONS
+- Small sample; not whole-library accuracy.
+- Unsupported layouts remain.
+- Two V19.5 articles in the supported issue lack references.
+- Twenty-five page entries skipped in the supported issue.
+- Bibliography identity accuracy remains unmeasured.
+- Production readiness has not been established.
+- Original PDFs and full prediction outputs remain local.
+- Reproduction requires the corresponding frozen local inputs.
+
+NEXT DEVELOPMENT TARGET
+Diagnose the unsupported 2024/5 layout.
+Reuse it only as diagnostic data in subsequent development.
+Select fresh holdout data for the next independent evaluation.
+
+No database, API, frontend or previous parser changes.
