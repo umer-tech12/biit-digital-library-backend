@@ -1,0 +1,61 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+STEP 31.3 - V19.6 MIXED-LAYOUT DEVELOPMENT PILOT
+Date: 2026-12-19
+Parent checkpoint: f8beac5364db0404a38476a634c0fa9ade64a253
+Branch: feature/in-text-citation-management
+
+DIRECTOR REQUIREMENTS AND PRIORITY
+1. Detect and show actual in-text citation occurrences, preserving local bibliography links.
+2. Multiple occurrences of one reference must not create multiple bibliography entries.
+3. Batch upload and parse numerous magazine issues, with per-file status and failures.
+4. Integrate results, review and highlighting into the actual backend/DB/client and demonstrate in PPT.
+Parser work addresses 1-2 and heterogeneous sources; 3-4 are still pending for FYP2.
+Avoid endless issue-specific parser versions. After bounded verification of this pilot, prioritize safe batch ingestion and actual citation workflow integration. No production database writes before review and confirmation. Unsupported layouts remain explicit and reviewable.
+
+IMPLEMENTATION
+- New parser_candidate_v19_6.py; no modification to frozen V18.1–V19.5.
+- Intelligent Systems issues with both existing TOC/byline-matched profiles dispatch per article, not per document. Merge starts across profile families; overlapping starts fail closed. Unverified title/section/footer boundaries truncate ownership.
+- Require body and article-local bibliography/label evidence before mapping. Report article-level layout profile and acceptance; no cross-article index guesses.
+- Narrow alternate 12-point Montserrat-Bold REFERENCES heading for mixed Adelle articles with a single heading and consecutive verified local label inventory.
+- Rotation-aware AdvOT author/year grid detector in mixed issues. Uses physical writing direction, adjacent author text, superscript baseline displacement/size/color, grid and unique cell containment. Following year allowed; numeric result cells excluded. For safety skip rotated grid candidates on bibliography-heading page.
+- Existing single-profile and other publication output delegates to V19.5, changing only Version. No general rotated-table support or universal layout support claimed.
+- Physical coordinates and marker IDs continue using existing V19 generation. Candidate status retained; no database or API modifications.
+
+DIAGNOSTIC INPUT (old V19.5 holdout, now development)
+IS_2024_5.pdf: 10456B4F6E780129541D97FA43E41FFB34835762FDDEC2653182D8BD6AB2110D
+V19.5: unsupported, zero markers, fallback 10 articles/10 author entries/199 references.
+V19.6: supported pilot, 10 articles, 35 author entries, 200 reference candidates; 274 detected markers, 272 mapped candidate markers, 2 review markers, 325 mapped candidate mentions.
+All 10 article-profile evidence checks accepted. Five Adelle and five AdvOT. Page 13 recovered 13 bibliography labels. Pages 30–31 recovered 10 rotated table citation markers (8+2). Source PDF unchanged; annotated copy has 274 boxes. Simulated conflicting start and duplicated alternate heading fail closed.
+Candidate totals are not bibliographic or citation identity accuracy. No claim of complete article/author/reference accuracy.
+
+REUSED FOUR-PAGE DIAGNOSTIC SCORE (NOT FRESH HOLDOUT)
+2024/5 physical pages 23,24,31,77: 15 markers and 16 mentions.
+FP=0,FN=0 for Location, ExactGroup and Mention (mapped-only identical).
+Page 23: 2/2 markers; p24: 4/4; p31: 7/7, including 2 table markers; p77: 2/2 groups, 3/3 mentions.
+Local development scoring used frozen AI-assisted draft (SHA256 92BC718F976BB5C1937D3218820F03E3C8FDF8108745226B3C000DEC1E62354E).
+Windows test must use separately frozen project-team-reviewed truth Ground_Truth_Reviewed.json (SHA256 2C6DE8AE5576CE3461AA6CB13400B12FE0803EFF716CAD14E71A0ACDCC664709). Local draft and reviewed file are intentionally distinguished. Do not treat the reused diagnostic score as an independent estimate.
+
+TEST ENVIRONMENT AND LIMITATIONS
+Development environment Python 3.12 / PyMuPDF 1.26.6. Windows Python 3.15.2 / PyMuPDF 1.28.2 reproduction required. Counts are exact fixture regression expectations, not targets to adjust after a mismatch without investigation. Prior 2025/6 issue available only on user PC, not full source locally; use --is-2025-6 to add parity verification. New issue-level support remains partial; next independent test needs previously untouched holdout issues, frozen truth and matching protocol. The earlier V19.5 formal scores must remain unchanged.
+
+NEXT
+Run test_v19_6_pilot.py on Windows with reviewed diagnostic truth and all prior fixtures. Inspect test output, git status and previous tracked file diff, then commit only the three V19.6 pilot files after PASS. Do not merge into main or alter the default API parser yet. Time-box a fresh holdout spot check and move to batch job design and reviewed citation persistence/API/UI. Retain original 215 PDFs and use test database only.
+
+LOCAL VERIFICATION COMPLETED
+- All mixed-layout diagnostic structural, annotation and fail-closed tests passed.
+- All six diagnostic scoring metrics passed on the four reused draft pages.
+- Thirteen prior fixtures passed full V19.5 output parity except Version, across four Intelligent Systems issues, six previous development PDFs, CACM, Security & Privacy and TSE.
+- Eight original parser/scorer fingerprints remained unchanged.
+- Full 2025/6 parity, reviewed-truth scoring and Windows runtime verification remain pending.
+
+WINDOWS VERIFICATION - 2026-12-19
+- Resolved whitespace-only span handling in rotated tables.
+- Python 3.15.2 / PyMuPDF 1.28.2 verification passed.
+- All 14 prior regression PDFs passed.
+- Human-reviewed diagnostic scoring passed.
+- Detected markers: 274.
+- Mapped candidate markers: 272.
+- Needs review: 2.
+- Mapped candidate mentions: 325.
+- Previous parsers and original PDFs unchanged.
+- Fresh independent evaluation remains pending.
