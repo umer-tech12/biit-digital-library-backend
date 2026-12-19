@@ -1,0 +1,93 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+STEP 29 — V19.5 INTELLIGENT SYSTEMS DEVELOPMENT PILOT
+Date: 2026-12-19
+Parent Git checkpoint: 385594ba594a362388dab706517d5f943361c390
+Target branch: feature/in-text-citation-management
+Status: development candidate; no independent V19.5 estimate or DB import.
+
+IMPLEMENTATION
+- Separate parser_candidate_v19_5.py; frozen V18.1, V19, V19.1,
+  V19.2, V19.3 and V19.4 source files remain untouched.
+- Article titles and complete ordered bylines checked against the issue's
+  contents-page typography. Correct source Unicode spelling recovered when
+  fonts contain accent overlay or degree-symbol control glyphs.
+- Recognize THEME ARTICLE and GUEST EDITORS' INTRODUCTION section headings.
+- Bound reference extraction to accepted article pages, using V19.4's
+  geometry; fail closed when ownership/labels are not evidenced.
+- Separate A1..An appendix labels from decimal labels. Source labels map
+  uniquely to internal numeric ref_no and zero-based ReferenceIndex;
+  no global citation identity or citation count confirmation is implied.
+- Repair two types of malformed source bibliography label punctuation
+  only in a bounded Adelle layout, when immediate ordinary neighbors and
+  complete sequential label inventory corroborate a gap. Record source
+  raw label and page in audit; do not mutate the PDF.
+- Separate conservative grid-based Method-column table citation detector;
+  no globally lowered prose font threshold. Require adjacent text,
+  colored superscript typography, size ratio, and grid cell containment.
+- Preserved prior candidate IDs and original fields on regression fixtures
+  except intended extra table markers in IS 2024/3; no hardcoded filename,
+  hash, article name, or physical page for choosing new parsing logic.
+
+DIAGNOSTIC INPUTS (formerly V19.4 holdout; now development data)
+IS_2024_4.pdf: D02402CB63717556690D0DE3DAEEEAE2B01E21988C8CDEDF2BDCD8EEA843BC59
+IS_2025_4.pdf: C4691BC3E4912FF6C56E5A3F596CD0DE0C93CB1DC4C80DC5D1EA9F4F545A9CBF
+V19.4: 2024/4 6 articles, 22 author entries, 110 references; 144 detected markers,
+139 mapped candidate markers, 5 review markers, 160 mapped candidate mentions.
+V19.4: 2025/4 unsupported, no articles/citation markers.
+V19.5 results in the development runtime:
+2024/4: 8 articles, 30 author entries, 150 references, 234 detected markers,
+228 mapped candidate markers, 6 review markers, 274 mapped candidate mentions.
+2025/4: 8 articles, 31 author entries, 175 references, 224 detected markers,
+222 mapped candidate markers, 2 review markers, 260 mapped candidate mentions.
+Totals: 16 articles, 61 author entries, 325 references, 458 detected markers,
+450 mapped candidate markers, 8 review markers, 534 mapped candidate mentions.
+Counts are candidate counts, not extraction accuracy.
+
+SIX-PAGE DIAGNOSTIC RECHECK
+Earlier fixed AI-assisted draft annotations are used with the V19.4 scorer's
+matching core (location and labels, maximum matching, unchanged thresholds).
+2024/4 p45: 2 groups, 3 mentions; p67: 0; p81: 18 table groups/mentions.
+2025/4 p8: 3 appendix groups/mentions; p34: 0; p62: 13 groups/mentions.
+Exact groups: TP=36 FP=0 FN=0. Mentions: TP=37 FP=0 FN=0.
+Mapped-only metrics identical on these six pages. Both zero-citation pages
+remain empty. NOT independent V19.5 accuracy: these source issues/pages were
+used for diagnosis and development. AI-assisted truth remains unverified
+by an independent human reviewer. Bibliographic identity not measured.
+
+REGRESSION EXPECTATIONS
+Two prior IS development issues: previous metadata and markers unchanged.
+IS 2024/3 contains 8 new source-checked table candidates (page 34, repeated
+2 and 3). IS 2025/2 full previous marker set preserved, no new candidates.
+Nine non-IS prior development/regression PDFs: full V19.4 output parity
+except version. Verification performed by test_v19_5_pilot.py.
+Source PDFs and six frozen parser hashes rechecked.
+Annotated copies created in temporary paths; original PDFs unchanged.
+
+LOCAL ENVIRONMENT AND INSTRUCTIONS
+Development runtime: Python 3.12.16, PyMuPDF 1.26.6 (Linux).
+User Windows runtime: Python 3.15.2, PyMuPDF 1.28.2 (previously reported).
+Run Windows pilot acceptance checks before any commit. Version-dependent
+PDF/table extraction differences may occur; investigate rather than change
+expected counts merely to pass. Tests require existing V19.4 scorer,
+prior test files, and frozen baseline and parser candidates.
+Do not replace V19.4 or update the runtime parser config yet.
+
+LIMITATIONS
+- Layout bounded to two observed IEEE Intelligent Systems font families.
+- Contents matching may miss other typography or unusual byline layouts;
+  nonmatching or ambiguous starts withheld.
+- Appendix restricted to one specific RELATED ARTICLES heading and a
+  sequential A-label inventory; mixed decimal and appendix withheld.
+- Table detector limited to explicitly recognized ruled Method columns
+  and smaller colored superscripts; may miss other table designs.
+- All records remain review candidates; no database, API, frontend changes.
+- Fresh holdout must be drawn from remaining never-used issues and frozen;
+  the two old holdout issues may not be reused as independent validation.
+
+DEVELOPMENT ACCEPTANCE RUN
+All 13 PDFs (2 diagnostics, 2 previous IS, 9 other legacy) completed.
+83 PASS lines including final success summary; exit code 0.
+Both old IS metadata/marker parity checks passed; all nine non-IS parity
+checks passed. Six frozen parser fingerprints passed before and after.
+Six-page diagnostic comparison passed all 5 metrics in the existing core.
+Windows acceptance test remains pending.
