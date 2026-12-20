@@ -1,0 +1,121 @@
+﻿BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.6 FINAL INDEPENDENT HOLDOUT EVALUATION
+Date: 2026-12-20
+
+PARSER CHECKPOINT
+7dabb2eb394eb115ed3374405f811133b8fdd59c
+
+DEVELOPMENT VALIDATION
+- Mixed-layout Intelligent Systems citation support.
+- Article-level layout classification and ownership checks.
+- Rotated author/year table citation support.
+- All 14 previous regression PDFs passed.
+- Previous parser versions preserved.
+
+FRESH HOLDOUT BENCHMARK
+- IEEE Intelligent Systems 2024/2 and 2025/3.
+- Two fresh PDFs containing 164 physical pages.
+- Eight preregistered sampled pages.
+- Human-reviewed ground truth: 17 markers and 24 mentions.
+- Five zero-citation pages retained.
+- Reviewed by Muhammad Umer Sajid.
+- Project-team review, not external certification.
+- Scoring protocol and evaluation tools frozen before inference.
+
+EXECUTION AND INTEGRITY
+- All four independent executions completed.
+- All structural checks passed.
+- Original PDFs and frozen files remained unchanged.
+- Parser freeze: 11/11 PASS.
+- Ground truth freeze: 8/8 PASS.
+- Evaluation tools freeze: 5/5 PASS.
+- Final evaluation integrity: 22/22 PASS.
+
+DOCUMENT-LEVEL LAYOUT SUPPORT
+- V19.5: 1/2 fresh PDFs supported.
+- V19.6: 2/2 fresh PDFs supported.
+- Layout support does not establish extraction accuracy.
+
+FULL PDF CANDIDATE EXTRACTION
+V19.5:
+- Articles: 10
+- Author entries: 41
+- References: 233
+- Detected markers: 201
+- Mapped candidate markers: 201
+- Mapped candidate mentions: 220
+
+V19.6:
+- Articles: 17
+- Author entries: 70
+- References: 314
+- Detected markers: 378
+- Mapped candidate markers: 377
+- Needs-review markers: 1
+- Mapped candidate mentions: 421
+
+FORMAL EXACT-GROUP RESULTS
+V19.5: TP=5, FP=0, FN=12
+Precision=100%, Recall=29.4118%, F1=45.4545%
+
+V19.6: TP=7, FP=0, FN=10
+Precision=100%, Recall=41.1765%, F1=58.3333%
+
+FORMAL CITATION MENTION RESULTS
+V19.5: TP=5, FP=0, FN=19
+Precision=100%, Recall=20.8333%, F1=34.4828%
+
+V19.6: TP=7, FP=0, FN=17
+Precision=100%, Recall=29.1667%, F1=45.1613%
+
+IMPROVEMENT
+- Exact-group recall improved by 11.7647 percentage points.
+- Exact-group F1 improved by 12.8788 percentage points.
+- Mention recall improved by 8.3334 percentage points
+  based on rounded reported scores.
+- Mention F1 improved by 10.6785 percentage points.
+- Zero observed false positives in both versions.
+
+INDIVIDUAL PDF RESULTS
+2024/2:
+- Both versions detected all five sampled mentions.
+- Sampled precision, recall and F1: 100%.
+
+2025/3:
+- V19.5 unsupported; all 19 sampled mentions missed.
+- V19.6 recognized the mixed-layout issue.
+- V19.6: TP=2, FP=0, FN=17.
+- Precision=100%, Recall=10.5263%, F1=19.0476%.
+- All remaining V19.6 sampled misses originate here.
+
+KNOWN LIMITATIONS
+- Overall sampled recall remains low.
+- One V19.6 article in 2025/3 lacks references.
+- 18 skipped page entries in 2025/3.
+- One candidate marker requires review.
+- Table citation recall cannot be established from this sample.
+- Bibliography identity and metadata accuracy remain unmeasured.
+- Candidate mapping coverage is not extraction accuracy.
+- Eight sampled pages do not establish whole-library accuracy.
+- Production readiness has not been established.
+
+CONCLUSION
+V19.6 improves fresh mixed-layout coverage and sampled
+citation detection without increasing observed false positives.
+Further development is required to improve citation recall.
+
+NEXT DEVELOPMENT TARGET
+- Diagnose the seventeen missed mentions in 2025/3.
+- Investigate local bibliography withholding and page ownership.
+- Treat evaluated PDFs as diagnostic data in future development.
+- Preserve previous parser versions and regression fixtures.
+- Select new holdout data for any future independent evaluation.
+- Balance parser research with end-to-end FYP integration.
+
+REPRODUCIBILITY
+- Evaluation tools, manifests, receipts and scores preserved.
+- Original PDFs and full prediction JSON files remain local.
+- Full reproduction requires the original frozen local inputs
+  and the original parser checkpoint.
+- No database, API or frontend changes.
+

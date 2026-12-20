@@ -1,0 +1,768 @@
+{
+  "SchemaVersion": "BIIT-V19.6-blind-1",
+  "Status": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+  "HumanReviewer": "Muhammad Umer Sajid",
+  "InferenceInspected": false,
+  "CoordinateSystem": "Unrotated PyMuPDF points, top-left origin; x0,y0,x1,y1; physical original PDF page is 1-based",
+  "ScopePolicy": "All-page includes prose and table citations. Prose-focused excludes predictions whose marker center is inside TableRegions; other false positives remain, including bibliography and math. Table-only reported separately. No bibliography identity validation from partial samples.",
+  "PageListSha256": "87D1846ED7D3D6803A82C7B96E21B1273E967900FA2FC273F4BBC284D71434DB",
+  "SampleManifestSha256": "3850F31D21EAC53FEB2B1F4E7D216E7B9A12FB5A7951B0EBE9D7464CF61E5ACF",
+  "Summary": {
+    "Pages": 8,
+    "Markers": 17,
+    "Mentions": 24,
+    "ProseMarkers": 17,
+    "ProseMentions": 24,
+    "TableMarkers": 0,
+    "TableMentions": 0
+  },
+  "Pages": [
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "SampleSha256": "76E09C33A0DB28EB3DA22D65A7F31EAEB4597FB07F493E877BA49A8551AF7D1F",
+      "SampleFile": "2024_2_Pages_12_32_51_75.pdf",
+      "PdfPage": 12,
+      "PrintedPage": 10,
+      "SamplePage": 1,
+      "PageWidth": 566.9290161132812,
+      "PageHeight": 773.8579711914062,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Reference list and author biographies; no in-text citation markers.",
+      "MarkerCount": 0,
+      "MentionCount": 0,
+      "ProseMarkerCount": 0,
+      "ProseMentionCount": 0,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "SampleSha256": "76E09C33A0DB28EB3DA22D65A7F31EAEB4597FB07F493E877BA49A8551AF7D1F",
+      "SampleFile": "2024_2_Pages_12_32_51_75.pdf",
+      "PdfPage": 32,
+      "PrintedPage": null,
+      "SamplePage": 2,
+      "PageWidth": 566.9290161132812,
+      "PageHeight": 773.8579711914062,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Full-page awards advertisement; no citation markers and no printed page number.",
+      "MarkerCount": 0,
+      "MentionCount": 0,
+      "ProseMarkerCount": 0,
+      "ProseMentionCount": 0,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "SampleSha256": "76E09C33A0DB28EB3DA22D65A7F31EAEB4597FB07F493E877BA49A8551AF7D1F",
+      "SampleFile": "2024_2_Pages_12_32_51_75.pdf",
+      "PdfPage": 51,
+      "PrintedPage": 49,
+      "SamplePage": 3,
+      "PageWidth": 566.9290161132812,
+      "PageHeight": 773.8579711914062,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Bibliography continuation; no in-text citation markers. Reference-list labels excluded.",
+      "MarkerCount": 0,
+      "MentionCount": 0,
+      "ProseMarkerCount": 0,
+      "ProseMentionCount": 0,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "SampleSha256": "76E09C33A0DB28EB3DA22D65A7F31EAEB4597FB07F493E877BA49A8551AF7D1F",
+      "SampleFile": "2024_2_Pages_12_32_51_75.pdf",
+      "PdfPage": 75,
+      "PrintedPage": 73,
+      "SamplePage": 4,
+      "PageWidth": 566.9290161132812,
+      "PageHeight": 773.8579711914062,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Five prose citations: 2, 3, 4, 4, 4. Repeated label 4 occurs at three distinct locations.",
+      "MarkerCount": 5,
+      "MentionCount": 5,
+      "ProseMarkerCount": 5,
+      "ProseMentionCount": 5,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "SampleSha256": "F100670F23E4363E9F03C52A9675D4F51A6FFB47E24E4F71995D8F752F2F2A56",
+      "SampleFile": "2025_3_Pages_13_27_47_80.pdf",
+      "PdfPage": 13,
+      "PrintedPage": 11,
+      "SamplePage": 1,
+      "PageWidth": 566.280029296875,
+      "PageHeight": 774.0,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Ten prose markers: grouped 9,10,12,13,14,15; 10; 9; 12; grouped 13,14,15; 13; 14; 16; 1; 14. Ordinary quantities and model names excluded.",
+      "MarkerCount": 10,
+      "MentionCount": 17,
+      "ProseMarkerCount": 10,
+      "ProseMentionCount": 17,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "SampleSha256": "F100670F23E4363E9F03C52A9675D4F51A6FFB47E24E4F71995D8F752F2F2A56",
+      "SampleFile": "2025_3_Pages_13_27_47_80.pdf",
+      "PdfPage": 27,
+      "PrintedPage": 25,
+      "SamplePage": 2,
+      "PageWidth": 566.280029296875,
+      "PageHeight": 774.0,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Two prose citations: 16 and 8. Ordinary numbers and AI4SI model terms excluded.",
+      "MarkerCount": 2,
+      "MentionCount": 2,
+      "ProseMarkerCount": 2,
+      "ProseMentionCount": 2,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "SampleSha256": "F100670F23E4363E9F03C52A9675D4F51A6FFB47E24E4F71995D8F752F2F2A56",
+      "SampleFile": "2025_3_Pages_13_27_47_80.pdf",
+      "PdfPage": 47,
+      "PrintedPage": 45,
+      "SamplePage": 3,
+      "PageWidth": 566.280029296875,
+      "PageHeight": 774.0,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "No bibliography citations. Equation (1), mathematical superscripts, figure cross-references and experimental figure labels are not citations. Table-like figure panels contain experimental values, not citations.",
+      "MarkerCount": 0,
+      "MentionCount": 0,
+      "ProseMarkerCount": 0,
+      "ProseMentionCount": 0,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "SampleSha256": "F100670F23E4363E9F03C52A9675D4F51A6FFB47E24E4F71995D8F752F2F2A56",
+      "SampleFile": "2025_3_Pages_13_27_47_80.pdf",
+      "PdfPage": 80,
+      "PrintedPage": 78,
+      "SamplePage": 4,
+      "PageWidth": 566.280029296875,
+      "PageHeight": 774.0,
+      "Rotation": 0,
+      "TableRegions": [],
+      "GroundTruthStatus": "HUMAN_REVIEW_CONFIRMED_BY_NAMED_REVIEWER",
+      "Notes": "Conclusion followed by bibliography. No in-text citation markers; figure references, percentages and reference-list labels excluded.",
+      "MarkerCount": 0,
+      "MentionCount": 0,
+      "ProseMarkerCount": 0,
+      "ProseMentionCount": 0,
+      "TableMarkerCount": 0,
+      "TableMentionCount": 0
+    }
+  ],
+  "Markers": [
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "PdfPage": 75,
+      "SamplePage": 4,
+      "MarkerId": "2024_2-p075-m01",
+      "Scope": "prose",
+      "RawMarker": "2",
+      "Labels": [
+        "2"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        98.4756,
+        315.2655,
+        101.9926,
+        321.6052
+      ],
+      "ComponentBoxes": [
+        [
+          98.4756,
+          315.2655,
+          101.9926,
+          321.6052
+        ]
+      ]
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "PdfPage": 75,
+      "SamplePage": 4,
+      "MarkerId": "2024_2-p075-m02",
+      "Scope": "prose",
+      "RawMarker": "3",
+      "Labels": [
+        "3"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        170.759,
+        558.3646,
+        174.397,
+        564.7043
+      ],
+      "ComponentBoxes": [
+        [
+          170.759,
+          558.3646,
+          174.397,
+          564.7043
+        ]
+      ]
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "PdfPage": 75,
+      "SamplePage": 4,
+      "MarkerId": "2024_2-p075-m03",
+      "Scope": "prose",
+      "RawMarker": "4",
+      "Labels": [
+        "4"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        180.1133,
+        582.6859,
+        183.832,
+        589.0256
+      ],
+      "ComponentBoxes": [
+        [
+          180.1133,
+          582.6859,
+          183.832,
+          589.0256
+        ]
+      ]
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "PdfPage": 75,
+      "SamplePage": 4,
+      "MarkerId": "2024_2-p075-m04",
+      "Scope": "prose",
+      "RawMarker": "4",
+      "Labels": [
+        "4"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        188.4472,
+        711.2654,
+        192.1659,
+        717.6051
+      ],
+      "ComponentBoxes": [
+        [
+          188.4472,
+          711.2654,
+          192.1659,
+          717.6051
+        ]
+      ]
+    },
+    {
+      "Test": "2024_2",
+      "Filename": "IS_2024_2.pdf",
+      "PdfSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "PdfPage": 75,
+      "SamplePage": 4,
+      "MarkerId": "2024_2-p075-m05",
+      "Scope": "prose",
+      "RawMarker": "4",
+      "Labels": [
+        "4"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        393.7322,
+        113.4388,
+        397.4509,
+        119.7785
+      ],
+      "ComponentBoxes": [
+        [
+          393.7322,
+          113.4388,
+          397.4509,
+          119.7785
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m01",
+      "Scope": "prose",
+      "RawMarker": "9,10,12,13,14,15",
+      "Labels": [
+        "9",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        71.9756,
+        113.6593,
+        106.8137,
+        120.9418
+      ],
+      "ComponentBoxes": [
+        [
+          71.9756,
+          113.6593,
+          75.3317,
+          120.9418
+        ],
+        [
+          75.2723,
+          113.6593,
+          76.5672,
+          120.9418
+        ],
+        [
+          76.0089,
+          113.6593,
+          81.741,
+          120.9418
+        ],
+        [
+          81.6816,
+          113.6593,
+          82.9765,
+          120.9418
+        ],
+        [
+          82.4181,
+          113.6593,
+          87.9186,
+          120.9418
+        ],
+        [
+          87.8592,
+          113.6593,
+          89.1541,
+          120.9418
+        ],
+        [
+          88.5957,
+          113.6593,
+          94.2031,
+          120.9418
+        ],
+        [
+          94.1437,
+          113.6593,
+          95.4386,
+          120.9418
+        ],
+        [
+          94.8802,
+          113.6593,
+          100.5292,
+          120.9418
+        ],
+        [
+          100.4698,
+          113.6593,
+          101.7647,
+          120.9418
+        ],
+        [
+          101.2063,
+          113.6593,
+          106.8137,
+          120.9418
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m02",
+      "Scope": "prose",
+      "RawMarker": "10",
+      "Labels": [
+        "10"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        183.1872,
+        137.7968,
+        188.9193,
+        145.0792
+      ],
+      "ComponentBoxes": [
+        [
+          183.1872,
+          137.7968,
+          188.9193,
+          145.0792
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m03",
+      "Scope": "prose",
+      "RawMarker": "9",
+      "Labels": [
+        "9"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        68.6052,
+        149.8654,
+        71.9613,
+        157.1478
+      ],
+      "ComponentBoxes": [
+        [
+          68.6052,
+          149.8654,
+          71.9613,
+          157.1478
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m04",
+      "Scope": "prose",
+      "RawMarker": "12",
+      "Labels": [
+        "12"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        151.2645,
+        174.0028,
+        156.7233,
+        181.2852
+      ],
+      "ComponentBoxes": [
+        [
+          151.2645,
+          174.0028,
+          156.7233,
+          181.2852
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m05",
+      "Scope": "prose",
+      "RawMarker": "13,14,15",
+      "Labels": [
+        "13",
+        "14",
+        "15"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        81.1413,
+        222.2774,
+        99.0682,
+        229.5599
+      ],
+      "ComponentBoxes": [
+        [
+          81.1413,
+          222.2774,
+          86.7071,
+          229.5599
+        ],
+        [
+          86.6061,
+          222.2774,
+          87.901,
+          229.5599
+        ],
+        [
+          87.3011,
+          222.2774,
+          92.9084,
+          229.5599
+        ],
+        [
+          92.8075,
+          222.2774,
+          94.1024,
+          229.5599
+        ],
+        [
+          93.5024,
+          222.2774,
+          99.0682,
+          229.5599
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m06",
+      "Scope": "prose",
+      "RawMarker": "13",
+      "Labels": [
+        "13"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        138.443,
+        222.2774,
+        144.0088,
+        229.5599
+      ],
+      "ComponentBoxes": [
+        [
+          138.443,
+          222.2774,
+          144.0088,
+          229.5599
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m07",
+      "Scope": "prose",
+      "RawMarker": "14",
+      "Labels": [
+        "14"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        243.8362,
+        258.4835,
+        249.4436,
+        265.766
+      ],
+      "ComponentBoxes": [
+        [
+          243.8362,
+          258.4835,
+          249.4436,
+          265.766
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m08",
+      "Scope": "prose",
+      "RawMarker": "16",
+      "Labels": [
+        "16"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        89.2044,
+        270.5522,
+        94.9127,
+        277.8347
+      ],
+      "ComponentBoxes": [
+        [
+          89.2044,
+          270.5522,
+          94.9127,
+          277.8347
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m09",
+      "Scope": "prose",
+      "RawMarker": "1",
+      "Labels": [
+        "1"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        447.2292,
+        89.5219,
+        449.6824,
+        96.8044
+      ],
+      "ComponentBoxes": [
+        [
+          447.2292,
+          89.5219,
+          449.6824,
+          96.8044
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 13,
+      "SamplePage": 1,
+      "MarkerId": "2025_3-p013-m10",
+      "Scope": "prose",
+      "RawMarker": "14",
+      "Labels": [
+        "14"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        303.2961,
+        292.6666,
+        309.0045,
+        299.9491
+      ],
+      "ComponentBoxes": [
+        [
+          303.2961,
+          292.6666,
+          309.0045,
+          299.9491
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 27,
+      "SamplePage": 2,
+      "MarkerId": "2025_3-p027-m01",
+      "Scope": "prose",
+      "RawMarker": "16",
+      "Labels": [
+        "16"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        303.1721,
+        185.7384,
+        308.9814,
+        193.0209
+      ],
+      "ComponentBoxes": [
+        [
+          303.1721,
+          185.7384,
+          308.9814,
+          193.0209
+        ]
+      ]
+    },
+    {
+      "Test": "2025_3",
+      "Filename": "IS_2025_3.pdf",
+      "PdfSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "PdfPage": 27,
+      "SamplePage": 2,
+      "MarkerId": "2025_3-p027-m02",
+      "Scope": "prose",
+      "RawMarker": "8",
+      "Labels": [
+        "8"
+      ],
+      "ReferenceNamespace": "numeric",
+      "BBox": [
+        372.0029,
+        233.7843,
+        375.2105,
+        241.0667
+      ],
+      "ComponentBoxes": [
+        [
+          372.0029,
+          233.7843,
+          375.2105,
+          241.0667
+        ]
+      ]
+    }
+  ],
+  "ReviewedDraftSha256": "138030820FD0CC5543EEE5ADADA65DAA9A8D1592B8F57165A88598CC96ACBFF3",
+  "OriginalPageListSha256": "87D1846ED7D3D6803A82C7B96E21B1273E967900FA2FC273F4BBC284D71434DB"
+}

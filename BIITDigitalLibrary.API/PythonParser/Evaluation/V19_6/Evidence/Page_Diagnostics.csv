@@ -1,0 +1,17 @@
+﻿Version,Test,PdfPage,Supported,ReadingPageOwners,GroundTruthMarkers,PredictedMarkers
+V19.5,2024_2,12,True,1,0,0
+V19.5,2024_2,32,True,0,0,0
+V19.5,2024_2,51,True,1,0,0
+V19.5,2024_2,75,True,1,5,5
+V19.5,2025_3,13,False,0,10,0
+V19.5,2025_3,27,False,0,2,0
+V19.5,2025_3,47,False,0,0,0
+V19.5,2025_3,80,False,1,0,0
+V19.6,2024_2,12,True,1,0,0
+V19.6,2024_2,32,True,0,0,0
+V19.6,2024_2,51,True,1,0,0
+V19.6,2024_2,75,True,1,5,5
+V19.6,2025_3,13,True,1,10,0
+V19.6,2025_3,27,True,1,2,2
+V19.6,2025_3,47,True,1,0,0
+V19.6,2025_3,80,True,1,0,0

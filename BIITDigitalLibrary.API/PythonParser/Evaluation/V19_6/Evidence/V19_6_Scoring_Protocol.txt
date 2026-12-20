@@ -1,0 +1,70 @@
+﻿BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.6 FRESH HOLDOUT SCORING PROTOCOL
+Date: 2026-12-20
+
+BENCHMARK
+- Compare V19.5 against V19.6.
+- Two fresh IEEE Intelligent Systems issues: 2024/2 and 2025/3.
+- Execute both versions on both complete PDFs.
+- Evaluate the same eight preregistered physical pages.
+- Human-reviewed ground truth: 17 markers and 24 mentions.
+- Five zero-citation pages retained.
+- Ground truth reviewed by Muhammad Umer Sajid.
+- Project-team review, not external certification.
+
+PARSER CHECKPOINT
+7dabb2eb394eb115ed3374405f811133b8fdd59c
+
+REVIEWED GROUND TRUTH SHA256
+CFDA8AC6577006BCA67E68F02D7459EA0AD57A919BBDE705870BA34AC9362971
+
+MATCHING RULES
+- Match within the same source PDF and physical page.
+- Minimum intersection over smaller box area: 0.50.
+- Minimum intersection over union (IoU): 0.20.
+- Maximum-cardinality one-to-one bipartite matching.
+- Location: geometry only.
+- ExactGroup: geometry and complete label multiset.
+- Mention: geometry and individual reference label.
+- Mention geometry uses the parent marker bounding box.
+- Group label order does not affect correctness.
+- Numeric and appendix labels remain distinct.
+- Duplicate predictions cannot receive duplicate credit.
+
+METRICS
+- Location
+- ExactGroup
+- Mention
+- MappedOnlyLocation
+- MappedOnlyExactGroup
+- MappedOnlyMention
+- TP, FP, FN, Precision, Recall and F1-score.
+- Precision = TP / (TP + FP).
+- Recall = TP / (TP + FN).
+- F1 = 2TP / (2TP + FP + FN).
+- Undefined denominators reported as null.
+- Micro-average by summing TP, FP and FN.
+
+EVALUATION SCOPE
+- Primary: ExactGroup and Mention across all eight pages.
+- Supported-only scores are supplementary.
+- Include zero-citation pages.
+- Unsupported completed layouts retain missed citations as FN.
+- Mapped-only excludes needs_review predictions.
+- Crashed or structurally invalid executions are recorded as failures.
+- Prose and table scope use frozen ground truth regions.
+- No positive table citations in this sample.
+- Table citation recall cannot be established.
+
+INTEGRITY
+- Verify parser, source PDF and ground truth fingerprints.
+- Freeze and test evaluation tools before inference.
+- Preserve original PDFs and previous parser versions.
+- No database writes.
+- No threshold changes after prediction inspection.
+
+LIMITATIONS
+- Eight sampled pages do not establish whole-library accuracy.
+- Citation label matching does not prove bibliography identity.
+- Candidate mapping coverage is not extraction accuracy.
+- Article and author metadata accuracy remain unmeasured.

@@ -1,0 +1,48 @@
+{
+  "Version": "V19.6",
+  "Date": "2026-12-20",
+  "Method": "One deterministic hash-ranked page per PDF quarter",
+  "Seed": "BIIT-V19.6-BLIND-HOLDOUT-2026-12-20",
+  "PageNumbering": "Physical PDF pages, one-based",
+  "PagesPerPDF": 4,
+  "TotalSamplePages": 8,
+  "GroundTruthStatus": "PENDING",
+  "ParserInferenceExecuted": false,
+  "Python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "PyMuPDF": "1.28.2",
+  "Inputs": {
+    "ParserFreezeSha256": "FC605D8D2D2AD34F2E953EDB6E854BC4A988470FE146BE911C15E6B26D0C329F",
+    "BenchmarkManifestSha256": "E3FF06583E82696206C7CCE33E2DBE9494E6AE2B9F4EF24B59AA964914459BD9"
+  },
+  "SampleCSV_SHA256": "87D1846ED7D3D6803A82C7B96E21B1273E967900FA2FC273F4BBC284D71434DB",
+  "Samples": [
+    {
+      "Test": "2024_2",
+      "SourceFilename": "IS_2024_2.pdf",
+      "SourceSha256": "ECAD28547BFB993DBC4277F41981BC0D506DB091F3EAE03D50DC5809C8193EAD",
+      "SourcePageCount": 80,
+      "SelectedPhysicalPages": [
+        12,
+        32,
+        51,
+        75
+      ],
+      "SampleFilename": "2024_2_Pages_12_32_51_75.pdf",
+      "SampleSha256": "76E09C33A0DB28EB3DA22D65A7F31EAEB4597FB07F493E877BA49A8551AF7D1F"
+    },
+    {
+      "Test": "2025_3",
+      "SourceFilename": "IS_2025_3.pdf",
+      "SourceSha256": "A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163",
+      "SourcePageCount": 84,
+      "SelectedPhysicalPages": [
+        13,
+        27,
+        47,
+        80
+      ],
+      "SampleFilename": "2025_3_Pages_13_27_47_80.pdf",
+      "SampleSha256": "F100670F23E4363E9F03C52A9675D4F51A6FFB47E24E4F71995D8F752F2F2A56"
+    }
+  ]
+}
