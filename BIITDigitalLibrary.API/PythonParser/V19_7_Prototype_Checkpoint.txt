@@ -1,0 +1,90 @@
+BIIT AUTHOR CITATION MANAGEMENT SYSTEM
+V19.7 ARTICLE BOUNDARY RECOVERY PILOT
+Date: 2026-12-20
+
+BASELINE
+- Prior parser: V19.6, commit 7dabb2eb394eb115ed3374405f811133b8fdd59c.
+- V19.6 formal evaluation evidence: 270e64cb206b8c0d48dd64fd1f82eab5d499b64b.
+- Corrected V19.6 fingerprint:
+  58691447BE05042668E3E526557E725077062CB249F9F9D57EB2CEB11489366D
+- Separate candidate; previous parsers and scoring engine remain unchanged.
+
+ROOT CAUSE AND IMPLEMENTATION
+- 2025/3 physical page 12 uses Montserrat-Bold title typography instead of
+  Montserrat-SemiBold. The previously merged article spanned p7-17, with
+  two distinct decimal REFERENCES sections, so ownership was withheld.
+- Reuse source footer, section heading, unique TOC title and complete
+  ordered byline verification. Alternate typography only affects title
+  start recognition; bibliography/body/marker profiles remain canonical.
+- Restrict recovery to existing mixed-layout Intelligent Systems issues
+  and a unique alternate title inside a known Adelle interval.
+- Require one separate literal REFERENCES heading on either side and
+  independently accepted local bibliography and profile evidence.
+- Conflicting boundaries, duplicated titles/pages, missing or multiple
+  reference headings, and unverified local evidence fail closed.
+- Existing V19.6 behavior retained when no alternate candidate exists.
+- No fixed page numbers, PDF hashes, publication years or article names
+  in the candidate's recovery decision. Those are used in tests only.
+- Add ArticleBoundaryRecoveryAudit only when recovery succeeds.
+
+DIAGNOSTIC SOURCE (previous holdout, now development only)
+- IS_2025_3.pdf
+  A6041C44C68DE6B60AB4C2357DD42E814BE356EA859425C063BC72F2CA6F8163
+- Frozen V19.6 prediction
+  131F4AE43463B04D505AAED1600A41545C07D8C2384840DCAE3F32A2573D560A
+- Reviewed truth
+  CFDA8AC6577006BCA67E68F02D7459EA0AD57A919BBDE705870BA34AC9362971
+
+DIAGNOSTIC RESULTS
+                    V19.6    V19.7
+Articles                8        9
+Author entries         34       39
+References            146      171
+Detected markers      177      204
+Mapped markers        176      203
+Needs review            1        1
+Mapped mentions       201      242
+Skipped page entries   18        7
+
+Source-confirmed recovered article intervals:
+p7-11: 2 authors, 9 numbered bibliography entries, 9 markers.
+p12-17: 5 authors, 16 numbered bibliography entries, 18 markers.
+Other seven article metadata records and citation blocks identical
+except shifted article indices and regenerated marker identifiers.
+All nine local bibliography/profile checks accepted.
+
+REUSED DIAGNOSTIC SAMPLE (same four reviewed 2025/3 pages)
+V19.6: exact group TP=2 FP=0 FN=10; mention TP=2 FP=0 FN=17.
+V19.7: exact group TP=12 FP=0 FN=0; mention TP=19 FP=0 FN=0.
+Location and mapped-only metrics also passed.
+Same frozen matching core; no thresholds changed.
+These are diagnostic results, NOT fresh independent accuracy.
+
+VERIFICATION
+- Candidate counts, source label correspondence, local ownership,
+  coordinates, unique IDs, accounting and annotated copy count passed.
+- Simulated conflicting boundaries and insufficient evidence rejected.
+- Confirmed frozen inputs unchanged.
+- Full regression suite requires 16 previous PDFs and exact SHA256s.
+
+LIMITATIONS / NEXT GATE
+- Narrow title variant in mixed Adelle intervals only. No new general
+  publisher, scanned-PDF or table-detection capability implied.
+- Bibliography identity and complete issue-wide extraction accuracy
+  remain unmeasured; supported status is candidate-only.
+- A failed alternate split conservatively withholds issue-level citation
+  candidates instead of risking ambiguous article ownership.
+- Must complete full Windows regression validation and commit separate
+  candidate before new blind holdout evaluation.
+- Do not use the 2025/3 diagnostic again as fresh holdout.
+- No database, API, frontend or original PDF modifications.
+
+LOCAL EXECUTION RECORD
+- Python 3.12.16 / PyMuPDF 1.26.6.
+- Candidate diagnostic pilot and all ambiguity checks passed.
+- Reviewed truth reconstructed locally from the earlier draft plus named
+  review record, byte-identical to the recorded Windows reviewed hash.
+- 12/16 previous regression PDFs passed full V19.6 parity (except version).
+- Four unavailable locally: IS_2025_6.pdf, IS_2024_2.pdf, CACM and TSE.
+- No full Windows pilot PASS yet. Windows Python 3.15.2 / PyMuPDF 1.28.2
+  and all 16 exact fixtures must be checked before commit.
