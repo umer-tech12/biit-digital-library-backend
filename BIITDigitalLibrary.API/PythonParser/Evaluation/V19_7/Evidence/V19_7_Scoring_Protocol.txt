@@ -1,0 +1,35 @@
+﻿BIIT Author Citation Management System
+V19.7 Formal Holdout Scoring Protocol
+
+Date: 2026-12-20
+Baseline: V19.6
+Candidate: V19.7
+
+Holdout PDFs: 3
+Parser executions: 6
+Reviewed pages: 12
+Ground truth markers: 21
+Ground truth mentions: 22
+Positive pages: 5
+Negative pages: 7
+
+Geometry matching:
+Intersection / smaller box area >= 0.50
+Intersection over union >= 0.20
+
+Matching:
+Maximum-cardinality one-to-one matching.
+Location: geometry.
+ExactGroup: geometry and complete label multiset.
+Mention: geometry and individual reference label.
+
+Mapped-only metrics exclude review-only predictions.
+Unsupported completed PDFs contribute false negatives.
+Failed executions must be reported separately.
+All 12 pages form the primary evaluation.
+Supported-only metrics are supplemental.
+Undefined precision is reported as null.
+No positive table citations in the reviewed sample.
+No whole-library accuracy claim.
+
+Protocol frozen before holdout parser inference.

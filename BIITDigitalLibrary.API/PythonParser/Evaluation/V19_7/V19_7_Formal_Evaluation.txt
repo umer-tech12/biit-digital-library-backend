@@ -1,0 +1,79 @@
+﻿BIIT Digital Library - Author Citation Management System
+V19.7 Formal Evaluation Report
+Date: 2026-12-20
+
+IMPLEMENTATION
+Parser: V19.7
+Implementation commit: dc3ec172544494c43f6faa190ef9359bd0ab3cf7
+Previous regression fixtures: 16/16 PASS
+
+FRESH HOLDOUT EVALUATION
+Baseline: V19.6
+Candidate: V19.7
+Publication: IEEE Intelligent Systems
+Fresh PDFs: 3
+Physical PDF pages: 252
+Parser executions: 6/6 completed
+Human-reviewed sample pages: 12
+Ground truth markers: 21
+Ground truth mentions: 22
+Positive pages: 5
+Negative pages: 7
+
+FORMAL RESULTS - BOTH VERSIONS
+Location:
+TP=14, FP=0, FN=7
+Precision=100%, Recall=66.6667%, F1=80%
+
+ExactGroup:
+TP=14, FP=0, FN=7
+Precision=100%, Recall=66.6667%, F1=80%
+
+Mention:
+TP=15, FP=0, FN=7
+Precision=100%, Recall=68.1818%, F1=81.0811%
+
+PER-PDF MENTION RESULTS
+2024_6: 7/7 detected
+2025_1: 8/8 detected
+2025_5: 0/7 detected
+
+EXTRACTION COUNTS - BOTH VERSIONS
+Articles: 25
+Author entries: 98
+References: 364
+Detected markers: 522
+Mapped candidate markers: 514
+Mapped candidate mentions: 575
+Review markers: 8
+
+EXECUTION TIME
+V19.6: 92.180 seconds
+V19.7: 155.143 seconds
+Observed runtime increase: approximately 68.3%
+
+CONCLUSION
+V19.7 successfully repaired the known article boundary
+diagnostic case and preserved all 16 regression fixtures.
+Fresh holdout scores remained equal to V19.6.
+No fresh holdout accuracy improvement was demonstrated.
+
+LIMITATIONS
+Seven citation mentions missed on physical page 56
+of IEEE Intelligent Systems 2025 Issue 5.
+Root cause remains pending investigation.
+Zero observed false positives does not establish universal precision.
+No positive table citations in this sample.
+Bibliography identity accuracy was not established.
+Ground truth was reviewed by the project team.
+No external independent certification.
+No whole-library accuracy or production readiness claim.
+Database, API and frontend integration remain pending.
+
+INTEGRITY
+Final evaluation evidence: 28/28 fingerprints verified.
+Final evaluation manifest SHA256:
+250E1D55CBA49851BEC7EDBB8318CCCEC40E6DF942C24BDF2663DED4578B4A1A
+
+Original PDFs, raw parser outputs and process logs
+remain preserved locally.

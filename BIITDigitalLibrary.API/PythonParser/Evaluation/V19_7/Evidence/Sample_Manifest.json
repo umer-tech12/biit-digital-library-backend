@@ -1,0 +1,62 @@
+{
+  "Version": "V19.7",
+  "Date": "2026-12-20",
+  "Method": "One deterministic hash-ranked page per PDF quarter",
+  "Seed": "BIIT-V19.7-BLIND-HOLDOUT-2026-12-20",
+  "PageNumbering": "Physical PDF pages, one-based",
+  "PagesPerPDF": 4,
+  "TotalSamplePages": 12,
+  "GroundTruthStatus": "PENDING",
+  "ParserInferenceExecuted": false,
+  "Python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+  "PyMuPDF": "1.28.2",
+  "Inputs": {
+    "ParserFreezeSha256": "756D69AF4AD79555AFB72FC54DDB98AB1E00064370CCF2CE261971213D36742F",
+    "BenchmarkManifestSha256": "157E52A5F8139305DD8C7068A8B7789B9207AF48FB7DFA8DFC37210F2992E3BA"
+  },
+  "SampleCSV_SHA256": "98D4E594C13192F475CB59B0E9F8B1BB5840A26816F3F7DD2A1ABB6EA6EF5F84",
+  "Samples": [
+    {
+      "Test": "2024_6",
+      "SourceFilename": "IS_2024_6.pdf",
+      "SourceSha256": "AA9EC60D4CD16B470AEF497B172D470120488E0EE24AF61405315CE611AF0943",
+      "SourcePageCount": 96,
+      "SelectedPhysicalPages": [
+        3,
+        40,
+        55,
+        75
+      ],
+      "SampleFilename": "2024_6_Pages_3_40_55_75.pdf",
+      "SampleSha256": "40C45DACBD6B16B6250DB9FD8B1EB085993CB0EAE3864D3B6ACD66887418FD31"
+    },
+    {
+      "Test": "2025_1",
+      "SourceFilename": "IS_2025_1.pdf",
+      "SourceSha256": "D90944FF2E0288937D83FBCCF2B68EFE46D4A33DDA5761E5116DDDA2AF18292B",
+      "SourcePageCount": 80,
+      "SelectedPhysicalPages": [
+        18,
+        37,
+        42,
+        61
+      ],
+      "SampleFilename": "2025_1_Pages_18_37_42_61.pdf",
+      "SampleSha256": "958CCD7B88976401F88E4983E9555B19ADD2F25E6F494F977BED7A1223837751"
+    },
+    {
+      "Test": "2025_5",
+      "SourceFilename": "IS_2025_5.pdf",
+      "SourceSha256": "F94D003DAAEEB2E02FA06CB873C3D8816913849891E38D60B99E5F7DD700203C",
+      "SourcePageCount": 76,
+      "SelectedPhysicalPages": [
+        5,
+        26,
+        56,
+        73
+      ],
+      "SampleFilename": "2025_5_Pages_5_26_56_73.pdf",
+      "SampleSha256": "18B9F4405CA703DB0E99D8365CC13A6CD53C1ED12E3AE29A22D83BF7350D1586"
+    }
+  ]
+}
