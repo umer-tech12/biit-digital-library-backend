@@ -1,4 +1,5 @@
-﻿using BIITDigitalLibrary.API.Services;
+using BIITDigitalLibrary.API.Services;
+using BIITDigitalLibrary.API.Services.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 
@@ -64,6 +65,17 @@ if (builder.Environment.IsDevelopment())
 }
 
 var app = builder.Build();
+
+if (args.Contains("--self-test-citation-import"))
+{
+    int i = Array.IndexOf(args, "--self-test-citation-import");
+    if (i + 1 >= args.Length || !app.Environment.IsDevelopment())
+        throw new InvalidOperationException("Development citation self-test requires a fixture path.");
+    await using var scope = app.Services.CreateAsyncScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await CitationImportSelfTest.RunAsync(db, app.Environment, args[i + 1]);
+    return;
+}
 
 if (args.Contains("--provision-librarian"))
 {

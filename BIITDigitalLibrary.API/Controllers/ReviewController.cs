@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using System.Net;
 using System.Text.Json;
 using BIITDigitalLibrary.API.Data;
@@ -160,7 +160,7 @@ public sealed class ReviewController(
                     articles.Add(new ReviewedArticleDraft(
                         "", 0, 0, status,
                         Array.Empty<ReviewedAuthorDraft>(),
-                        Array.Empty<ReviewedReferenceDraft>()));
+                        Array.Empty<ReviewedReferenceDraft>(), index));
                     continue;
                 }
 
@@ -210,7 +210,7 @@ public sealed class ReviewController(
                     {
                         references.Add(new ReviewedReferenceDraft(
                             null, null, Array.Empty<string>(),
-                            null, null, null, rs));
+                            null, null, null, rs, ri));
                         continue;
                     }
 
@@ -228,7 +228,7 @@ public sealed class ReviewController(
                         OptionalInt(r, "Year"),
                         OptionalInt(r, "PageFrom"),
                         OptionalInt(r, "PageTo"),
-                        rs));
+                        rs, ri));
                 }
 
                 articles.Add(new ReviewedArticleDraft(
@@ -237,7 +237,7 @@ public sealed class ReviewController(
                     item.GetProperty("PdfPageEnd").GetInt32(),
                     status,
                     authors,
-                    references));
+                    references, index));
             }
 
             var draft = new ReviewedImportDraft(
@@ -265,7 +265,12 @@ public sealed class ReviewController(
             }
 
             var writer = new ReviewedPublicationWriter(db, environment);
-            var receipt = await writer.SaveAsync(draft, ct);
+            // Separate opt-in, preserving the existing metadata-only pilot by default.
+            var includeCitations = configuration.GetValue<bool>(
+                "ReviewIntegration:EnableCitationImport");
+            var receipt = includeCitations
+                ? await writer.SaveWithCitationsAsync(draft, session, ct)
+                : await writer.SaveAsync(draft, ct);
 
             return Ok(new {
                 Message = "Reviewed magazine imported into test database.",
@@ -273,7 +278,11 @@ public sealed class ReviewController(
                 receipt.MagazineId,
                 receipt.Articles,
                 receipt.AuthorEntries,
-                receipt.References
+                receipt.References,
+                CitationImportEnabled = includeCitations,
+                receipt.CitationMarkers,
+                receipt.CitationMentions,
+                receipt.LinkedCandidateMentions
             });
         }
         catch (ArgumentException ex)

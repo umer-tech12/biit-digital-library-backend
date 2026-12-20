@@ -9,8 +9,9 @@ internal sealed record ReviewedImportDraft(string Name, string? Publisher, strin
     IReadOnlyList<ReviewedArticleDraft> Articles);
 internal sealed record ReviewedArticleDraft(string Title, int PdfPageStart, int PdfPageEnd,
     string Status, IReadOnlyList<ReviewedAuthorDraft> Authors,
-    IReadOnlyList<ReviewedReferenceDraft> References);
+    IReadOnlyList<ReviewedReferenceDraft> References, int? OriginalIndex = null);
 internal sealed record ReviewedAuthorDraft(string Name, int? VerifiedExistingAuthorId = null);
 internal sealed record ReviewedReferenceDraft(int? ReferenceNumber, string? Title,
-    IReadOnlyList<string> Authors, int? Year, int? PageFrom, int? PageTo, string Status);
-internal sealed record ImportReceipt(int MagazineId, int Articles, int AuthorEntries, int References);
+    IReadOnlyList<string> Authors, int? Year, int? PageFrom, int? PageTo, string Status, int? OriginalIndex = null);
+internal sealed record ImportReceipt(int MagazineId, int Articles, int AuthorEntries, int References, int CitationMarkers = 0, int CitationMentions = 0,
+    int LinkedCandidateMentions = 0);
