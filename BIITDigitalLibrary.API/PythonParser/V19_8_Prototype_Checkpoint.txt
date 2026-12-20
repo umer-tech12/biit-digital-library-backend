@@ -1,0 +1,74 @@
+BIIT DIGITAL LIBRARY - AUTHOR CITATION MANAGEMENT SYSTEM
+V19.8 AFFILIATION PUNCTUATION RECOVERY
+Date: 2026-12-20
+Status: implemented; targeted diagnostic and 15/19 local regressions PASS.
+Full Windows validation pending.
+
+BASELINE
+V19.7 implementation commit dc3ec172544494c43f6faa190ef9359bd0ab3cf7.
+V19.7 evidence commit 739efb0ac0999ecab914d1d753f2e9139b67b075.
+V19.7 remains the unchanged fallback. All previous parser files and
+the scoring core matched their frozen SHA256 before and after testing.
+
+CHANGE
+Adelle single-profile Intelligent Systems article start recovery only.
+A standalone semibold terminal period adjacent to an italic affiliation
+must share the same baseline, authorized typography, and author/comma
+context. Remove only that span in a temporary byline line copy. The
+original ordered TOC/byline check still must pass. Require one wholly
+unowned interior interval, no competing title or retraction, one
+decimal bibliography heading, a complete consecutive source label
+inventory and passing local profile evidence. Preserve prior article
+metadata, bibliography, markers and counts; regenerate only shifted
+article indices and their dependent marker IDs. No fixture-specific
+page, document hash, title or author in the parser's recovery logic.
+No changes to the old parsers, source PDFs, API, DB or frontend.
+
+REUSED DIAGNOSTIC: IS_2025_5.pdf (previous V19.7 holdout, now development)
+V19.7 -> V19.8
+Articles: 7 -> 8
+Author entries: 30 -> 35
+References: 112 -> 122
+Detected markers: 196 -> 206
+Mapped candidate markers: 193 -> 203
+Needs review: 3 -> 3
+Mapped candidate mentions: 207 -> 217
+Recovered physical article pages: 54-58.
+All five source authors and labels 1-10 recovered.
+Ten new mapped candidates: p55=2, p56=7, p57=1.
+Four reused reviewed sample pages: all six metrics TP=7 FP=0 FN=0.
+Prior seven article metadata and bibliography audits unchanged;
+prior citation blocks unchanged except shifted indices and marker IDs.
+Annotation count, ownership, source labels, coordinates and sums pass.
+Guard checks reject incorrect/reordered authors, missing/duplicate TOC,
+nonadjacent period, genuine initial, different baseline, nonitalic
+predecessor, nonterminal period, duplicate title and overlapping ownership.
+
+LOCAL REGRESSION
+Python 3.12.16 / PyMuPDF 1.26.6.
+15/19 full prior PDFs passed exact V19.7 parity except version.
+Four unavailable here: IS_2025_6, IS_2024_2, IS_2024_6, IS_2025_1.
+All 19 required by default Windows test (no --local-partial).
+The local diagnostic JSON was produced by the actual V19.8 CLI and then
+validated using the local test harness. Windows will rerun inference.
+Prior formal results remain unchanged; no fresh V19.8 accuracy claim.
+Candidate mapping is not verified bibliography identity or production
+accuracy. All data remains unverified until reviewed.
+
+WINDOWS VALIDATION
+Extract exactly the three new files into the existing PythonParser folder.
+Run:
+  python -B .\test_v19_8_pilot.py --root "D:\FYP"
+Expected: targeted diagnostic and 19/19 regression fixture PASS.
+The test checks frozen sources and data; no output or source overwrite.
+Report terminal output before committing. Do not run another fresh holdout
+cycle solely to improve a metric. After Windows validation, preserve this
+bounded candidate and move to reviewed citation integration with DB/API/UI.
+
+WINDOWS VALIDATION - 2026-12-20
+- Full V19.7 regression: 19/19 PASS.
+- All targeted diagnostic and rejection guards passed.
+- All seven previously missed sampled mentions recovered.
+- Prior parser fingerprints and original PDFs unchanged.
+- No fresh independent accuracy claim.
+- Ready for staged citation management integration.
