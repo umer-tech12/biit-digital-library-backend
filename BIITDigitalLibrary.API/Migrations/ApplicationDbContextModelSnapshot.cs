@@ -330,6 +330,9 @@ namespace BIITDigitalLibrary.API.Migrations
 
                     b.HasKey("ReferenceId");
 
+                    b.HasAlternateKey("SourceArticleId", "ReferenceId")
+                        .HasName("AK_BibliographicReference_SourceArticle_Reference");
+
                     b.HasIndex(new[] { "MatchedArticleId" }, "IX_BibliographicReference_MatchedArticleId");
 
                     b.HasIndex(new[] { "SourceArticleId", "ReferenceNumber" }, "UQ_BibliographicReference_Article_Number")
@@ -408,6 +411,227 @@ namespace BIITDigitalLibrary.API.Migrations
                         .IsUnique();
 
                     b.ToTable("Department", (string)null);
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.InTextCitationMarker", b =>
+                {
+                    b.Property<long>("MarkerId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MarkerId"));
+
+                    b.Property<string>("CandidateStatus")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("CoordinateSystem")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<decimal>("CropX0")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("CropX1")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("CropY0")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("CropY1")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("PageHeight")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("PageWidth")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<string>("ParserMarkerId")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("ParserVersion")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)");
+
+                    b.Property<int>("PdfPage")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PdfSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("RawMarker")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReviewReasonsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReviewStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Pending")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<int>("Rotation")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SourceArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Style")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<decimal>("X0")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("X1")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("Y0")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.Property<decimal>("Y1")
+                        .HasPrecision(12, 4)
+                        .HasColumnType("decimal(12,4)");
+
+                    b.HasKey("MarkerId");
+
+                    b.HasAlternateKey("SourceArticleId", "MarkerId")
+                        .HasName("AK_InTextCitationMarker_SourceArticle_Marker");
+
+                    b.HasIndex(new[] { "SourceArticleId", "PdfPage" }, "IX_InTextCitationMarker_Source_Page");
+
+                    b.HasIndex(new[] { "SourceArticleId", "PdfSha256", "ParserMarkerId" }, "UQ_InTextCitationMarker_Source_Pdf_ParserId")
+                        .IsUnique();
+
+                    b.ToTable("InTextCitationMarker", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_InTextCitationMarker_CandidateStatus", "[CandidateStatus] IN ('mapped_candidate', 'needs_review')");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_CoordinateSystem", "[CoordinateSystem] = 'pymupdf-unrotated-page-points'");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_Crop", "[CropX1] > [CropX0] AND [CropY1] > [CropY0]");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_Geometry", "[PageWidth] > 0 AND [PageHeight] > 0 AND [X0] >= 0 AND [Y0] >= 0 AND [X1] > [X0] AND [Y1] > [Y0] AND [X1] <= [PageWidth] AND [Y1] <= [PageHeight]");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_ParserId", "LEN([ParserMarkerId]) = 32 AND [ParserMarkerId] COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^0-9a-f]%'");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_PdfHash", "LEN([PdfSha256]) = 64 AND [PdfSha256] COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^0-9a-f]%'");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_PdfPage", "[PdfPage] > 0");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_ReviewReasons", "ISJSON([ReviewReasonsJson]) = 1");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_ReviewStatus", "[ReviewStatus] IN ('Pending', 'Confirmed', 'Rejected')");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_Rotation", "[Rotation] IN (0, 90, 180, 270)");
+
+                            t.HasCheckConstraint("CK_InTextCitationMarker_Text", "LEN(LTRIM(RTRIM([RawMarker]))) > 0 AND LEN(LTRIM(RTRIM([Style]))) > 0 AND LEN(LTRIM(RTRIM([ParserVersion]))) > 0");
+                        });
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.InTextCitationMention", b =>
+                {
+                    b.Property<long>("MentionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MentionId"));
+
+                    b.Property<int?>("BibliographicReferenceId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("MarkerId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("MentionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ParserReferenceIndex")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ParserReferenceNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ParserResolution")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("ReviewStatus")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Pending")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<int>("SourceArticleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SourceReferenceLabel")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.HasKey("MentionId");
+
+                    b.HasIndex(new[] { "SourceArticleId", "MarkerId" }, "IX_InTextCitationMention_Source_Marker");
+
+                    b.HasIndex(new[] { "SourceArticleId", "BibliographicReferenceId" }, "IX_InTextCitationMention_Source_Reference");
+
+                    b.HasIndex(new[] { "MarkerId", "MentionOrder" }, "UQ_InTextCitationMention_Marker_Order")
+                        .IsUnique();
+
+                    b.ToTable("InTextCitationMention", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_InTextCitationMention_Label", "LEN(LTRIM(RTRIM([SourceReferenceLabel]))) > 0");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_Order", "[MentionOrder] > 0");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_ParserIndex", "[ParserReferenceIndex] IS NULL OR [ParserReferenceIndex] >= 0");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_ParserNumber", "[ParserReferenceNumber] IS NULL OR [ParserReferenceNumber] > 0");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_ParserResolution", "([ParserResolution] = 'unique_local_reference' AND [ParserReferenceIndex] IS NOT NULL AND [ParserReferenceNumber] IS NOT NULL) OR ([ParserResolution] IN ('ambiguous_local_reference', 'missing_local_reference') AND [ParserReferenceIndex] IS NULL)");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_ReviewLink", "([ReviewStatus] <> 'Confirmed' OR [BibliographicReferenceId] IS NOT NULL) AND ([ReviewStatus] <> 'Unmatched' OR [BibliographicReferenceId] IS NULL)");
+
+                            t.HasCheckConstraint("CK_InTextCitationMention_ReviewStatus", "[ReviewStatus] IN ('Pending', 'Confirmed', 'Unmatched', 'Rejected')");
+                        });
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Magazine", b =>
@@ -691,6 +915,40 @@ namespace BIITDigitalLibrary.API.Migrations
                     b.Navigation("Reference");
                 });
 
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.InTextCitationMarker", b =>
+                {
+                    b.HasOne("BIITDigitalLibrary.API.Models.Article", "SourceArticle")
+                        .WithMany()
+                        .HasForeignKey("SourceArticleId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_InTextCitationMarker_SourceArticle");
+
+                    b.Navigation("SourceArticle");
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.InTextCitationMention", b =>
+                {
+                    b.HasOne("BIITDigitalLibrary.API.Models.BibliographicReference", "BibliographicReference")
+                        .WithMany()
+                        .HasForeignKey("SourceArticleId", "BibliographicReferenceId")
+                        .HasPrincipalKey("SourceArticleId", "ReferenceId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_InTextCitationMention_Source_Reference");
+
+                    b.HasOne("BIITDigitalLibrary.API.Models.InTextCitationMarker", "Marker")
+                        .WithMany("Mentions")
+                        .HasForeignKey("SourceArticleId", "MarkerId")
+                        .HasPrincipalKey("SourceArticleId", "MarkerId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_InTextCitationMention_Source_Marker");
+
+                    b.Navigation("BibliographicReference");
+
+                    b.Navigation("Marker");
+                });
+
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.MissedReference", b =>
                 {
                     b.HasOne("BIITDigitalLibrary.API.Models.Article", "Ar")
@@ -743,6 +1001,11 @@ namespace BIITDigitalLibrary.API.Migrations
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Department", b =>
                 {
                     b.Navigation("Areas");
+                });
+
+            modelBuilder.Entity("BIITDigitalLibrary.API.Models.InTextCitationMarker", b =>
+                {
+                    b.Navigation("Mentions");
                 });
 
             modelBuilder.Entity("BIITDigitalLibrary.API.Models.Magazine", b =>
